@@ -1627,17 +1627,18 @@ ul{margin:0;padding:0;list-style:none;}
     <div id="handleUserSection">
       <div class="handlecandidate" id="handleCandidate">Generating&hellip;</div>
     </div>
-    <div class="handleactions">
-      <button class="btn btn--secondary" type="button" id="handleRefresh">Refresh</button>
-      <button class="btn btn--primary" type="button" id="handleUse">Use this username</button>
-    </div>
     <div class="field" id="handlePwdField" hidden>
       <label for="handlePassword">Set a password</label>
       <input type="password" id="handlePassword" placeholder="At least 6 characters" autocomplete="new-password">
       <span class="err">Use at least 6 characters.</span>
       <p class="handlenote">Email accounts use this password (or a magic link) to sign in. Google accounts sign in with Google — no password needed.</p>
     </div>
+    <div class="handleactions">
+      <button class="btn btn--secondary" type="button" id="handleRefresh">Refresh</button>
+      <button class="btn btn--primary" type="button" id="handleUse">Use this username</button>
+    </div>
     <p class="handleerr" id="handleError" hidden></p>
+    <button type="button" class="pwdalt" id="handleBack" hidden>Back to username</button>
     <button type="button" class="pwdalt" id="handleCancel" hidden>Cancel &mdash; keep my current username</button>
   </div>
 </div>
@@ -6623,6 +6624,7 @@ function initHandlePicker(onChosen) {
     const pwdInput = must("handlePassword");
     const errorEl = must("handleError");
     const cancelBtn = must("handleCancel");
+    const backBtn = must("handleBack");
     let ensured = null;
     let candidate = null;
     let passwordDone = false;
@@ -6632,6 +6634,11 @@ function initHandlePicker(onChosen) {
        2026-12-26: the stacked layout read as "choose a 6-character
        username", which is the password rule, not a username rule). */
     let step = "username";
+    /* True once a username was chosen in this onboarding session —
+       enables Back-to-username from the password step (owner feedback
+       2026-12-26: no way to refresh/change the pick, and no confirmation
+       of the assigned username on the password screen). */
+    let choseThisSession = false;
     function formatHandle(p) {
         const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
         return `Dr.${cap(p.adjective)}${cap(p.noun)}_${p.number}_${p.storyLabel}`;
@@ -6670,6 +6677,7 @@ function initHandlePicker(onChosen) {
         document.body.style.overflow = "";
         pwdInput.value = "";
         pwdField.classList.remove("invalid");
+        choseThisSession = false;
         showError("");
     }
     function showUsernameStep() {
@@ -6683,6 +6691,7 @@ function initHandlePicker(onChosen) {
         userSection.hidden = false;
         pwdField.hidden = true;
         refreshBtn.hidden = false;
+        backBtn.hidden = true;
         cancelBtn.hidden = mode !== "change";
         cancelBtn.textContent = "Cancel — keep my current username";
         useBtn.textContent = mode === "change" ? "Use this username" : "Continue";
@@ -6690,11 +6699,13 @@ function initHandlePicker(onChosen) {
     function showPasswordStep() {
         step = "password";
         titleEl.textContent = "Set a password";
-        introEl.textContent =
-            "Your username is saved. Now set a password so you can log in with your email anytime — or keep using magic links. Google accounts never need one.";
+        introEl.textContent = ensured?.handle
+            ? `Your username is ${ensured.handle}. Now set a password so you can log in with your email anytime — or keep using magic links. Google accounts never need one.`
+            : "Now set a password so you can log in with your email anytime — or keep using magic links. Google accounts never need one.";
         userSection.hidden = true;
         pwdField.hidden = false;
         refreshBtn.hidden = true;
+        backBtn.hidden = !choseThisSession;
         cancelBtn.hidden = false;
         cancelBtn.textContent = "Skip for now";
         useBtn.textContent = "Set password";
@@ -6731,6 +6742,9 @@ function initHandlePicker(onChosen) {
     }
     refreshBtn.addEventListener("click", () => {
         void fetchCandidate();
+    });
+    backBtn.addEventListener("click", () => {
+        showUsernameStep();
     });
     closeBtn.addEventListener("click", close);
     cancelBtn.addEventListener("click", close);
@@ -6774,6 +6788,7 @@ function initHandlePicker(onChosen) {
             }
             if (ensured)
                 ensured.handle = handle;
+            choseThisSession = true;
             onChosen(handle);
             if (needsPassword()) {
                 showPasswordStep();
