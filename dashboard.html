@@ -1513,6 +1513,7 @@ ul{margin:0;padding:0;list-style:none;}
       <div class="or">or</div>
       <button class="btn btn--secondary btn--block" type="button" id="googleSignInBtn">Continue with Google</button>
       <p class="legal">By continuing you agree to the <a href="legal.html#terms">Terms</a> and <a href="legal.html#privacy">Privacy Policy</a>.</p>
+      <button type="button" class="pwdalt" id="gateSwitchMode">Already have an account? Log in</button>
     </div>
 
     <div class="sent" id="sentState">
@@ -4261,6 +4262,7 @@ function initDashboardGate(onContinue) {
     const pwdForgot = must("pwdForgot");
     const googleBtn = must("googleSignInBtn");
     const orEl = modal.querySelector(".or");
+    const switchModeBtn = must("gateSwitchMode");
     let timerHandle = null;
     let toastHandle = null;
     let lastFocus = null;
@@ -4288,7 +4290,9 @@ function initDashboardGate(onContinue) {
         googleBtn.hidden = reset;
         if (orEl)
             orEl.hidden = reset;
-        pwdToggle.hidden = reset;
+        /* Re-login is password-first with no magic-link alternative
+           (owner 2026-12-27); magic links remain the sign-up default. */
+        pwdToggle.hidden = reset || mode === "login";
         pwdForgot.hidden = reset || !(pwdMode && mode === "login");
         submitBtn.textContent = reset
             ? "Set new password"
@@ -4298,6 +4302,13 @@ function initDashboardGate(onContinue) {
                     : "Create account with password"
                 : "Send magic link";
         pwdInput.autocomplete = mode === "login" ? "current-password" : "new-password";
+        /* Mode switch (dashboard gate has no nav Log-in entry): returning
+           users reach the password-first login card from here. */
+        switchModeBtn.hidden = reset;
+        switchModeBtn.textContent =
+            mode === "login"
+                ? "New here? Create a free account"
+                : "Already have an account? Log in";
     }
     function showToast(msg) {
         toastMsg.textContent = msg;
@@ -4330,7 +4341,7 @@ function initDashboardGate(onContinue) {
         titleEl.textContent = title;
         contextEl.textContent = context;
         mode = gateMode;
-        pwdMode = gateMode === "reset";
+        pwdMode = gateMode === "reset" || gateMode === "login";
         applyModeUI();
         modal.classList.add("open");
         document.body.style.overflow = "hidden";
@@ -4539,6 +4550,13 @@ function initDashboardGate(onContinue) {
                 ? `Password reset link sent to ${val}`
                 : "Could not send the reset link. Please try again.");
         })();
+    });
+    switchModeBtn.addEventListener("click", () => {
+        if (mode === "reset")
+            return;
+        openGate(mode === "login" ? "Create a free account" : "Welcome back", mode === "login"
+            ? "60 free MCQs, full explanations, no card required."
+            : "Sign in to continue where you left off.", mode === "login" ? "signup" : "login");
     });
     /* Google OAuth (restored 2026-12-26): same provider flow as the
        landing modal; returns to this page with the session in fragment. */

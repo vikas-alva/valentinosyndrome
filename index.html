@@ -3416,6 +3416,9 @@ function initModal() {
                 : "Create account with password"
             : "Send magic link";
         pwdToggle.textContent = pwdMode ? "Use a magic link instead" : "Use a password instead";
+        /* Re-login is password-first with no magic-link alternative
+           (owner 2026-12-27); magic links remain the sign-up default. */
+        pwdToggle.hidden = loginMode;
         pwdForgot.hidden = !(pwdMode && loginMode);
         pwdInput.autocomplete = loginMode ? "current-password" : "new-password";
     }
@@ -3451,7 +3454,7 @@ function initModal() {
         if (title)
             title.textContent = login ? "Welcome back" : "Create a free account";
         loginMode = login;
-        pwdMode = false;
+        pwdMode = login; /* Log in opens password-first; sign-up opens magic-link-first */
         applyModeUI();
         modal.classList.add("open");
         document.body.style.overflow = "hidden";
