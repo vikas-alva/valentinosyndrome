@@ -644,6 +644,8 @@ html.no-staging .qcard.is-revealed{animation:none;}
 .ptoggle__lbl:last-child{justify-self:start;text-align:left;}
 .ptoggle__save{color:var(--crimson);font-style:italic;}
 .ptoggle__lbl.on{color:var(--text-primary);}
+.ptoggle--mini{display:flex;align-items:center;gap:8px;margin:0;width:auto;}
+.ptoggle--mini .ptoggle__lbl{font-size:12.5px;justify-self:auto;text-align:left;}
 .switch{position:relative;display:inline-block;width:52px;height:30px;}
 .switch input{opacity:0;width:0;height:0;}
 .switch .track{
@@ -1511,7 +1513,16 @@ html.no-staging .qcard.is-revealed{animation:none;}
         <div style="flex:1;min-width:200px;">
           <div style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-hover);margin-bottom:2px;">RECOMMENDED</div>
           <div style="font-family:var(--font-display);font-size:18px;font-weight:600;">Aspirant</div>
-          <div style="font-size:14px;color:var(--text-secondary);margin-top:2px;">₹499/mo — 200 questions/day</div>
+          <div style="font-size:14px;color:var(--text-secondary);margin-top:2px;" id="stickyPrice">₹499/mo — 200 questions/day</div>
+        </div>
+        <div class="ptoggle ptoggle--mini" aria-label="Billing period">
+          <span class="ptoggle__lbl on" id="lblMonthlyMini">Monthly</span>
+          <label class="switch">
+            <input type="checkbox" id="billingToggleMini" aria-label="Bill annually">
+            <span class="track"></span>
+            <span class="thumb"></span>
+          </label>
+          <span class="ptoggle__lbl" id="lblAnnualMini">Annual</span>
         </div>
         <a href="#" class="btn btn--primary btn--lg" data-signup>Choose Aspirant</a>
       </div>
@@ -2067,11 +2078,82 @@ async function vsAuthEnsureAppUser(session) {
         if (typeof appUserId !== "string" || typeof tier !== "string")
             return null;
         const handle = payload["handle"];
+        const provider = payload["provider"];
         return {
             app_user_id: appUserId,
             tier,
             handle: typeof handle === "string" ? handle : null,
+            provider: typeof provider === "string" ? provider : null,
+            hasPassword: payload["has_password"] === true,
         };
+    }
+    catch {
+        return null;
+    }
+}
+/**
+ * Sample one random username candidate (nothing stored server-side;
+ * refreshing simply re-samples). Returns null on any failure.
+ */
+async function vsAuthGenerateHandleCandidate() {
+    const session = vsAuthReadStoredSession();
+    if (!session)
+        return null;
+    try {
+        const res = await fetch(`${VS_AUTH_URL}/rest/v1/rpc/generate_handle_candidates`, {
+            method: "POST",
+            headers: vsAuthHeaders(session.access_token),
+            body: JSON.stringify({}),
+        });
+        if (!res.ok)
+            return null;
+        const payload = await res.json();
+        const row = Array.isArray(payload) ? payload[0] : payload;
+        if (!vsAuthIsRecord(row))
+            return null;
+        const adjective = row["adjective"];
+        const noun = row["noun"];
+        const number = row["number"];
+        const storyLabel = row["story_label"];
+        if (typeof adjective !== "string" ||
+            typeof noun !== "string" ||
+            typeof number !== "number" ||
+            typeof storyLabel !== "string") {
+            return null;
+        }
+        return { adjective, noun, number, storyLabel };
+    }
+    catch {
+        return null;
+    }
+}
+/**
+ * Persist the chosen candidate as the user's handle snapshot (choosing
+ * again overwrites and frees the old string). Returns the stored
+ * handle, or null on failure (e.g. just taken by someone else).
+ */
+async function vsAuthChooseHandle(parts) {
+    const session = vsAuthReadStoredSession();
+    if (!session)
+        return null;
+    try {
+        const res = await fetch(`${VS_AUTH_URL}/rest/v1/rpc/choose_handle`, {
+            method: "POST",
+            headers: vsAuthHeaders(session.access_token),
+            body: JSON.stringify({
+                p_adjective: parts.adjective,
+                p_noun: parts.noun,
+                p_number: parts.number,
+                p_story_label: parts.storyLabel,
+            }),
+        });
+        if (!res.ok)
+            return null;
+        const payload = await res.json();
+        if (!vsAuthIsRecord(payload))
+            return null;
+        const handle = payload["handle"];
+        return typeof handle === "string" ? handle : null;
     }
     catch {
         return null;
@@ -3496,9 +3578,38 @@ function initPricing() {
     const toggle = must("billingToggle");
     const lblM = must("lblMonthly");
     const lblY = must("lblAnnual");
+    /* Mobile sticky CTA twin toggle (owner request 2026-12-26): kept in
+       sync with the main toggle so the sticky bar's price always offers
+       both billing periods, even when the pricing cards are off-screen. */
+    const toggleMini = document.getElementById("billingToggleMini");
+    const lblMMini = document.getElementById("lblMonthlyMini");
+    const lblAMini = document.getElementById("lblAnnualMini");
+    const stickyPrice = document.getElementById("stickyPrice");
     function applyBilling(annual) {
         lblM.classList.toggle("on", !annual);
         lblY.classList.toggle("on", annual);
+        toggle.checked = annual;
+        if (toggleMini)
+            toggleMini.checked = annual;
+        lblMMini?.classList.toggle("on", !annual);
+        lblAMini?.classList.toggle("on", annual);
+        /* Sticky-bar price line follows the same selection (Aspirant is the
+           first card carrying data-y, i.e. annual pricing). */
+        if (stickyPrice) {
+            const amt = document.querySelector(".plan__amt[data-y]");
+            const monthlyRaw = amt?.dataset.m ?? "";
+            const yearlyRaw = amt?.dataset.y ?? "";
+            const mNum = parseFloat(monthlyRaw.replace(/[^0-9.]/g, ""));
+            const yNum = parseFloat(yearlyRaw.replace(/[^0-9.]/g, ""));
+            if (monthlyRaw && yearlyRaw) {
+                const pct = mNum > 0 && yNum < mNum * 12
+                    ? Math.round((1 - yNum / (mNum * 12)) * 100)
+                    : null;
+                stickyPrice.textContent = annual
+                    ? `${yearlyRaw}/year — 200 questions/day${pct !== null ? ` · Save ${pct}%` : ""}`
+                    : `${monthlyRaw}/mo — 200 questions/day`;
+            }
+        }
         document.querySelectorAll(".plan__amt").forEach((el) => {
             const v = annual ? el.dataset.y : el.dataset.m;
             if (v !== undefined)
@@ -3527,6 +3638,7 @@ function initPricing() {
         });
     }
     toggle.addEventListener("change", () => applyBilling(toggle.checked));
+    toggleMini?.addEventListener("change", () => applyBilling(toggleMini.checked));
     applyBilling(false);
 }
 
