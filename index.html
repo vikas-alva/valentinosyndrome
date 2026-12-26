@@ -2271,7 +2271,7 @@ const PAIRS = [
         credit: "jgmarcelino (Flickr/Wikimedia Commons)", licence: "CC BY 2.0",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Connectome.jpg",
         stem: "A 26-year-old software engineer is evaluated for drug-resistant focal epilepsy, and the neurosurgical team requests diffusion tensor imaging to map white-matter pathways before a possible temporal lobe resection. The tractography reconstruction shown here colours each reconstructed fibre by the principal direction in which water molecules diffuse along it: red-dominant bundles sweep left-to-right across the midline, blue-dominant bundles dive superiorly and inferiorly through the brainstem, and the great green-dominant bundles arch front-to-back within each cerebral hemisphere. Fibres appearing predominantly green in this reconstruction are oriented predominantly in which direction?",
-        options: ["Left-right (mediolateral)", "Anteroposterior", "Superior-inferior (craniocaudal)", "Oblique, without a principal axis"],
+        options: ["Superior-inferior (craniocaudal)", "Oblique, without a principal axis", "Anteroposterior", "Left-right (mediolateral)"],
     },
     {
         /* Real-media pair (2026-12-26): cropped cardiac-cycle animation.
@@ -2295,7 +2295,7 @@ const PAIRS = [
         licence: "Free for commercial use (Wikimedia/Flickr — owner-confirmed 2026-12-26)",
         sourceUrl: "https://commons.wikimedia.org/",
         stem: "During a physiology practical, a healthy 21-year-old volunteer is auscultated while the cardiac cycle is animated on screen. Watch closely as the atria finish emptying, the ventricles begin to contract, and the cusps of the mitral and tricuspid valves swing shut while the chordae tendineae snap taut and the papillary muscles take up tension. At that exact instant the first heart sound (S1) booms through the stethoscope, just before the carotid upstroke. This first heart sound is produced primarily by:",
-        options: ["Closure of the atrioventricular (mitral and tricuspid) valves", "Closure of the aortic and pulmonary valves", "Rapid filling of the ventricles during diastole", "Contraction of the papillary muscles alone"],
+        options: ["Rapid filling of the ventricles during diastole", "Contraction of the papillary muscles alone", "Closure of the atrioventricular (mitral and tricuspid) valves", "Closure of the aortic and pulmonary valves"],
     },
     {
         /* Real-media pair (2026-12-26): polarized urea crystals.
@@ -2317,7 +2317,7 @@ const PAIRS = [
         licence: "CC BY 4.0",
         sourceUrl: "https://wellcomecollection.org/works/t4gkyaj6",
         stem: "A term newborn boy, normal at birth, becomes progressively drowsy over the first 48 hours of life, feeds poorly, and develops tachypnoea and vomiting. Blood ammonia is markedly elevated with respiratory alkalosis; plasma amino acids show raised glutamine and low citrulline. Urine orotic acid is strikingly elevated, yet there is no megaloblastic anaemia. The compound crystallised under polarized light in the image is the end-product of the pathway this infant cannot complete. The most likely enzyme deficiency is:",
-        options: ["Carbamoyl phosphate synthetase I (CPS-I)", "Ornithine transcarbamylase (OTC)", "Argininosuccinate synthetase", "Arginase"],
+        options: ["Carbamoyl phosphate synthetase I (CPS-I)", "Argininosuccinate synthetase", "Ornithine transcarbamylase (OTC)", "Arginase"],
     },
     {
         /* Real-media pair (2026-12-26): multiphoton HeLa fluorescence image.
@@ -2341,7 +2341,7 @@ const PAIRS = [
         licence: "Free for commercial use (Wikimedia/Flickr — owner-confirmed 2026-12-26)",
         sourceUrl: "https://commons.wikimedia.org/",
         stem: "A cell-biology laboratory is imaging a long-established human cell line derived from a cervical carcinoma biopsy, using a multiphoton laser-scanning microscope. In this field the cytoskeleton has been immunofluorescently labelled for tubulin and glows magenta throughout the cytoplasm of every cell, while a DNA-selective cyan fluorophore lights up exactly one large rounded structure in each cell \u2014 occasionally two side by side in cells caught in the act of dividing. The magenta meshwork surrounding each cell is immunostained tubulin. The cyan structures are located in the:",
-        options: ["Nucleus", "Mitochondria", "Golgi apparatus", "Lysosomes"],
+        options: ["Mitochondria", "Lysosomes", "Nucleus", "Golgi apparatus"],
     },
     {
         /* Real-media pair (2026-12-26): polarized-light aspirin 'flower'.
@@ -2363,7 +2363,7 @@ const PAIRS = [
         licence: "CC BY-SA 4.0",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Flower_of_aspirin.JPG",
         stem: "The polarized-light micrograph shows recrystallized crystals of the world's oldest antiplatelet drug. A 62-year-old man taking 75 mg daily of this drug is scheduled for elective spinal surgery. Why must the drug be stopped 7 days before the procedure despite its plasma half-life being only about 15\u201320 minutes?",
-        options: ["Active salicylate metabolites stay bound to plasma albumin for 7 days", "It irreversibly acetylates serine-530 on platelet COX-1, and anucleate platelets cannot synthesize new enzyme", "It induces hepatic CYP2C9, which accelerates prostacyclin breakdown for one week", "It irreversibly blocks platelet P2Y12 ADP receptors until megakaryocytes release new platelets"],
+        options: ["It irreversibly acetylates serine-530 on platelet COX-1, and anucleate platelets cannot synthesize new enzyme", "Active salicylate metabolites stay bound to plasma albumin for 7 days", "It irreversibly blocks platelet P2Y12 ADP receptors until megakaryocytes release new platelets", "It induces hepatic CYP2C9, which accelerates prostacyclin breakdown for one week"],
     },
     {
         /* Real-media pair (2026-12-26): Bipolaris mucoid-impaction field,
@@ -2387,10 +2387,10 @@ const PAIRS = [
         sourceUrl: "https://commons.wikimedia.org/",
         stem: "A 34-year-old woman with poorly controlled asthma presents with recurrent episodes of cough productive of thick, rubbery mucus plugs. She has had two admissions in the past year for wheeze that responds sluggishly to bronchodilators and corticosteroids. Chest imaging shows central bronchiectasis with finger-in-glove mucoid impactions. Bronchoscopy retrieves a tenacious mucus plug; microscopy shows fungal hyphae embedded in eosinophil-rich mucin studded with Charcot\u2013Leyden crystals. Aspergillus precipitins and galactomannan are negative, while total serum IgE is markedly elevated. The most likely organism is:",
         options: [
-            "Aspergillus fumigatus",
             "Bipolaris species",
-            "Rhizopus arrhizus",
             "Candida albicans",
+            "Aspergillus fumigatus",
+            "Rhizopus arrhizus",
         ],
     },
     {
@@ -2413,7 +2413,7 @@ const PAIRS = [
         licence: "CC BY 4.0",
         sourceUrl: "https://wellcomecollection.org/works/m8eqr54n",
         stem: "A body is recovered from a canal after being seen to fall from a bridge. External examination shows no injuries, and the lungs are overinflated with froth at the mouth and nostrils. At autopsy, tissue from a closed cavity \u2014 the femur bone marrow \u2014 is acid-digested, and microscopy reveals abundant intact frustules of the radially symmetric algae shown in the image, with a species profile matching a control sample from the canal water. This finding most strongly supports:",
-        options: ["Antemortem drowning (the victim breathed water in before death)", "Post-mortem submersion of the body in water", "Decomposition artefact unrelated to the cause of death", "Lightning strike with arborescent skin markings"],
+        options: ["Lightning strike with arborescent skin markings", "Decomposition artefact unrelated to the cause of death", "Post-mortem submersion of the body in water", "Antemortem drowning (the victim breathed water in before death)"],
     },
     {
         /* Real-media pair (2026-12-26): Plasmodium ookinetes SEM.
@@ -2435,7 +2435,7 @@ const PAIRS = [
         licence: "CC BY 4.0",
         sourceUrl: "https://wellcomecollection.org/works/bx9pv7cj",
         stem: "A field entomology team dissects Anopheles mosquitoes caught resting indoors in a malaria-endemic district and examines midgut contents by scanning electron microscopy. The image shows two purple, elongated, motile structures \u2014 fertilised zygotes that have just formed in the mosquito stomach after a blood meal containing gametocytes. These ookinetes will now burrow through the midgut wall and, at the next stage of sporogony, develop into:",
-        options: ["Sporozoites inside the salivary glands", "Oocysts on the outer wall of the midgut", "Merozoites invading hepatocytes", "Gametocytes circulating in human blood"],
+        options: ["Sporozoites inside the salivary glands", "Oocysts on the outer wall of the midgut", "Gametocytes circulating in human blood", "Merozoites invading hepatocytes"],
     },
     {
         /* Real-media pair (2026-12-26): coronary CT angiography 3D render.
@@ -2457,7 +2457,7 @@ const PAIRS = [
         licence: "CC BY 4.0",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Coronary_CT_Angiography_Scan.jpg",
         stem: "A 58-year-old man presents with an inferior ST-elevation myocardial infarction (ST elevation in II, III and aVF). A coronary CT angiogram is shown from anterior (left) and posterior (right) angles. On the posterior render, trace the posterior descending artery (PDA) back to the parent vessel that gives it off at the crux. Coronary dominance is defined by that parent vessel, so this circulation is:",
-        options: ["Left-dominant", "Right-dominant", "Co-dominant", "Anomalous left coronary from the pulmonary artery"],
+        options: ["Co-dominant", "Anomalous left coronary from the pulmonary artery", "Right-dominant", "Left-dominant"],
     },
     {
         /* Real-media pair (2026-12-26): opened gallbladder with gallstones.
@@ -2479,7 +2479,7 @@ const PAIRS = [
         licence: "CC BY 3.0",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Gallstones.jpg",
         stem: "A 29-year-old woman with sickle cell disease presents with recurrent right-upper-quadrant pain radiating to the right shoulder, precipitated by fatty meals. Ultrasonography shows multiple small echogenic foci with posterior shadowing packed inside the gallbladder. At cholecystectomy the opened gallbladder contains the numerous hard, black, faceted stones shown in the image. These are most likely:",
-        options: ["Black pigment stones", "Cholesterol stones", "Brown pigment stones", "Mixed stones from gallbladder infection"],
+        options: ["Black pigment stones", "Brown pigment stones", "Mixed stones from gallbladder infection", "Cholesterol stones"],
     },
     {
         /* Real-media pair (2026-12-26): enhanced luteal-phase Pap smear.
@@ -2501,7 +2501,7 @@ const PAIRS = [
         licence: "Public domain",
         sourceUrl: "https://www.flickr.com/photos/97815254@N06/9181725786/",
         stem: "A 27-year-old woman attends for routine cervical screening on day 21 of her menstrual cycle. She is entirely asymptomatic, has no abnormal discharge, and her cervix looks normal on speculum examination. The laboratory reports a cellular smear dominated by large glycogen-rich intermediate squamous cells in folded sheets, many ruptured and lysed, floating in a background crowded with lactobacilli. No koilocytic halos, no clue-cell coating and no fungal pseudohyphae are seen. This finding is:",
-        options: ["Physiological (normal luteal-phase cytolysis)", "CIN 1 / koilocytic change", "Bacterial vaginosis with clue cells", "Candida infection with pseudohyphae"],
+        options: ["Physiological (normal luteal-phase cytolysis)", "Bacterial vaginosis with clue cells", "Candida infection with pseudohyphae", "CIN 1 / koilocytic change"],
     },
     {
         /* Real-media pair (2026-12-26): wrist radiograph in rickets.
@@ -2523,7 +2523,7 @@ const PAIRS = [
         licence: "CC BY-SA 3.0",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:RicketsXray.jpg",
         stem: "An 18-month-old toddler who has been exclusively breastfed without vitamin D supplementation is brought for bowing of the legs and swelling of both wrists. He sits late, has frontal bossing, and a rachitic rosary at the costochondral junctions. The wrist radiograph is shown. Serum calcium is low-normal, phosphate is low, alkaline phosphatase is markedly raised, and parathyroid hormone is elevated. The most likely diagnosis is:",
-        options: ["Vitamin D deficiency rickets", "Scurvy", "Achondroplasia", "X-linked hypophosphataemic rickets"],
+        options: ["Achondroplasia", "X-linked hypophosphataemic rickets", "Scurvy", "Vitamin D deficiency rickets"],
     },
     {
         /* Real-media pair (2026-12-26): fundus photograph, cherry-red spot.
@@ -2545,7 +2545,7 @@ const PAIRS = [
         licence: "CC BY (Creative Commons Attribution)",
         sourceUrl: "https://doi.org/10.52338/aots.2026.5747",
         stem: "A 68-year-old man with type 2 diabetes and hypertension wakes up two hours ago with sudden, complete, painless loss of vision in his left eye. He describes it as a curtain of grey with no flashes, floaters or pain, and there has been no preceding transient episode. Visual acuity is counting fingers with a relative afferent pupillary defect, and the dilated fundus photograph is shown. What is the diagnosis?",
-        options: ["Central retinal artery occlusion", "Central retinal vein occlusion", "Vitreous haemorrhage", "Rhegmatogenous retinal detachment"],
+        options: ["Central retinal vein occlusion", "Central retinal artery occlusion", "Rhegmatogenous retinal detachment", "Vitreous haemorrhage"],
     },
     {
         /* Real-media pair (2026-12-26): attic cholesteatoma otoscopy.
@@ -2567,7 +2567,7 @@ const PAIRS = [
         licence: "CC BY 4.0",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Attic_Cholesteatoma.jpg",
         stem: "A 38-year-old man presents with years of foul-smelling, blood-stained right ear discharge and progressive conductive hearing loss. Otoscopy shows a small perforation in the attic (pars flaccida) of the tympanic membrane with granulation tissue and whitish keratin debris, as shown in the image. The pars tensa is intact. This attic defect carries a high risk of:",
-        options: ["Acquired cholesteatoma with scutum and incus erosion", "Benign central perforation healing spontaneously", "Otitis externa confined to the canal skin", "Glomus tympanicum arising from the promontory"],
+        options: ["Glomus tympanicum arising from the promontory", "Otitis externa confined to the canal skin", "Acquired cholesteatoma with scutum and incus erosion", "Benign central perforation healing spontaneously"],
     },
     {
         /* Real-media pair (2026-12-26): 3D CT bony pelvis.
@@ -2589,7 +2589,7 @@ const PAIRS = [
         licence: "CC BY-SA 3.0",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Pelvis_CT_3d_front_01.jpg",
         stem: "On this 3D CT reconstruction of the bony pelvis, the sacrum lies in the midline (centre) flanked by the iliac bones. Identify the paired articulations immediately lateral to the sacrum that, together with the pubic symphysis, close the pelvic ring and transfer load from the spine to the femora. These joints are:",
-        options: ["Hip (acetabulofemoral) joints", "Sacroiliac joints", "Lumbosacral facet joints", "Pubic symphysis"],
+        options: ["Pubic symphysis", "Hip (acetabulofemoral) joints", "Lumbosacral facet joints", "Sacroiliac joints"],
     },
     {
         /* Real-media pair (2026-12-26): FDG-PET normal brain.
@@ -2611,7 +2611,7 @@ const PAIRS = [
         licence: "Public domain",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Pet_scan_of_a_normal_brain.jpg",
         stem: "This normal axial FDG-PET brain slice is displayed with its metabolic scale (MG GLU) at right. The brightest uptake (yellow-red) forms a peripheral ribbon, while the centre is blue-green. The bright peripheral tissue is:",
-        options: ["White matter", "Cerebral cortex (grey matter)", "Ventricular CSF", "Calvarial bone"],
+        options: ["Calvarial bone", "Ventricular CSF", "White matter", "Cerebral cortex (grey matter)"],
     },
     {
         /* Real-media pair (2026-12-26): Madura foot (mycetoma).
@@ -2633,7 +2633,7 @@ const PAIRS = [
         licence: "CC BY-SA",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Madura_foot.jpg",
         stem: "A 52-year-old agricultural worker from Tamil Nadu, who habitually walks barefoot, presents with a slowly enlarging, painless swelling of the foot over 8 years. Examination shows massive tumefaction with multiple discharging sinus tracts, and the discharge contains firm black granules. There is no fever and lymphadenopathy is absent. The grain colour and chronic indolent course most strongly indicate:",
-        options: ["Eumycetoma due to Madurella mycetomatis", "Actinomycetoma due to Nocardia species", "Sporotrichosis due to Sporothrix schenckii", "Cutaneous tuberculosis due to Mycobacterium tuberculosis"],
+        options: ["Cutaneous tuberculosis due to Mycobacterium tuberculosis", "Eumycetoma due to Madurella mycetomatis", "Sporotrichosis due to Sporothrix schenckii", "Actinomycetoma due to Nocardia species"],
     },
     {
         /* Real-media pair (2026-12-26): stroboscopy of normal vocal cords.
@@ -2658,7 +2658,7 @@ const PAIRS = [
         licence: "CC BY 3.0",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Stroboscopy_Normal_Female_Vocal_Cords.webm",
         stem: "In this stroboscopy clip, both vocal cords abduct and adduct symmetrically through the respiratory cycle, with no immobility on either side. Bilateral cord movement principally indicates intact function of the:",
-        options: ["External branches of the superior laryngeal nerves", "Internal branches of the superior laryngeal nerves", "Recurrent laryngeal nerves", "Glossopharyngeal nerves"],
+        options: ["Glossopharyngeal nerves", "External branches of the superior laryngeal nerves", "Recurrent laryngeal nerves", "Internal branches of the superior laryngeal nerves"],
     },
     {
         /* Real-media pair (2026-12-26): rotating helical 3D DSA loop.
