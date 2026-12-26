@@ -2055,6 +2055,38 @@ async function vsAuthEnsureAppUser(session) {
     }
 }
 /**
+ * Insert rows into a public table via PostgREST with the signed-in
+ * session (attempt/served sync). Returns true only on 2xx; callers keep
+ * their local queue until this returns true. Demo mode never sends and
+ * reports false so queued events are retained in local simulations.
+ */
+async function vsAuthInsertRows(table, rows, opts) {
+    if (VS_DEMO_MODE || !rows.length)
+        return false;
+    const session = await vsAuthGetSession();
+    if (!session)
+        return false;
+    try {
+        const qs = opts?.onConflict
+            ? `?on_conflict=${encodeURIComponent(opts.onConflict)}`
+            : "";
+        const res = await fetch(`${VS_AUTH_URL}/rest/v1/${table}${qs}`, {
+            method: "POST",
+            headers: {
+                ...vsAuthHeaders(session.access_token),
+                Prefer: opts?.ignoreDuplicates
+                    ? "resolution=ignore-duplicates,return=minimal"
+                    : "return=minimal",
+            },
+            body: JSON.stringify(rows),
+        });
+        return res.ok;
+    }
+    catch {
+        return false;
+    }
+}
+/**
  * Sample one random username candidate (nothing stored server-side;
  * refreshing simply re-samples). Returns null on any failure.
  */
@@ -4143,6 +4175,77 @@ function trialToPair(t) {
     };
 }
 
+/* ---- mcq-ids.js ---- */
+/* Pair index -> canonical MCQ UUID (desktop mcq.json ids, the same IDs
+   seeded as stubs in Supabase public.mcqs and published to R2 q/v1).
+   Order: 19 hero pairs (hero-data PAIRS order) + 41 trial MCQs
+   (TRIAL_MCQS order). Generated 2026-12-27 from
+   ~/mcq-bank/worked-examples — regenerate from those mcq.json id fields
+   if the pool order ever changes; keep in lockstep with
+   scripts/publish-mcqs.mjs HERO_DECK_FOLDERS. */
+const PAIR_MCQ_IDS = [
+    "c70c8c47-b9dc-4567-a7d2-2a61fef4ef15",
+    "f0279aac-2071-4177-96a8-386733a99095",
+    "a24c8837-38d4-4f7a-ab18-aaf38ebefe77",
+    "c4d672c3-b3f0-4c20-ab30-d07f860b2fc7",
+    "8475ff06-b0f5-42be-a714-71568660a563",
+    "1331f5fd-539a-4477-bda6-c60cdcee19d5",
+    "adc4875d-2172-4b30-9f9f-9599e74a3011",
+    "b4754211-955a-4992-be19-fedfffdc2799",
+    "cf1f3a3c-d75c-4a2c-a9e7-651f2e372008",
+    "6f35805e-703a-4cbd-b522-c997cfc9b7d2",
+    "c1c784f1-c8cf-4a32-8534-e5fa4d54185f",
+    "1b2ee39e-4907-491a-9a96-2c0898b66fff",
+    "6db55619-3eab-49e9-bd4c-83cf9b65d362",
+    "8e4b42ae-2ea0-4b4e-8942-40047f1f98fd",
+    "42861655-7276-4468-b8d0-896c553a4c99",
+    "608d922e-97a6-4b0a-b40e-2e47993cf6e1",
+    "3a13a03e-e3bd-4780-8b72-258008127b57",
+    "0c64dafb-d2b9-4935-a290-0734dba8f12f",
+    "c22f454b-7243-4040-bec5-2c98ea6b1161",
+    "00000000-0000-4000-8000-075330325691",
+    "00000000-0000-4000-8000-206135495559",
+    "00000000-0000-4000-8000-581235015427",
+    "00000000-0000-4000-8000-297202220237",
+    "00000000-0000-4000-8000-458907685075",
+    "00000000-0000-4000-8000-851960168899",
+    "00000000-0000-4000-8000-544292943651",
+    "00000000-0000-4000-8000-290741337061",
+    "00000000-0000-4000-8000-942105434874",
+    "00000000-0000-4000-8000-823998738869",
+    "00000000-0000-4000-8000-144548300124",
+    "00000000-0000-4000-8000-259350622808",
+    "00000000-0000-4000-8000-861499635471",
+    "00000000-0000-4000-8000-615088345297",
+    "00000000-0000-4000-8000-126206920341",
+    "00000000-0000-4000-8000-108866054054",
+    "00000000-0000-4000-8000-395435496544",
+    "00000000-0000-4000-8000-561645143261",
+    "00000000-0000-4000-8000-902938014758",
+    "00000000-0000-4000-8000-210526509683",
+    "00000000-0000-4000-8000-086872669400",
+    "00000000-0000-4000-8000-228973042812",
+    "00000000-0000-4000-8000-606206144935",
+    "00000000-0000-4000-8000-765138433456",
+    "00000000-0000-4000-8000-947426756077",
+    "00000000-0000-4000-8000-587907154075",
+    "00000000-0000-4000-8000-215915122676",
+    "00000000-0000-4000-8000-786940861819",
+    "00000000-0000-4000-8000-153448921386",
+    "00000000-0000-4000-8000-085405943860",
+    "00000000-0000-4000-8000-764124744122",
+    "00000000-0000-4000-8000-590170652295",
+    "00000000-0000-4000-8000-542651518429",
+    "00000000-0000-4000-8000-333710942679",
+    "00000000-0000-4000-8000-310221620340",
+    "00000000-0000-4000-8000-765585524018",
+    "00000000-0000-4000-8000-148192007779",
+    "00000000-0000-4000-8000-965435036087",
+    "00000000-0000-4000-8000-775146970862",
+    "00000000-0000-4000-8000-152653585309",
+    "00000000-0000-4000-8000-779060739130",
+];
+
 /* ---- dashboard-gate.js ---- */
 
 
@@ -4457,6 +4560,8 @@ function initDashboardGate(onContinue) {
 
 
 
+
+
 /**
  * Dashboard question-attempt screen: plain Method panels, no media
  * plate and no CTA gate for a signed-in student.
@@ -4742,6 +4847,15 @@ function initDashboardAttempt() {
             served.pairIndices.push(index);
             if (isMediaPair(index))
                 served.mediaCount += 1;
+            enqueueSync({
+                kind: "served",
+                sig: servedSig(index, served.date || todayKey()),
+                row: {
+                    mcq_id: PAIR_MCQ_IDS[index],
+                    served_date: served.date || todayKey(),
+                    served_via: "practice",
+                },
+            });
         }
         writeJSON(DASH_SERVED_KEY, served);
         return served;
@@ -4813,6 +4927,126 @@ function initDashboardAttempt() {
     }
     function writeAttemptHistory(history) {
         writeJSON(DASH_HISTORY_KEY, history);
+    }
+    /* Attempt/served sync (2026-12-27): confirmed attempts and fresh
+       serves queue in localStorage, then flush to Supabase
+       attempts/served_questions once signed in (setSyncUser). Rows carry
+       no user_id while queued — it is injected at flush from the ensured
+       app user (RLS requires user_id = current_app_user_id()). Payload
+       fields stay within deployed schema (engagement columns from
+       00000025 are not sent until that migration is applied). */
+    const SYNC_QUEUE_KEY = "vs.sync.queue";
+    const SYNC_DONE_KEY = "vs.sync.done";
+    let syncUserId = null;
+    let syncFlushing = false;
+    function readSyncQueue() {
+        return readLocalJSON(SYNC_QUEUE_KEY, []);
+    }
+    function attemptSig(pairIndex, letter) {
+        return `a:${PAIR_MCQ_IDS[pairIndex]}:${letter}`;
+    }
+    function servedSig(pairIndex, date) {
+        return `s:${PAIR_MCQ_IDS[pairIndex]}:${date}`;
+    }
+    function enqueueSync(event) {
+        const done = readLocalJSON(SYNC_DONE_KEY, []);
+        if (done.indexOf(event.sig) !== -1)
+            return;
+        const queue = readSyncQueue();
+        if (queue.some((e) => e.sig === event.sig))
+            return;
+        queue.push(event);
+        writeLocalJSON(SYNC_QUEUE_KEY, queue);
+        void flushSyncQueue();
+    }
+    async function flushSyncQueue() {
+        if (!syncUserId || syncFlushing)
+            return;
+        const queue = readSyncQueue();
+        if (!queue.length)
+            return;
+        syncFlushing = true;
+        try {
+            const attempts = queue.filter((e) => e.kind === "attempt");
+            const served = queue.filter((e) => e.kind === "served");
+            const acked = new Set();
+            if (attempts.length) {
+                const ok = await vsAuthInsertRows("attempts", attempts.map((e) => ({ ...e.row, user_id: syncUserId })));
+                if (ok)
+                    attempts.forEach((e) => acked.add(e.sig));
+            }
+            if (served.length) {
+                const ok = await vsAuthInsertRows("served_questions", served.map((e) => ({ ...e.row, user_id: syncUserId })), { onConflict: "user_id,mcq_id,served_date", ignoreDuplicates: true });
+                if (ok)
+                    served.forEach((e) => acked.add(e.sig));
+            }
+            if (acked.size) {
+                writeLocalJSON(SYNC_QUEUE_KEY, readSyncQueue().filter((e) => !acked.has(e.sig)));
+                const done = readLocalJSON(SYNC_DONE_KEY, []);
+                writeLocalJSON(SYNC_DONE_KEY, [...done, ...acked].slice(-500));
+            }
+        }
+        finally {
+            syncFlushing = false;
+        }
+    }
+    /* Harvest pre-sync local history/served state once: entries already
+       queued or acked (deterministic sigs) are skipped, so re-running on
+       every load is safe. Harvested attempts timestamp at harvest time
+       (the design-phase history stored no per-attempt time). */
+    function harvestLegacySync() {
+        const done = new Set(readLocalJSON(SYNC_DONE_KEY, []));
+        const queued = new Set(readSyncQueue().map((e) => e.sig));
+        const fresh = [];
+        const nowIso = new Date().toISOString();
+        for (const [k, entry] of Object.entries(readAttemptHistory())) {
+            const idx = Number(k);
+            const sig = attemptSig(idx, entry.letter);
+            if (done.has(sig) || queued.has(sig))
+                continue;
+            const explanation = getAnyExplanation(idx);
+            if (!explanation)
+                continue;
+            fresh.push({
+                kind: "attempt",
+                sig,
+                row: {
+                    mcq_id: PAIR_MCQ_IDS[idx],
+                    selected_answer: entry.letter,
+                    is_correct: entry.letter === explanation.answer,
+                    answer_key_snapshot: explanation.answer,
+                    attempted_at: nowIso,
+                    time_taken_sec: entry.seconds,
+                    source: "practice",
+                    served_date: todayKey(),
+                    served_via: "practice",
+                },
+            });
+        }
+        const servedState = readServed();
+        const servedDate = servedState.date || todayKey();
+        for (const idx of servedState.pairIndices) {
+            const sig = servedSig(idx, servedDate);
+            if (done.has(sig) || queued.has(sig))
+                continue;
+            fresh.push({
+                kind: "served",
+                sig,
+                row: {
+                    mcq_id: PAIR_MCQ_IDS[idx],
+                    served_date: servedDate,
+                    served_via: "practice",
+                },
+            });
+        }
+        if (fresh.length) {
+            writeLocalJSON(SYNC_QUEUE_KEY, [...readSyncQueue(), ...fresh]);
+        }
+        void flushSyncQueue();
+    }
+    function setSyncUser(appUserId) {
+        syncUserId = appUserId;
+        harvestLegacySync();
     }
     function writeAttemptState(patch) {
         const prev = readAttemptState() ?? {
@@ -5110,6 +5344,25 @@ function initDashboardAttempt() {
             ...(prior?.vaultOpened ? { vaultOpened: true } : {}),
         };
         writeAttemptHistory(history);
+        /* First confirm of this pair syncs one attempts row (revisits with
+           a prior entry never re-enqueue). */
+        if (!prior && explanation) {
+            enqueueSync({
+                kind: "attempt",
+                sig: attemptSig(current, key),
+                row: {
+                    mcq_id: PAIR_MCQ_IDS[current],
+                    selected_answer: key,
+                    is_correct: key === explanation.answer,
+                    answer_key_snapshot: explanation.answer,
+                    attempted_at: new Date().toISOString(),
+                    time_taken_sec: Math.floor(elapsed / 1000),
+                    source: "practice",
+                    served_date: todayKey(),
+                    served_via: "practice",
+                },
+            });
+        }
         const btns = qoptions.querySelectorAll(".aopt");
         btns.forEach((btn) => {
             btn.disabled = true;
@@ -5473,7 +5726,14 @@ function initDashboardAttempt() {
             revealed: isKey(legacy),
         });
     }
-    return { serveNext, servePair, showCurrent, takeBait };
+    /* Sync flush triggers: hide/online retry anything still queued. */
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden)
+            void flushSyncQueue();
+    });
+    window.addEventListener("online", () => void flushSyncQueue());
+    harvestLegacySync();
+    return { serveNext, servePair, showCurrent, takeBait, setSyncUser };
 }
 
 /* ---- dashboard-home-data.js ---- */
@@ -7030,6 +7290,9 @@ function initHandlePicker(onChosen) {
         const ensured = await vsAuthEnsureAppUser(session);
         renderHandle(ensured?.handle ?? null);
         handlePicker.setEnsured(ensured);
+        /* Attempt/served sync: queued events flush under this app user. */
+        if (ensured)
+            attempt.setSyncUser(ensured.app_user_id);
         /* TEMPORARY owner-requested Topper showcase (2026-12-26): always
            render the full Topper board/features after sign-in so the design
            can be reviewed, regardless of the account's real tier in dev.

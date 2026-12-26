@@ -2096,6 +2096,38 @@ async function vsAuthEnsureAppUser(session) {
     }
 }
 /**
+ * Insert rows into a public table via PostgREST with the signed-in
+ * session (attempt/served sync). Returns true only on 2xx; callers keep
+ * their local queue until this returns true. Demo mode never sends and
+ * reports false so queued events are retained in local simulations.
+ */
+async function vsAuthInsertRows(table, rows, opts) {
+    if (VS_DEMO_MODE || !rows.length)
+        return false;
+    const session = await vsAuthGetSession();
+    if (!session)
+        return false;
+    try {
+        const qs = opts?.onConflict
+            ? `?on_conflict=${encodeURIComponent(opts.onConflict)}`
+            : "";
+        const res = await fetch(`${VS_AUTH_URL}/rest/v1/${table}${qs}`, {
+            method: "POST",
+            headers: {
+                ...vsAuthHeaders(session.access_token),
+                Prefer: opts?.ignoreDuplicates
+                    ? "resolution=ignore-duplicates,return=minimal"
+                    : "return=minimal",
+            },
+            body: JSON.stringify(rows),
+        });
+        return res.ok;
+    }
+    catch {
+        return false;
+    }
+}
+/**
  * Sample one random username candidate (nothing stored server-side;
  * refreshing simply re-samples). Returns null on any failure.
  */
