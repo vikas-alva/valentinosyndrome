@@ -97,7 +97,6 @@ ul{margin:0;padding:0;list-style:none;}
   font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
   color:var(--crimson);margin-bottom:20px;
 }
-.h1{font-size:clamp(34px,5.2vw,60px);font-weight:600;letter-spacing:-0.025em;line-height:1.08;}
 .lead{font-size:18px;color:var(--text-secondary);line-height:1.7;}
 
 /* Continuous dot texture over the uniform ground — same data URI as landing. */
@@ -149,65 +148,6 @@ ul{margin:0;padding:0;list-style:none;}
 .btn--secondary:hover{box-shadow:inset 0 0 0 1px var(--crimson);color:var(--crimson);}
 .btn--block{width:100%;}
 .btn--lg{padding:14px 28px;font-size:16px;}
-
-/* ============================================================
-   ATTEMPT STAGE — the landing hero's plate + card, copied:
-   large contained plate, smaller card tucked UNDER it
-   (plate overlaps card, never the other way round).
-   No reveal staging here: a working screen shows the
-   question immediately, reduced-motion or not.
-   ============================================================ */
-.hero{padding:36px 0 8px;}
-.hero__head{max-width:780px;margin:0 auto 28px;text-align:center;}
-.hero__head .h1{margin-bottom:14px;font-size:clamp(30px,4.6vw,48px);}
-.hero__head .lead{max-width:600px;margin:0 auto;font-size:16.5px;line-height:1.62;}
-
-.hero__stage{
-  position:relative;display:grid;
-  grid-template-columns:minmax(0,1fr);
-  gap:0;align-items:start;
-  max-width:none;margin:0 auto;
-}
-.hero__visual{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%;}
-.media{
-  position:relative;width:100%;max-width:1100px;height:auto;margin-inline:auto;
-  border-radius:var(--radius-lg);overflow:hidden;
-  background:#F3E9E6;
-  box-shadow:0 16px 36px rgba(28,25,23,.15), 0 4px 14px rgba(28,25,23,.08);
-  aspect-ratio:11/5;max-height:min(52vh,540px);isolation:isolate;
-  --media-pos:50% 50%;
-}
-.media__fill{
-  position:absolute;inset:-24px;z-index:0;
-  background-size:cover;background-position:center;background-repeat:no-repeat;
-  filter:blur(22px) saturate(1.08) brightness(.97);opacity:.85;
-}
-.media__art{position:absolute;inset:0;z-index:1;}
-.media__art > svg,.media__art > img,.media__art > video{
-  width:100%;height:100%;object-fit:contain;object-position:var(--media-pos);
-}
-.media__cap{
-  position:absolute;left:max(16px, calc((100% - 1100px) / 2 + 16px));top:16px;z-index:3;
-  display:flex;align-items:center;flex-wrap:wrap;gap:8px;
-  width:auto;max-width:min(72%,560px);
-  padding:7px 12px;border-radius:999px;
-  background:rgba(253,251,247,.92);
-  box-shadow:0 0 0 1px rgba(28,25,23,.08), 0 6px 18px rgba(28,25,23,.10);
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  font-size:12.5px;line-height:1.45;color:var(--text-muted);
-}
-.media__cap b{font-weight:600;letter-spacing:.02em;color:var(--text-secondary);}
-.media__cap i{width:3px;height:3px;border-radius:50%;background:var(--divider);display:block;}
-
-.qcard{
-  position:relative;z-index:1;
-  width:100%;max-width:680px;margin:-20px auto 0;
-  background:var(--bg-surface);border-radius:var(--radius-lg);
-  border:1px solid var(--divider);
-  box-shadow:0 18px 42px rgba(28,25,23,.14), 0 2px 8px rgba(28,25,23,.07);
-  padding:56px 22px 18px;
-}
-.qmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px;}
 .chip{
   display:inline-flex;align-items:center;gap:7px;
   background:var(--bg-section);border-radius:var(--pill);
@@ -417,7 +357,6 @@ ul{margin:0;padding:0;list-style:none;}
 .dashhead{padding:20px 0 2px;}
 .dashhead__row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;}
 .dashhead .eyebrow{margin-bottom:8px;}
-.dashhead .h1{font-size:clamp(28px,3vw,36px);margin-bottom:6px;}
 .dashhead .lead{font-size:15px;line-height:1.5;max-width:620px;}
 .planline{margin-top:2px;font-size:13px;color:var(--text-muted);}
 .planline b{color:var(--text-primary);font-weight:600;}
@@ -618,9 +557,6 @@ ul{margin:0;padding:0;list-style:none;}
 .tile-ready,.tile-traj,.tile-cal,.tile-weakwrap,.tile-revwrap,.tile-mockwrap{display:flex;}
 .tile-ready .boardtile,.tile-traj .boardtile,.tile-cal .boardtile,.tile-weakwrap .boardtile,.tile-revwrap .boardtile,.tile-mockwrap .boardtile{flex:1;}
 .tile-ready .lockpanel,.tile-traj .lockpanel,.tile-cal .lockpanel,.tile-weakwrap .lockpanel,.tile-revwrap .lockpanel,.tile-mockwrap .lockpanel{flex:1;border-radius:var(--radius-lg);}
-.dashhead__side{max-width:430px;}
-.dashhead__side .lead{font-size:14.5px;line-height:1.5;}
-.dashhead__side .planline{margin-top:6px;}
 .tile-ready{grid-column:span 4;}
 .tile-traj{grid-column:span 4;}
 .tile-cal{grid-column:span 4;}
@@ -656,8 +592,6 @@ ul{margin:0;padding:0;list-style:none;}
 }
 @media (max-width:1100px){
   .nav__links{gap:20px;}
-  .dashhead__side .lead{display:none;}
-  .dashhead__side .planline{margin-top:0;}
 }
 @media (max-width:980px){
   .dashgrid2{grid-template-columns:minmax(0,1fr);}
@@ -794,7 +728,6 @@ ul{margin:0;padding:0;list-style:none;}
 }
 .apanel .btn--primary,.qcard .btn.btn--primary,.modal__card .btn--primary{color:var(--accent);}
 .apanel .btn--primary:hover,.qcard .btn.btn--primary:hover,.modal__card .btn--primary:hover{background:none;color:var(--accent-hover);}
-.qcard .btn.btn--primary:disabled{color:var(--text-muted);text-decoration:none;}
 .apanel .btn--secondary,.minicard .btn--secondary,.qcard .btn--secondary,.lockpanel .btn--secondary{color:var(--crimson);}
 .apanel .btn--secondary:hover,.minicard .btn--secondary:hover,.qcard .btn--secondary:hover,.lockpanel .btn--secondary:hover{background:none;box-shadow:none;color:var(--crimson);opacity:.85;}
 .tilebtn{text-decoration:underline;text-underline-offset:3px;}
@@ -890,25 +823,12 @@ ul{margin:0;padding:0;list-style:none;}
    ≤760 nav collapses, section token 40px.
    ============================================================ */
 @media (max-width:959px){
-  .hero__stage{grid-template-columns:1fr;gap:14px;}
-  .media{width:100%;height:auto;aspect-ratio:4/3;max-height:min(44vh,400px);}
-  .media__cap{
-    position:static;width:100%;max-width:none;margin:8px 0 0;padding:0;
-    background:transparent;box-shadow:none;border-radius:0;
-    backdrop-filter:none;-webkit-backdrop-filter:none;
-  }
-  .qcard{margin:0 auto;padding:20px 20px 18px;}
 }
 @media (max-width:959px) and (max-height:700px){
-  .media{aspect-ratio:16/9;}
 }
 
 @media (max-width:760px){
   :root{--nav-h:64px;--section-y:40px;}
-  .hero{padding:26px 0 56px;}
-  .hero__head{margin-bottom:22px;}
-  .hero__head .h1{font-size:clamp(28px,8.2vw,36px);margin-bottom:10px;}
-  .hero__head .lead{font-size:15.5px;line-height:1.58;}
   .nav__links{
     position:fixed;inset:var(--nav-h) 0 auto;flex-direction:column;align-items:stretch;gap:0;
     background:var(--bg-page);border-bottom:1px solid var(--divider);
@@ -919,10 +839,6 @@ ul{margin:0;padding:0;list-style:none;}
   .nav__links a:last-child{border-bottom:none;}
   .nav__actions .btn--secondary,#logoutBtn{display:none;}
   .nav__toggle{display:flex;}
-  .media{border-radius:14px;}
-  .media__cap{margin-top:8px;font-size:11.5px;}
-  .media__cap b,.media__cap i{display:none;}
-  .qcard{border-radius:14px;padding:18px 16px 16px;}
   .qstem{font-size:15.5px;line-height:1.55;margin-bottom:14px;}
   .options{gap:8px;margin-bottom:14px;}
   .opt{padding:11px 12px;min-height:44px;}
@@ -4733,14 +4649,6 @@ function tierLabel(tier) {
 function isKey(value) {
     return value !== null && KEYS.indexOf(value) !== -1;
 }
-function removeKey(key) {
-    try {
-        sessionStorage.removeItem(key);
-    }
-    catch {
-        /* storage unavailable: the handoff simply will not carry over */
-    }
-}
 function initDashboardAttempt() {
     const qhint = must("qhint");
     const qoptions = must("qoptions");
@@ -5253,12 +5161,12 @@ function initDashboardAttempt() {
         });
         if (letter && isKey(letter) && opts.revealed) {
             /* Restored already-answered question: frozen at its recorded time. */
-            applyReveal(letter, false, opts.seconds ?? null);
+            applyReveal(letter, opts.seconds ?? null);
         }
         else if (historyEntry) {
             /* Already confirmed earlier: locked revealed, frozen at its
                recorded time. Explanation stays opt-in (footer buttons). */
-            applyReveal(historyEntry.letter, false, historyEntry.seconds);
+            applyReveal(historyEntry.letter, historyEntry.seconds);
         }
         else if (letter && isKey(letter)) {
             /* Preserved pick (bait replay / in-progress re-entry): shown
@@ -5366,8 +5274,7 @@ function initDashboardAttempt() {
     /* Selection is the commitment: lock the set, reveal tier labels on
        every row, mark the correct row (accent) and a wrong pick
        (error), then reveal the explanation panel below. */
-    function applyReveal(key, focus, presetSeconds) {
-        const pair = getAnyPair(current);
+    function applyReveal(key, presetSeconds) {
         const explanation = getAnyExplanation(current);
         revealedCurrent = true;
         selectedLetter = key;
@@ -5530,7 +5437,7 @@ function initDashboardAttempt() {
     confirmBtn.addEventListener("click", () => {
         if (!selectedLetter || revealedCurrent)
             return;
-        applyReveal(selectedLetter, true);
+        applyReveal(selectedLetter);
     });
     /* Debrief actions: Next serves the next question; Mark as Weak
        toggles this pair in the design-phase weak list. */
