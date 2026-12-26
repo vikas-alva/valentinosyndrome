@@ -1626,10 +1626,10 @@ ul{margin:0;padding:0;list-style:none;}
     <p id="handleIntro">This is your Valentino Syndrome username, generated from your number story. Tap Refresh for a new one — names you don&rsquo;t pick are never saved.</p>
     <div id="handleUserSection">
       <div class="handlecandidate" id="handleCandidate">Generating&hellip;</div>
-      <div class="handleactions">
-        <button class="btn btn--secondary" type="button" id="handleRefresh">Refresh</button>
-        <button class="btn btn--primary" type="button" id="handleUse">Use this username</button>
-      </div>
+    </div>
+    <div class="handleactions">
+      <button class="btn btn--secondary" type="button" id="handleRefresh">Refresh</button>
+      <button class="btn btn--primary" type="button" id="handleUse">Use this username</button>
     </div>
     <div class="field" id="handlePwdField" hidden>
       <label for="handlePassword">Set a password</label>
@@ -6682,6 +6682,9 @@ function initHandlePicker(onChosen) {
                 : "This is your Valentino Syndrome username, generated from your number story. Tap Refresh for a new one — names you don't pick are never saved.";
         userSection.hidden = false;
         pwdField.hidden = true;
+        refreshBtn.hidden = false;
+        cancelBtn.hidden = mode !== "change";
+        cancelBtn.textContent = "Cancel — keep my current username";
         useBtn.textContent = mode === "change" ? "Use this username" : "Continue";
     }
     function showPasswordStep() {
@@ -6691,6 +6694,9 @@ function initHandlePicker(onChosen) {
             "Your username is saved. Now set a password so you can log in with your email anytime — or keep using magic links. Google accounts never need one.";
         userSection.hidden = true;
         pwdField.hidden = false;
+        refreshBtn.hidden = true;
+        cancelBtn.hidden = false;
+        cancelBtn.textContent = "Skip for now";
         useBtn.textContent = "Set password";
         pwdInput.focus();
     }
