@@ -7413,10 +7413,9 @@ function initHandlePicker(onChosen) {
         catch {
             /* storage unavailable */
         }
-        attempt.showCurrent();
-        showAttempt();
-        /* Returning user just signed out: welcome-back copy (same flow). */
-        openGate("Welcome back", "Sign in to continue where you left off.", "login");
+        /* Signed out: leave the dashboard for the public home page
+           (same destination as the header logo). No gate popup. */
+        window.location.href = "index.html";
     }
     document
         .querySelectorAll("#logoutBtn, [data-logout]")
