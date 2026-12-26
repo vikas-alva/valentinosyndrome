@@ -272,6 +272,9 @@ ul{margin:0;padding:0;list-style:none;}
   background-size:cover;background-position:center;background-repeat:no-repeat;
   filter:blur(22px) saturate(1.08) brightness(.97);opacity:.85;
 }
+/* Pale terracotta sampled from the fundus palette, outside the photograph. */
+.media--fundus{background:#E7C7B5;}
+.media--fundus .media__fill{opacity:.14;}
 .media__art{position:absolute;inset:0;z-index:1;}
 .media__art > svg,.media__art > img,.media__art > video{
   width:100%;height:100%;object-fit:contain;object-position:var(--media-pos);
@@ -291,15 +294,16 @@ ul{margin:0;padding:0;list-style:none;}
 .media__shuffle{
   position:absolute;top:16px;z-index:4;
   right:max(16px, calc((100% - 1100px) / 2 + 16px));
-  width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;
-  border-radius:999px;border:0;cursor:pointer;color:var(--text-secondary);
+  min-height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border-radius:var(--pill);border:0;cursor:pointer;color:var(--text-secondary);
+  font:600 12.5px/1 var(--font-sans);white-space:nowrap;
   background:rgba(253,251,247,.92);
   box-shadow:0 0 0 1px rgba(28,25,23,.08), 0 6px 18px rgba(28,25,23,.10);
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   transition:color .15s ease, transform .15s ease;
 }
 .media__shuffle:hover{color:var(--crimson);}
-.media__shuffle:active{transform:rotate(40deg);}
+.media__shuffle:active{transform:scale(.97);}
 .media__shuffle:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}
 .media__shuffle svg{width:18px;height:18px;display:block;}
 
@@ -928,7 +932,7 @@ html.no-staging .qcard.is-revealed{animation:none;}
     background:transparent;box-shadow:none;border-radius:0;
     backdrop-filter:none;-webkit-backdrop-filter:none;
   }
-  .media__shuffle{top:12px;right:12px;width:44px;height:44px;}
+  .media__shuffle{top:12px;right:12px;min-height:44px;}
   .qcard{margin:0 auto;padding:20px 20px 18px;}
 }
 /* Short phones: give the question more of the first screen by flattening the plate. */
@@ -1062,8 +1066,9 @@ html.no-staging .qcard.is-revealed{animation:none;}
               </g>
             </svg>
           </div>
-          <button type="button" class="media__shuffle" id="heroShuffle" aria-label="Show another question" title="Show another question">
+          <button type="button" class="media__shuffle" id="heroShuffle">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            Reload MCQ
           </button>
         </div>
         <p class="media__cap" id="mediaCap">
@@ -2892,8 +2897,8 @@ let heroNatH = 0;
    width matches the MCQ card width exactly (owner decision 2026-12-23).
    Rendered width under object-fit:contain is height-constrained once the
    plate is at least as wide as the card, so plate height =
-   cardWidth * naturalH / naturalW. Clamped so extreme ratios cannot
-   produce absurd plates; mobile keeps the CSS stacked sizing. */
+   cardWidth * naturalH / naturalW. The height cap allows square images
+   to reach the card edges; mobile keeps the CSS stacked sizing. */
 function alignHeroPlate() {
     const plate = document.querySelector(".media");
     if (!plate || !heroNatW || !heroNatH)
@@ -2908,8 +2913,9 @@ function alignHeroPlate() {
     const card = document.getElementById("qcard");
     if (!card)
         return;
-    const desired = (card.offsetWidth * heroNatH) / heroNatW;
-    const clamped = Math.min(640, Math.max(240, desired));
+    const cardWidth = card.offsetWidth;
+    const desired = (cardWidth * heroNatH) / heroNatW;
+    const clamped = Math.min(Math.max(640, cardWidth), Math.max(240, desired));
     plate.style.height = `${Math.round(clamped)}px`;
     plate.style.maxHeight = "none";
 }
@@ -2935,7 +2941,7 @@ function renderMedia(art, pair) {
         setFill(pair.poster || null);
         let painted = false;
         const onPainted = () => {
-            if (painted)
+            if (painted || v.parentElement !== art)
                 return;
             painted = true;
             heroNatW = v.videoWidth;
@@ -2980,6 +2986,8 @@ function renderMedia(art, pair) {
     img.alt = pair.alt || pair.topic;
     setFill(src);
     const onDecoded = () => {
+        if (img.parentElement !== art)
+            return;
         heroNatW = img.naturalWidth;
         heroNatH = img.naturalHeight;
         alignHeroPlate();
@@ -3035,6 +3043,7 @@ function renderPair(index) {
     if (plate) {
         plate.style.height = "";
         plate.style.maxHeight = "";
+        plate.classList.toggle("media--fundus", pair.mediaKind === "fundus");
     }
     if (pair.pos)
         art.style.setProperty("--media-pos", pair.pos);
