@@ -6627,6 +6627,11 @@ function initHandlePicker(onChosen) {
     let candidate = null;
     let passwordDone = false;
     let mode = "onboard";
+    /* Onboarding runs as two sequential steps (username, then password
+       when required) — never both on screen at once (owner feedback
+       2026-12-26: the stacked layout read as "choose a 6-character
+       username", which is the password rule, not a username rule). */
+    let step = "username";
     function formatHandle(p) {
         const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
         return `Dr.${cap(p.adjective)}${cap(p.noun)}_${p.number}_${p.storyLabel}`;
@@ -6667,16 +6672,36 @@ function initHandlePicker(onChosen) {
         pwdField.classList.remove("invalid");
         showError("");
     }
+    function showUsernameStep() {
+        step = "username";
+        titleEl.textContent =
+            mode === "change" ? "Change your username" : "Choose your username";
+        introEl.textContent =
+            mode === "change"
+                ? "Pick a new one — your current username is freed as soon as you choose."
+                : "This is your Valentino Syndrome username, generated from your number story. Tap Refresh for a new one — names you don't pick are never saved.";
+        userSection.hidden = false;
+        pwdField.hidden = true;
+        useBtn.textContent = mode === "change" ? "Use this username" : "Continue";
+    }
+    function showPasswordStep() {
+        step = "password";
+        titleEl.textContent = "Set a password";
+        introEl.textContent =
+            "Your username is saved. Now set a password so you can log in with your email anytime — or keep using magic links. Google accounts never need one.";
+        userSection.hidden = true;
+        pwdField.hidden = false;
+        useBtn.textContent = "Set password";
+        pwdInput.focus();
+    }
     function configure() {
-        const change = mode === "change";
-        titleEl.textContent = change ? "Change your username" : "Choose your username";
-        introEl.textContent = change
-            ? "Pick a new one — your current username is freed as soon as you choose."
-            : "This is your Valentino Syndrome username, generated from your number story. Tap Refresh for a new one — names you don't pick are never saved.";
-        userSection.hidden = !change && !!ensured?.handle;
-        cancelBtn.hidden = !change;
-        pwdField.hidden = !needsPassword();
-        useBtn.textContent = change ? "Use this username" : "Continue";
+        cancelBtn.hidden = mode !== "change";
+        if (mode === "change" || !ensured?.handle) {
+            showUsernameStep();
+        }
+        else {
+            showPasswordStep();
+        }
     }
     function maybeShow() {
         if (!ensured || modal.classList.contains("open"))
@@ -6706,8 +6731,7 @@ function initHandlePicker(onChosen) {
     useBtn.addEventListener("click", () => {
         void (async () => {
             showError("");
-            const usernameVisible = !userSection.hidden;
-            if (needsPassword()) {
+            if (step === "password") {
                 const pwd = pwdInput.value;
                 const pwdOk = pwd.length >= 6;
                 pwdField.classList.toggle("invalid", !pwdOk);
@@ -6726,12 +6750,11 @@ function initHandlePicker(onChosen) {
                 passwordDone = true;
                 if (ensured)
                     ensured.hasPassword = true;
-                pwdField.hidden = true;
-            }
-            if (!usernameVisible) {
                 close();
                 return;
             }
+            /* Username step: the name is generated for the user — they only
+               accept it or refresh. No typing, no length rule applies here. */
             if (!candidate) {
                 showError("Tap Refresh to generate a username first.");
                 return;
@@ -6746,6 +6769,10 @@ function initHandlePicker(onChosen) {
             if (ensured)
                 ensured.handle = handle;
             onChosen(handle);
+            if (needsPassword()) {
+                showPasswordStep();
+                return;
+            }
             close();
         })();
     });
