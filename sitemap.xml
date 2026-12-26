@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Update <lastmod> whenever a page's content changes materially.
+       Homepage is served at the domain root on deploy (see CONTENT.md);
+       locally it is valentino-preview.html. -->
+  <url>
+    <loc>https://www.valentinosyndrome.com/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.valentinosyndrome.com/legal.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.valentinosyndrome.com/company.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+</urlset>

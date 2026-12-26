@@ -1,0 +1,24 @@
+# Valentino Syndrome
+
+> A question bank for NEET PG and INI CET (Indian postgraduate medical entrance exams): clinical vignettes with explanations written to be understood, plus review tools that show you what you keep getting wrong.
+
+Valentino Syndrome is an exam-preparation platform for MBBS students, MBBS graduates, young doctors and international medical graduates preparing for NEET PG and INI CET. It offers a bank of 3 lakh+ questions (300K+ in international notation), tagged by subject, topic and difficulty, with AI-generated explanations and targeted revision tools. Explorer is free with a one-time allowance of 60 MCQs. Learner costs ₹99/month for 60 MCQs/day and may buy ₹29 recharges for 60 additional MCQs (Learner only; unused credits carry forward). Aspirant costs ₹499/month or ₹3,599/year for 200 MCQs/day, and Topper costs ₹999/month or ₹5,999/year for 300 MCQs/day. Paid questions are served daily within plan quotas into each student's personal library; the full bank is never unlocked at once, and served questions stay in the student's library after any plan change.
+
+## Key pages
+
+- [Home](https://www.valentinosyndrome.com/): question bank overview, animated sample question, library search/filter demo, method, pricing and FAQ.
+- [Legal](https://www.valentinosyndrome.com/legal.html): privacy policy, terms of use, cookie policy, and the licences & attribution register.
+- [Company](https://www.valentinosyndrome.com/company.html): about, editorial standards, how to report a question, and contact.
+
+## Facts for citation
+
+- Brand: Valentino Syndrome (www.valentinosyndrome.com)
+- Exams prepared for: NEET PG, INI CET
+- Bank size: 3 lakh+ questions (300K+)
+- Subjects: 19 NEET PG subjects
+- Pricing model: Explorer ₹0 (60 MCQs one-time); Learner ₹99/month (60/day, monthly only, optional ₹29 Learner-only recharge for +60 credits); Aspirant ₹499/month or ₹3,599/year (200/day); Topper ₹999/month or ₹5,999/year (300/day), in INR
+- Not affiliated with any examination authority. Educational use only.
+
+## Licences
+
+Learning material and media are drawn from open repositories under permissive licences. Per-collection sources and the attribution rule are in the Licences section: https://www.valentinosyndrome.com/legal.html#licences

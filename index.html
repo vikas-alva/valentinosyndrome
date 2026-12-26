@@ -1,17 +1,3397 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Coming Soon</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #f0f0f0; text-align: center; }
-        h1 { color: #333; }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Valentino Syndrome — NEET PG &amp; INI CET Question Bank</title>
+<meta name="description" content="A question bank for NEET PG and INI CET: 3 lakh+ clinical MCQs with explanations written to be understood, plus review tools that show you what you keep getting wrong." />
+<link rel="canonical" href="https://www.valentinosyndrome.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Valentino Syndrome" />
+<meta property="og:title" content="Valentino Syndrome — NEET PG &amp; INI CET Question Bank" />
+<meta property="og:description" content="Serious preparation, one question at a time. 3 lakh+ clinical MCQs with explanations, for NEET PG and INI CET." />
+<meta property="og:url" content="https://www.valentinosyndrome.com/" />
+<meta property="og:image" content="https://www.valentinosyndrome.com/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Valentino Syndrome — NEET PG &amp; INI CET Question Bank" />
+<meta name="twitter:description" content="Serious preparation, one question at a time. 3 lakh+ clinical MCQs with explanations, for NEET PG and INI CET." />
+<meta name="twitter:image" content="https://www.valentinosyndrome.com/og-image.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.valentinosyndrome.com/#org",
+      "name": "Valentino Syndrome",
+      "url": "https://www.valentinosyndrome.com/",
+      "logo": "https://www.valentinosyndrome.com/logo.svg",
+      "description": "A question bank for NEET PG and INI CET: clinical vignettes with explanations written to be understood, plus review tools that show you what you keep getting wrong."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.valentinosyndrome.com/#site",
+      "url": "https://www.valentinosyndrome.com/",
+      "name": "Valentino Syndrome",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://www.valentinosyndrome.com/#org" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What do I get on the free tier?", "acceptedAnswer": { "@type": "Answer", "text": "Explorer gives you 60 MCQs once, across all available subjects and difficulty levels, with the correct answer, explanation, a basic performance summary and access to the MCQ practice interface. Questions served into your library stay available after you change plans." } },
+        { "@type": "Question", "name": "Why are there daily limits?", "acceptedAnswer": { "@type": "Answer", "text": "Real preparation is a daily habit rather than a weekend binge. Paid allowances reset each day to keep practice sustainable; Explorer’s 60 questions are a one-time trial. Learner students can also buy a ₹29 recharge for 60 additional MCQs, and unused recharge credits carry forward." } },
+        { "@type": "Question", "name": "Can I use it on a phone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The question interface is built mobile-first, because most of the study happens on a phone during travel or in between ward rounds. The layout, tap targets and image zoom are all tuned for a small screen." } },
+        { "@type": "Question", "name": "What happens if an answer or explanation turns out to be wrong?", "acceptedAnswer": { "@type": "Answer", "text": "Write to contact@valentinosyndrome.com with the topic and what looks wrong. Corrections are logged with an audit trail, and your past attempts keep the answer that was live at the time — history is never rewritten retroactively." } },
+        { "@type": "Question", "name": "Do I get mock exams?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, from the Aspirant tier and above. Mock exams use a different interaction rule to practice: the timer runs, questions advance automatically, and answers are only revealed once the paper is submitted." } },
+        { "@type": "Question", "name": "Can I cancel?", "acceptedAnswer": { "@type": "Answer", "text": "At any time, from your account. Annual plans (Aspirant and Topper) are paid upfront for 12 months. Access continues until the end of the period you have already paid for, and there is no lock-in on annual plans." } }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- Fonts: Fraunces (display/serif), Inter (UI/body). Logo is a vector SVG (logo.svg) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+<script>
+/* Hero staging. Set here, before the card paints, so there is no flash of a
+   fully-visible card. The fail-safe timer guarantees the card appears even if
+   the main script never runs: the question must never be withheld by a delay. */
+(function(){
+  document.documentElement.classList.add('js');
+  var c = navigator.connection || {};
+  if(c.saveData || /^(2g|slow-2g)$/.test(c.effectiveType || '')){
+    document.documentElement.classList.add('no-staging');
+  }
+  setTimeout(function(){
+    var card = document.getElementById('qcard');
+    if(card) card.classList.add('is-revealed');
+  }, 1000);
+})();
+</script>
+
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --bg-page:#FDFBF7;
+  --bg-section:#FAF8F3;
+  --bg-surface:#FFFFFF;
+  --text-primary:#1C1917;
+  --text-secondary:#78716C;
+  --text-muted:#6F6862;
+  --divider:#E7E5E4;
+  --accent:#D6336C;
+  --accent-hover:#C02A5E;
+  --accent-light:#FDF2F2;
+  --focus-ring:#B83A5A;
+  --success:#047857;
+  --success-light:#ECFDF5;
+  --error:#B91C1C;
+  --error-light:#FEF2F2;
+  --crimson:#9F2440;
+
+  --radius:16px;
+  --radius-lg:24px;
+  --radius-xl:32px;
+  --pill:9999px;
+
+  --shadow-soft:0 1px 3px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:0 4px 12px rgba(0,0,0,.05), 0 2px 4px rgba(0,0,0,.04);
+  --shadow-lg:0 12px 32px rgba(0,0,0,.07), 0 4px 8px rgba(0,0,0,.04);
+  --shadow-modal:0 24px 64px rgba(0,0,0,.16), 0 8px 16px rgba(0,0,0,.06);
+
+  --font-display:"Fraunces",Georgia,serif;
+  --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+
+  /* One rhythm for every section boundary — prevents double-padding gaps. */
+  --section-y:45px;
+  --nav-h:72px;
+  --maxw:1200px;
+}
+
+.dark{
+  --bg-page:#1C1917;
+  --bg-section:#292524;
+  --bg-surface:#292524;
+  --text-primary:#FAFAF9;
+  --text-secondary:#A8A29E;
+  --text-muted:#9A938C;
+  --divider:#44403C;
+  --crimson:#D98BA0;
+  --accent:#E86B5A;
+  --accent-hover:#F08372;
+  --accent-light:#3D1F1D;
+  --focus-ring:#F08372;
+  --success:#34D399;
+  --error:#F87171;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--bg-page);
+  color:var(--text-primary);
+  font-family:var(--font-sans);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img,svg{display:block;max-width:100%;}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none;}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3,h4{margin:0;font-family:var(--font-display);font-weight:600;line-height:1.15;letter-spacing:-0.015em;}
+p{margin:0;}
+ul{margin:0;padding:0;list-style:none;}
+::selection{background:var(--accent-light);color:var(--accent);}
+
+:focus-visible{
+  outline:2px solid var(--focus-ring);
+  outline-offset:3px;
+  border-radius:4px;
+}
+
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+.read{max-width:720px;margin:0 auto;}
+.section{padding:var(--section-y) 0;}
+.eyebrow{
+  font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--crimson);margin-bottom:20px;
+}
+.h1{font-size:clamp(34px,5.2vw,60px);font-weight:600;letter-spacing:-0.025em;line-height:1.08;}
+.h2{font-size:clamp(28px,3.4vw,40px);font-weight:600;letter-spacing:-0.02em;}
+.h3{font-size:20px;font-weight:600;letter-spacing:-0.01em;}
+.lead{font-size:18px;color:var(--text-secondary);line-height:1.7;}
+.muted{color:var(--text-secondary);}
+
+/* ============================================================
+   LOGO  (vector wordmark — logo.svg, generated from Fraunces 700/opsz 26 + Meie Script outlines)
+   ============================================================ */
+.logo{position:relative;display:block;width:199.47px;height:56.19px;}
+.logo img{position:absolute;left:-.35px;top:2.65px;width:194.74px;height:auto;}
+.logo--sm{width:142.89px;height:42.19px;}
+.logo--sm img{left:-.25px;top:3.25px;width:140.54px;}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav{
+  position:sticky;top:0;z-index:60;height:var(--nav-h);
+  display:flex;align-items:center;
+  transition:background .25s ease, box-shadow .25s ease, backdrop-filter .25s ease;
+}
+.nav.scrolled{
+  background:rgba(253,251,247,.82);
+  backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  box-shadow:0 1px 0 var(--divider);
+}
+.nav__inner{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;}
+.nav__links{display:flex;align-items:center;gap:32px;}
+.nav__links a{font-size:14.5px;font-weight:500;color:var(--text-secondary);transition:color .15s;}
+.nav__links a:hover{color:var(--text-primary);}
+.nav__actions{display:flex;align-items:center;gap:10px;}
+.nav__toggle{display:none;width:40px;height:40px;border-radius:10px;align-items:center;justify-content:center;}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:var(--pill);font-weight:500;font-size:15px;
+  padding:11px 22px;transition:background .18s ease,color .18s ease,transform .12s ease,box-shadow .18s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:translateY(1px);}
+.btn--primary{background:var(--accent);color:#fff;}
+.btn--primary:hover{background:var(--accent-hover);}
+.btn--primary:disabled{background:#E7E5E4;color:#5E5751;cursor:not-allowed;transform:none;}
+.btn--secondary{background:transparent;color:var(--crimson);box-shadow:inset 0 0 0 1px var(--divider);}
+.btn--secondary:hover{box-shadow:inset 0 0 0 1px var(--crimson);color:var(--crimson);}
+.btn--ghost{background:transparent;color:var(--text-secondary);padding-left:12px;padding-right:12px;}
+.btn--ghost:hover{color:var(--text-primary);}
+.btn--block{width:100%;}
+.btn--lg{padding:14px 28px;font-size:16px;}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{padding:18px 0 72px;}
+.hero__head{max-width:780px;margin:0 auto 18px;text-align:center;}
+.hero__head .eyebrow{margin-bottom:14px;}
+.hero__head .h1{margin-bottom:12px;font-size:clamp(30px,4.6vw,54px);line-height:1.02;}
+.hero__head .lead{max-width:600px;margin:0 auto;font-size:17px;line-height:1.62;}
+
+/* Plate-first stage: the media plate occupies the stage alone, above the
+   smaller question card. On desktop the card tucks under the plate's bottom
+   edge — the plate overlaps the card, never the other way round. */
+.hero__stage{
+  position:relative;display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:0;align-items:start;
+  max-width:none;margin:0 auto;
+}
+/* Ambient halo (real-media pairs only, owner decision 2026-12-23): the
+   same image as the plate fill, heavily blurred at very low opacity,
+   centred behind the plate and fading before the trust row. Derived from
+   the image — never a decorative CSS gradient — and the solid card above
+   it keeps all text contrast independent of the tint. */
+.hero__halo{
+  position:absolute;top:-90px;bottom:-150px;left:50%;transform:translateX(-50%);
+  width:min(1320px,98vw);z-index:0;pointer-events:none;
+  background-size:cover;background-position:center top;background-repeat:no-repeat;
+  filter:blur(48px) saturate(1.15) brightness(1.02);opacity:.5;
+  -webkit-mask-image:radial-gradient(ellipse 78% 68% at 50% 42%, #000 30%, transparent 72%);
+          mask-image:radial-gradient(ellipse 78% 68% at 50% 42%, #000 30%, transparent 72%);
+}
+
+/* --- media plate: the hero. Large and taller than a banner, height-capped so
+   the tucked card can still enter the first screen. --- */
+.hero__visual{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%;}
+.media{
+  position:relative;width:100%;max-width:1100px;height:auto;margin-inline:auto;
+  border-radius:var(--radius-lg);overflow:hidden;
+  background:#F3E9E6;
+  box-shadow:0 16px 36px rgba(28,25,23,.15), 0 4px 14px rgba(28,25,23,.08);
+  aspect-ratio:11/5;max-height:min(58vh,520px);isolation:isolate;
+  --media-pos:50% 50%;
+}
+.media__fill{
+  position:absolute;inset:-24px;z-index:0;
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  filter:blur(22px) saturate(1.08) brightness(.97);opacity:.85;
+}
+.media__art{position:absolute;inset:0;z-index:1;}
+.media__art > svg,.media__art > img,.media__art > video{
+  width:100%;height:100%;object-fit:contain;object-position:var(--media-pos);
+}
+.media__cap{
+  position:absolute;left:max(16px, calc((100% - 1100px) / 2 + 16px));top:16px;z-index:3;
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px;
+  width:auto;max-width:min(72%,560px);
+  padding:7px 12px;border-radius:999px;
+  background:rgba(253,251,247,.92);
+  box-shadow:0 0 0 1px rgba(28,25,23,.08), 0 6px 18px rgba(28,25,23,.10);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  font-size:12.5px;line-height:1.45;color:var(--text-muted);
+}
+.media__cap b{font-weight:600;letter-spacing:.02em;color:var(--text-secondary);}
+.media__cap i{width:3px;height:3px;border-radius:50%;background:var(--divider);display:block;}
+.media__shuffle{
+  position:absolute;top:16px;z-index:4;
+  right:max(16px, calc((100% - 1100px) / 2 + 16px));
+  width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:999px;border:0;cursor:pointer;color:var(--text-secondary);
+  background:rgba(253,251,247,.92);
+  box-shadow:0 0 0 1px rgba(28,25,23,.08), 0 6px 18px rgba(28,25,23,.10);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  transition:color .15s ease, transform .15s ease;
+}
+.media__shuffle:hover{color:var(--crimson);}
+.media__shuffle:active{transform:rotate(40deg);}
+.media__shuffle:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}
+.media__shuffle svg{width:18px;height:18px;display:block;}
+
+.qcard{
+  position:relative;z-index:1;
+  width:100%;max-width:680px;margin:-20px auto 0;
+  background:var(--bg-surface);border-radius:var(--radius-lg);
+  border:1px solid var(--divider);
+  box-shadow:0 18px 42px rgba(28,25,23,.14), 0 2px 8px rgba(28,25,23,.07);
+  padding:56px 22px 18px;
+}
+.qmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px;}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--bg-section);border-radius:var(--pill);
+  padding:4px 10px;font-size:12px;font-weight:500;color:var(--text-secondary);
+}
+.chip--accent{background:var(--bg-section);color:var(--text-secondary);}
+.dot{width:4px;height:4px;border-radius:50%;background:var(--text-muted);}
+.diff{display:inline-flex;gap:3px;align-items:center;}
+.diff i{width:6px;height:6px;border-radius:50%;background:var(--divider);display:block;}
+.diff i.on{background:var(--text-secondary);}
+
+.qstem{
+  font-size:16.5px;line-height:1.55;color:var(--text-primary);
+  max-width:62ch;text-wrap:pretty;margin-bottom:18px;
+}
+
+.options{border:0;padding:0;margin:0 0 18px;display:grid;gap:9px;}
+.options legend{padding:0;margin-bottom:2px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);}
+.opt{
+  display:flex;align-items:flex-start;gap:12px;
+  border-radius:12px;padding:12px 14px;cursor:pointer;
+  background:var(--bg-page);
+  box-shadow:inset 0 0 0 1px var(--divider);
+  transition:box-shadow .15s ease, background .15s ease;
+}
+.opt:hover{box-shadow:inset 0 0 0 1px #D6D3D1;background:#FBF9F6;}
+.opt input{position:absolute;opacity:0;width:0;height:0;}
+.opt__mark{
+  flex:0 0 auto;width:20px;height:20px;margin-top:1px;border-radius:50%;
+  box-shadow:inset 0 0 0 1.5px #D6D3D1;background:transparent;
+  display:flex;align-items:center;justify-content:center;
+  transition:box-shadow .15s ease,background .15s ease;
+}
+.opt__mark::after{content:"";width:9px;height:9px;border-radius:50%;background:#fff;transform:scale(0);transition:transform .15s ease;}
+.opt__label{font-size:15px;line-height:1.5;}
+.opt__key{font-weight:600;color:var(--text-muted);margin-right:6px;}
+.opt:has(input:checked){
+  background:var(--accent-light);
+  box-shadow:inset 0 0 0 1.5px var(--accent);
+}
+.opt:has(input:checked) .opt__mark{box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--accent);}
+.opt:has(input:checked) .opt__mark::after{transform:scale(1);}
+.opt:has(input:checked) .opt__key{color:var(--accent-hover);}
+
+/* Keyboard focus has to be visible on the whole row, not the hidden radio. */
+.opt:focus-within{
+  box-shadow:0 0 0 2px var(--bg-surface), 0 0 0 4px var(--focus-ring);
+}
+
+.qfoot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.qhint{font-size:13px;color:var(--text-muted);}
+
+/* ------------------------------------------------------------
+   HERO REVEAL
+   Media paints first; the card fades in a beat later. Only opacity
+   and transform animate, so there is no layout shift and no scroll.
+   `html.js` is set by an inline script in <head>; the fail-safe
+   timer there guarantees the card appears even if this never runs.
+   ------------------------------------------------------------ */
+.js .qcard{opacity:0;}
+.js .qcard.is-revealed{animation:cardReveal .55s cubic-bezier(.22,.61,.36,1) both;}
+@keyframes cardReveal{
+  from{opacity:0;transform:translateY(-10px);}
+  to{opacity:1;transform:none;}
+}
+html.no-staging .qcard{opacity:1 !important;}
+html.no-staging .qcard.is-revealed{animation:none;}
+@media (prefers-reduced-motion:reduce){
+  .js .qcard{opacity:1;}
+  .js .qcard.is-revealed{animation:none;}
+}
+
+.trustrow{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;
+  margin-top:44px;font-size:13.5px;color:var(--text-secondary);
+}
+.trustrow span{display:inline-flex;align-items:center;gap:10px;}
+.trustrow b{font-weight:600;color:var(--text-primary);}
+.trustrow i{width:3px;height:3px;border-radius:50%;background:var(--text-muted);display:block;}
+
+/* ============================================================
+   LIBRARY — WORKING APP MOCK
+   The stat band becomes the product in miniature: live search,
+   subject chips, difficulty segmented control, miniature cards,
+   and a weak-topics panel. Sample data, labelled as such.
+   ============================================================ */
+.appmock{background:var(--bg-surface);border:1px solid var(--divider);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);overflow:hidden;text-align:left;}
+.appmock__bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 18px;border-bottom:1px solid var(--divider);background:#FBF9F6;}
+.appmock__search{
+  flex:1 1 240px;display:flex;align-items:center;gap:10px;
+  background:var(--bg-surface);border:1px solid var(--divider);border-radius:999px;padding:10px 16px;
+  color:var(--text-muted);transition:border-color .15s ease, box-shadow .15s ease;
+}
+.appmock__search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light);}
+.appmock__search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:var(--text-primary);}
+.appmock__search input::placeholder{color:var(--text-muted);}
+.appmock__count{font-size:12.5px;color:var(--text-muted);white-space:nowrap;}
+.appmock__sample{
+  margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--crimson);background:var(--accent-light);border-radius:999px;padding:6px 11px;white-space:nowrap;
+}
+.appmock__body{display:grid;grid-template-columns:262px minmax(0,1fr);min-height:340px;}
+.librail{border-right:1px solid var(--divider);padding:20px;display:flex;flex-direction:column;gap:22px;background:var(--bg-surface);}
+.librail h3,.weak h3{font-family:var(--font-sans);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-primary);margin-bottom:12px;}
+.librail h3 span{color:var(--text-muted);font-weight:500;letter-spacing:.06em;text-transform:none;}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;}
+.fchip{
+  border:1px solid var(--divider);background:var(--bg-page);border-radius:999px;
+  padding:6px 12px;font-size:12.5px;font-weight:500;color:var(--text-secondary);
+  transition:background .15s ease,color .15s ease,border-color .15s ease;
+}
+.fchip:hover{border-color:var(--text-primary);color:var(--text-primary);}
+.fchip.is-on{background:var(--text-primary);border-color:var(--text-primary);color:#fff;}
+.seg{display:flex;background:var(--bg-page);border:1px solid var(--divider);border-radius:999px;padding:3px;}
+.seg button{flex:1;border-radius:999px;padding:7px 4px;font-size:12px;font-weight:600;color:var(--text-secondary);transition:background .15s ease,color .15s ease;}
+.seg button.is-on{background:var(--accent);color:#fff;}
+.weak__row{margin-bottom:12px;}
+.weak__lab{display:flex;justify-content:space-between;font-size:13px;color:var(--text-secondary);margin-bottom:6px;}
+.weak__lab b{font-weight:600;color:var(--text-primary);}
+.weak__track{height:7px;border-radius:999px;background:var(--divider);}
+.weak__track i{position:relative;display:block;height:100%;width:0;border-radius:999px;background:var(--crimson);transition:width 1s ease .15s;}
+.weak__track i::after{content:"";position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:11px;height:11px;border-radius:50%;background:#fff;border:2.5px solid var(--crimson);}
+.weak.is-in .weak__track i{width:var(--w,50%);}
+.weak__note{font-size:11.5px;color:var(--text-muted);margin-top:2px;}
+.libreset{align-self:flex-start;font-size:12.5px;font-weight:600;color:var(--crimson);text-decoration:underline;text-underline-offset:3px;padding:0;}
+.libresults{padding:20px;background:var(--bg-page);}
+.minicards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.minicard{
+  background:var(--bg-surface);border:1px solid var(--divider);border-radius:16px;
+  padding:16px;display:flex;flex-direction:column;gap:10px;
+}
+.minicard__tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.minicard__tags span{background:var(--bg-section);border-radius:999px;padding:3px 9px;font-size:11px;font-weight:500;color:var(--text-secondary);}
+.minicard__tags .minicard__diff{background:transparent;padding:3px 2px;display:inline-flex;align-items:center;gap:6px;}
+.minicard__stem{
+  font-size:14px;line-height:1.55;color:var(--text-primary);
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;
+}
+.minicard__opt{
+  display:flex;align-items:center;gap:8px;margin-top:auto;
+  font-size:12.5px;padding:8px 10px;border-radius:10px;
+  background:var(--bg-page);border:1px solid var(--divider);color:var(--text-secondary);
+}
+.minicard__opt b{font-weight:700;color:var(--text-muted);}
+.minicard__opt em{margin-left:auto;font-style:normal;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;}
+.minicard__opt.is-wrong{border-color:var(--error);background:var(--error-light);color:#7F1D1D;}
+.minicard__opt.is-wrong em{color:var(--error);}
+.minicard__opt.is-correct{border-color:var(--success);background:var(--success-light);color:var(--text-primary);}
+.minicard__opt.is-correct em{color:var(--success);}
+.minicard__meta{font-size:12px;color:var(--text-muted);margin-top:auto;}
+.minicard__practice{color:var(--crimson);font-weight:600;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;padding:6px 2px;min-height:32px;text-align:left;}
+.libempty{text-align:center;color:var(--text-muted);font-size:14px;line-height:1.6;padding:40px 12px;}
+.libempty button{color:var(--crimson);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+@media (prefers-reduced-motion:reduce){
+  .weak__track i{transition:none;}
+}
+
+/* ============================================================
+   METHOD — ANATOMY OF A QUESTION
+   A functional diagram, not decoration: one real question on the left,
+   its explanation on the right, with the three steps as miniature
+   interface fragments beneath. No pinning, no library — a single
+   quiet reveal on entry.
+   ============================================================ */
+.anatomy{max-width:1060px;margin:0 auto;}
+.js .anatomy{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease;}
+.js .anatomy.is-in{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){
+  .js .anatomy{opacity:1;transform:none;transition:none;}
+}
+.anatomy__grid{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);align-items:stretch;}
+.apanel{
+  min-width:0;
+  background:var(--bg-surface);border:1px solid var(--divider);
+  border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);padding:24px;
+}
+.apanel__head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+.apanel__tag{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--crimson);}
+.apanel__diff{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:var(--text-secondary);}
+.apanel__stem{font-size:16.5px;line-height:1.6;color:var(--text-primary);margin-bottom:18px;}
+.aopts{display:grid;gap:8px;}
+.aopt{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border:1px solid var(--divider);border-radius:12px;
+  background:var(--bg-page);font-size:14px;color:var(--text-secondary);
+}
+.aopt__key{
+  flex:0 0 auto;width:22px;height:22px;border-radius:50%;
+  border:1.5px solid var(--divider);color:var(--text-muted);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;
+}
+.aopt em{margin-left:auto;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);white-space:nowrap;}
+.aopt.is-correct{background:var(--success-light);border-color:var(--success);color:var(--text-primary);}
+.aopt.is-correct .aopt__key{background:var(--success);border-color:var(--success);color:#fff;}
+.aopt.is-correct em{color:var(--success);}
+.apanel__text{font-size:15px;line-height:1.65;color:var(--text-secondary);margin-bottom:18px;}
+.apanel__verdict{
+  font-size:15px;font-weight:700;color:var(--text-primary);
+  background:var(--bg-page);border:1px solid var(--divider);border-left:3px solid var(--success);
+  border-radius:8px;padding:12px 14px;margin-bottom:16px;line-height:1.5;
+}
+.apanel__verdict span{display:block;font-size:13px;font-weight:400;color:var(--text-secondary);margin-top:4px;}
+.badge{
+  font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;
+}
+.badge--correct{color:var(--success);}
+.badge--fatal{color:var(--error);}
+.badge--secondary{color:var(--text-secondary);}
+.atable{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px;}
+.atable th{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);text-align:left;padding:10px 0;border-bottom:1px solid var(--divider);}
+.atable td{padding:17px 0;border-bottom:1px solid var(--divider);color:var(--text-secondary);vertical-align:top;line-height:1.6;overflow-wrap:anywhere;}
+.atable td:first-child{font-weight:600;color:var(--text-primary);white-space:normal;overflow-wrap:anywhere;padding-right:14px;}
+.atable td:nth-child(2){padding-right:28px;white-space:nowrap;vertical-align:top;padding-top:20px;}
+.atable .badge{font-size:9.5px;letter-spacing:.14em;position:relative;top:1px;}
+@media (max-width:760px){
+  .atable td:first-child{white-space:normal;}
+}
+.atable .v-correct{color:var(--accent-hover);font-weight:600;}
+.atable .v-fatal{color:var(--error);font-weight:600;}
+.apanel__source{font-size:12.5px;line-height:1.55;color:var(--text-muted);border-top:1px solid var(--divider);padding-top:12px;}
+.apanel__source b{color:var(--text-secondary);font-weight:600;}
+.anatomy__link{display:flex;align-items:center;justify-content:center;}
+.anatomy__link span{position:relative;width:100%;height:1px;background:var(--divider);}
+.anatomy__link span::after{
+  content:"";position:absolute;right:0;top:-3.5px;width:7px;height:7px;
+  border-top:1.5px solid var(--text-muted);border-right:1.5px solid var(--text-muted);
+  transform:rotate(45deg);
+}
+.anatomy__legend{
+  display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin-top:18px;
+  font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);text-align:center;
+}
+.anatomy__legend b{color:var(--crimson);font-weight:700;}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px;padding:0;list-style:none;}
+.step{
+  background:var(--bg-surface);border:1px solid var(--divider);
+  border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);padding:20px;
+}
+.step__viz{
+  height:88px;border:1px solid var(--divider);border-radius:12px;
+  background:var(--bg-page);padding:12px;margin-bottom:16px;overflow:hidden;
+}
+.vchip{
+  display:inline-block;background:var(--accent-light);color:var(--crimson);
+  font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:4px 8px;border-radius:999px;margin-bottom:10px;
+}
+.vline{display:block;height:7px;border-radius:999px;background:#DED8CE;margin-bottom:8px;}
+.vrowline{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.vtick{
+  flex:0 0 auto;width:16px;height:16px;border-radius:50%;
+  background:var(--accent);color:#fff;font-size:10px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.vrowline .vline{margin-bottom:0;}
+.vbars{display:flex;align-items:flex-end;gap:9px;height:54px;padding-top:2px;}
+.vbars i{display:block;width:22px;border-radius:4px 4px 0 0;background:#CFC8BA;}
+.vbars i:last-child{background:var(--accent);}
+.step__num{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--accent);margin-bottom:8px;}
+.step h3{font-size:17px;margin-bottom:8px;}
+.step p{font-size:14px;color:var(--text-secondary);line-height:1.6;}
+
+/* ============================================================
+   DASHBOARD TEASER — presents the full analytics capability set
+   (the dashboard's deepest tier) WITHOUT naming any plan/tier.
+   Illustrative tiles only, labelled sample data; links nowhere
+   (the product surface is design-phase and unlinked — see TASKS.md).
+   ============================================================ */
+.dashboard{max-width:1060px;margin:0 auto;}
+.dashgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;}
+.dtile{
+  background:var(--bg-surface);border:1px solid var(--divider);
+  border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);padding:18px;min-width:0;
+  display:flex;flex-direction:column;
+}
+.dtile--ready{grid-column:span 4;}
+.dtile--traj{grid-column:span 4;}
+.dtile--weak{grid-column:span 4;}
+.dtile--rev{grid-column:span 6;}
+.dtile--mock{grid-column:span 6;}
+.dtile__head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:20px;margin-bottom:12px;}
+.dtile__tag{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--crimson);}
+.dtile__diff{font-size:12px;font-weight:500;color:var(--text-secondary);}
+.dtile__body{flex:1;display:flex;flex-direction:column;}
+.dtile__note{font-size:11.5px;line-height:1.55;color:var(--text-muted);margin-top:auto;padding-top:10px;}
+.dtile__note b{color:var(--crimson);font-weight:600;}
+.dready{display:flex;align-items:center;gap:16px;}
+.dreadyamt{font-family:var(--font-display);font-size:42px;font-weight:600;letter-spacing:-.02em;line-height:1;color:var(--crimson);white-space:nowrap;}
+.dreadyamt span{font-size:14px;color:var(--text-muted);letter-spacing:0;}
+.dtrack{position:relative;flex:1;height:7px;border-radius:999px;background:var(--divider);}
+.dtrack i{position:relative;display:block;height:100%;width:63%;border-radius:999px;background:var(--crimson);}
+.dtrack i::after{content:"";position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:11px;height:11px;border-radius:50%;background:#fff;border:2.5px solid var(--crimson);}
+.dtraj{width:100%;height:auto;display:block;}
+.dbar{margin-bottom:12px;}
+.dbar:last-child{margin-bottom:0;}
+.dbar__lab{display:flex;justify-content:space-between;font-size:12.5px;color:var(--text-secondary);margin-bottom:5px;height:18px;align-items:center;}
+.dbar__lab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dbar__lab b{color:var(--text-primary);font-weight:600;flex:0 0 auto;margin-left:auto;}
+.dtrack2{height:7px;border-radius:999px;background:var(--divider);}
+.dtrack2 i{position:relative;display:block;height:100%;border-radius:999px;background:var(--crimson);}
+.dtrack2 i::after{content:"";position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:11px;height:11px;border-radius:50%;background:#fff;border:2.5px solid var(--crimson);}
+.drevrow{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--divider);font-size:13.5px;}
+.drevrow:last-child{border-bottom:0;padding-bottom:2px;}
+.drevrow__name{flex:1;min-width:0;font-weight:600;color:var(--text-primary);}
+.drevrow__name small{display:block;font-size:11.5px;font-weight:400;color:var(--text-muted);margin-top:2px;}
+.drevrow__due{font-size:12px;font-weight:600;color:var(--text-secondary);white-space:nowrap;}
+.dmock{display:flex;align-items:center;gap:18px;}
+.dmock__amt{font-family:var(--font-display);font-size:36px;font-weight:600;letter-spacing:-.02em;line-height:1;white-space:nowrap;}
+.dmock__amt span{display:block;font-family:var(--font-sans);font-size:11.5px;font-weight:400;color:var(--text-muted);margin-top:5px;letter-spacing:0;white-space:normal;}
+.dashsample{text-align:center;font-size:12px;color:var(--text-muted);margin-top:14px;}
+.dashforward{text-align:center;margin-top:18px;font-size:13.5px;color:var(--text-secondary);}
+.dashforward a{color:var(--crimson);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+@media (max-width:980px){
+  .dtile--ready,.dtile--traj,.dtile--weak,.dtile--rev,.dtile--mock{grid-column:span 6;}
+}
+@media (max-width:760px){
+  .dtile--ready,.dtile--traj,.dtile--weak,.dtile--rev,.dtile--mock{grid-column:1/-1;}
+  .dreadyamt{font-size:34px;}
+}
+
+/* ============================================================
+   PRICING
+   ============================================================ */
+/* Pricing sits on the uniform page ground — cards separate by border/shadow. */
+.ptoggle{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:14px;margin-top:22px;width:100%;}
+.ptoggle__lbl{font-size:14px;font-weight:500;color:var(--text-secondary);transition:color .2s;}
+.ptoggle__lbl:first-child{justify-self:end;text-align:right;}
+.ptoggle__lbl:last-child{justify-self:start;text-align:left;}
+.ptoggle__save{color:var(--crimson);font-style:italic;}
+.ptoggle__lbl.on{color:var(--text-primary);}
+.switch{position:relative;display:inline-block;width:52px;height:30px;}
+.switch input{opacity:0;width:0;height:0;}
+.switch .track{
+  position:absolute;inset:0;background:#E7E5E4;border-radius:var(--pill);
+  transition:background .3s cubic-bezier(.4,0,.2,1);
+}
+.switch .thumb{
+  position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);
+  transition:transform .3s cubic-bezier(.4,0,.2,1);
+}
+.switch input:checked + .track{background:var(--accent);}
+.switch input:checked + .track + .thumb{transform:translateX(22px);}
+
+.plans{margin-top:56px;display:grid;gap:20px;align-items:stretch;}
+@media (min-width:1024px){ .plans{grid-template-columns:repeat(4,1fr);} }
+@media (max-width:1023px){ .plans{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:640px){ .plans{grid-template-columns:1fr;} }
+
+.plan{
+  background:var(--bg-surface);border-radius:var(--radius-lg);
+  border:1px solid var(--divider);
+  padding:32px 28px;
+  display:flex;flex-direction:column;
+  position:relative;
+  transition:box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+}
+.plan:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+.plan__head{margin-bottom:0;}
+.plan__name{display:block;font-family:var(--font-display);font-size:24px;font-weight:600;letter-spacing:-.01em;line-height:1.15;}
+.plan__tagline{display:block;font-size:14.5px;color:var(--text-secondary);font-style:italic;line-height:1.45;margin-top:7px;min-height:42px;}
+.plan__price{display:flex;align-items:baseline;gap:8px;margin-top:6px;flex-wrap:wrap;}
+.plan__amt{font-family:var(--font-display);font-size:36px;font-weight:600;letter-spacing:-.02em;line-height:1;}
+.plan__per{font-size:14.5px;color:var(--text-secondary);font-weight:400;}
+.plan__savezone{min-height:22px;margin-top:2px;}
+.save{
+  color:var(--crimson);
+  font-size:12px;font-weight:600;
+  visibility:hidden;
+}
+.save.show{visibility:visible;}
+.plan__quota{margin-top:0;padding:12px 0 14px;border-top:1px solid var(--divider);font-size:13px;line-height:1.5;color:var(--text-muted);}
+.plan__quota b{display:block;font-family:var(--font-display);font-size:20px;font-weight:600;letter-spacing:-.01em;color:var(--text-primary);margin-bottom:3px;}
+.plan__recharge{display:block;}
+.plan__recharge strong{color:var(--crimson);font-weight:600;}
+.plan__quota--recharge{
+  background-color:#FBE9EE;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><circle cx='1.2' cy='1.2' r='1.2' fill='%239F2440' fill-opacity='0.07'/></svg>");
+  border:1px solid #F0D3DA;border-radius:12px;padding:12px 14px 14px;margin-bottom:2px;
+}
+.plan__list{margin:0;padding:0;list-style:none;display:grid;flex:1;}
+.plan__list li{
+  display:block;
+  font-size:14px;color:var(--text-secondary);
+  line-height:1.55;padding:11px 0 11px 25px;border-top:1px solid var(--divider);
+  position:relative;
+}
+.plan__list li:first-child{padding-top:4px;}
+.plan__list li::before{
+  content:"";position:absolute;left:0;top:15px;width:14px;height:14px;
+  background-color:var(--crimson);
+  -webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'/></svg>");
+  -webkit-mask-size:contain;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;
+  mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'/></svg>");
+  mask-size:contain;mask-position:center;mask-repeat:no-repeat;
+}
+.plan__list li b{color:var(--text-primary);font-weight:500;}
+.plan__list li > span{font-weight:400;}
+.plan__list .muted{color:var(--text-muted);font-style:italic;}
+.plan__cta{margin-top:auto;padding-top:22px;}
+.plan__cta .btn{width:100%;padding:14px 24px;font-size:15.5px;}
+
+.plan--rec{
+  border-color:var(--accent);
+  box-shadow:var(--shadow-md);
+  position:relative;
+}
+.plan__rec{
+  position:absolute;top:-12px;right:24px;
+  background:var(--text-primary);color:var(--bg-page);border-radius:var(--pill);
+  padding:4px 12px;font-size:11.5px;font-weight:600;letter-spacing:.05em;
+}
+.plan--rec .plan__rec{background:var(--accent);color:#fff;}
+.plan--rec .plan__amt{color:var(--crimson);}
+
+/* Topper premium treatment: ink card as the high-end anchor, while Aspirant
+   keeps the restrained accent highlight above. Lightened text/ticks/divider
+   values are the dark-surface counterparts of the light tokens. */
+.plan--premium{background:var(--text-primary);border-color:var(--text-primary);color:var(--bg-page);}
+.plan--premium:hover{box-shadow:var(--shadow-lg);}
+.plan--premium .plan__tagline{color:#D6D3D1;}
+.plan--premium .plan__per{color:#D6D3D1;}
+.plan--premium .save{color:#D98BA0;}
+.plan--premium .plan__quota{border-top-color:#44403C;color:#A8A29E;}
+.plan--premium .plan__quota b{color:var(--bg-page);}
+.plan--premium .plan__list li{border-top-color:#44403C;color:#D6D3D1;}
+.plan--premium .plan__list li::before{background-color:#D98BA0;}
+.plan--premium .plan__list li b{color:var(--bg-page);}
+.plan--premium .plan__list .muted{color:#A8A29E;}
+.plan--premium .plan__rec{background:#FBE9EE;border:1px solid var(--crimson);color:var(--crimson);}
+.plans__note{margin-top:18px;text-align:left;font-size:12px;color:var(--text-muted);}
+
+/* Mobile sticky CTA for recommended tier. Hidden until the hero is scrolled
+   past — on the first screen it would sit on top of the hero question, which
+   is the thing that should hold attention. */
+.mobile-cta{display:none;position:fixed;bottom:0;left:0;right:0;z-index:80;padding:14px 20px;background:rgba(253,251,247,.98);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--divider);box-shadow:0 -4px 20px rgba(0,0,0,.06);}
+@media (max-width:640px){
+  .mobile-cta.is-on{display:block;}
+  .plan--rec .plan__cta{display:none;}
+}
+.mobile-cta .btn{width:100%;}
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq{max-width:780px;margin:40px auto 0;}
+.faq details{border-bottom:1px solid var(--divider);}
+.faq summary{
+  list-style:none;cursor:pointer;padding:22px 40px 22px 0;position:relative;
+  font-family:var(--font-display);font-size:18px;font-weight:500;letter-spacing:-.01em;
+}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{
+  content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;
+  border-right:1.6px solid var(--text-muted);border-bottom:1.6px solid var(--text-muted);
+  transform:translateY(-70%) rotate(45deg);transition:transform .2s ease;
+}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg);}
+.faq summary:hover{color:var(--crimson);}
+.faq__body{padding:0 48px 24px 0;font-size:15.5px;color:var(--text-secondary);line-height:1.68;}
+
+/* ============================================================
+   CTA BAND
+   ============================================================ */
+.ctaband{text-align:center;}
+.ctaband .h2{max-width:640px;margin:0 auto 18px;}
+.ctaband .lead{max-width:560px;margin:0 auto 30px;}
+
+/* ============================================================
+   NATIVE CHARACTER PASS (no libraries)
+   A faint hairline dot pattern on the tinted bands, quiet scroll
+   reveals, and a single ECG hairline in the CTA. Everything here
+   is CSS/IntersectionObserver — no new dependencies, no downloads.
+   ============================================================ */
+.section,.hero,.footer{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><circle cx='1.2' cy='1.2' r='1.2' fill='%231C1917' fill-opacity='0.055'/></svg>");
+}
+.ctaband{position:relative;overflow:hidden;}
+.ctaband .wrap{position:relative;z-index:1;}
+.cta-ecg{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);opacity:.10;pointer-events:none;}
+.cta-ecg svg{width:100%;height:84px;display:block;}
+.cta-ecg path{
+  fill:none;stroke:var(--crimson);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;
+}
+/* Primary ECG motif: sits at the hero -> Library transition, where the first
+   scroll decision happens. One sweep on entry, then it rests as a faint line. */
+.ecg-divider{position:relative;height:56px;margin:-56px 0 24px;overflow:hidden;pointer-events:none;}
+.ecg-divider svg{width:100%;height:56px;display:block;}
+.ecg-divider path{fill:none;stroke:var(--crimson);stroke-linejoin:round;stroke-linecap:round;}
+.ecg-divider .ecg-base{stroke-width:1.6;stroke-opacity:.20;}
+.ecg-divider .ecg-run{stroke-width:2;stroke-opacity:0;stroke-dasharray:260 740;stroke-dashoffset:1000;}
+.ecg-divider.is-in .ecg-run{animation:ecgSweep 8s linear infinite;}
+@keyframes ecgSweep{
+  0%{stroke-dashoffset:1000;stroke-opacity:0;}
+  12%{stroke-opacity:.85;}
+  88%{stroke-opacity:.85;}
+  100%{stroke-dashoffset:0;stroke-opacity:0;}
+}
+@media (prefers-reduced-motion:reduce){
+  .ecg-divider .ecg-run{display:none;}
+}
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
+.js .reveal.is-in{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){
+  .js .reveal{opacity:1;transform:none;transition:none;}
+  .cta-ecg path{animation:none;}
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{border-top:1px solid var(--divider);padding:64px 0 40px;}
+.footer__grid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:40px;}
+.footer h4{font-family:var(--font-sans);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px;}
+.footer li{margin-bottom:10px;}
+.footer li a{font-size:14.5px;color:var(--text-secondary);transition:color .15s;}
+.footer li a:hover{color:var(--text-primary);}
+.footer__note{margin-top:52px;padding-top:26px;border-top:1px solid var(--divider);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.modal{
+  position:fixed;inset:0;z-index:100;display:none;
+  align-items:center;justify-content:center;padding:24px;
+  background:rgba(28,25,23,.42);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+}
+.modal.open{display:flex;}
+.modal__card{
+  background:var(--bg-surface);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-modal);padding:34px;width:100%;max-width:420px;position:relative;
+}
+.modal__close{
+  position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:var(--text-muted);
+  transition:background .15s,color .15s;
+}
+.modal__close:hover{background:var(--bg-section);color:var(--text-primary);}
+.modal__card h3{font-size:24px;margin-bottom:8px;}
+.modal__card > p{font-size:15px;color:var(--text-secondary);margin-bottom:22px;}
+.field{position:relative;margin-bottom:14px;}
+.field label{
+  display:block;font-size:12.5px;font-weight:500;color:var(--text-secondary);margin-bottom:7px;
+}
+.field input{
+  width:100%;font:inherit;font-size:15px;padding:12px 15px;border-radius:12px;
+  background:var(--bg-page);border:1px solid var(--divider);color:var(--text-primary);
+  transition:border-color .15s,box-shadow .15s;
+}
+.field input::placeholder{color:var(--text-muted);}
+.field input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light);}
+.field .err{display:none;font-size:12.5px;color:var(--error);margin-top:6px;}
+.field.invalid input{border-color:var(--error);}
+.field.invalid .err{display:block;}
+.or{display:flex;align-items:center;gap:14px;margin:18px 0;color:var(--text-muted);font-size:12px;}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--divider);}
+.legal{font-size:12px;color:var(--text-muted);text-align:center;margin-top:18px;line-height:1.6;}
+.legal a{text-decoration:underline;}
+.sent{display:none;text-align:center;}
+.sent.show{display:block;}
+.sent__ico{
+  width:52px;height:52px;border-radius:50%;background:var(--accent-light);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 18px;color:var(--crimson);
+}
+.sent h3{margin-bottom:8px;}
+.sent p{font-size:15px;color:var(--text-secondary);margin-bottom:6px;}
+.sent__timer{font-size:13px;color:var(--text-muted);margin-top:14px;}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+.toast{
+  position:fixed;top:88px;right:24px;z-index:120;
+  background:var(--text-primary);color:#fff;border-radius:12px;
+  padding:13px 18px;font-size:14px;box-shadow:var(--shadow-modal);
+  display:flex;align-items:center;gap:10px;
+  opacity:0;transform:translateY(-8px);pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;
+}
+.toast.show{opacity:1;transform:translateY(0);}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:980px){
+  .anatomy__grid{grid-template-columns:minmax(0,1fr);gap:14px;}
+  .anatomy__link{height:56px;}
+  .anatomy__link span{width:1px;height:56px;}
+  .anatomy__link span::after{left:50%;right:auto;top:auto;bottom:0;margin-left:-4px;transform:rotate(135deg);}
+  .steps{grid-template-columns:1fr;}
+  .appmock__body{grid-template-columns:1fr;}
+  .librail{border-right:0;border-bottom:1px solid var(--divider);}
+  .minicards{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .footer__grid{grid-template-columns:1fr 1fr;}
+}
+
+/* Below desktop the stage stacks: media plate first, then the question card
+   directly beneath it. No overlap, so the clinical subject is never covered.
+   The media keeps 4:3 presence but is height-capped on short, wide screens so
+   the question card does not fall entirely below the fold. */
+@media (max-width:959px){
+  .hero__stage{grid-template-columns:1fr;gap:14px;}
+  .media{width:100%;height:auto;aspect-ratio:4/3;max-height:min(44vh,400px);}
+  .media__cap{
+    position:static;width:100%;max-width:none;margin:8px 0 0;padding:0;
+    background:transparent;box-shadow:none;border-radius:0;
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+  }
+  .media__shuffle{top:12px;right:12px;width:44px;height:44px;}
+  .qcard{margin:0 auto;padding:20px 20px 18px;}
+}
+/* Short phones: give the question more of the first screen by flattening the plate. */
+@media (max-width:959px) and (max-height:700px){
+  .media{aspect-ratio:16/9;}
+}
+
+@media (max-width:760px){
+  :root{--nav-h:64px;--section-y:40px;}
+  .hero{padding:26px 0 56px;}
+  .hero__head{margin-bottom:22px;}
+  .hero__head .h1{font-size:clamp(28px,8.2vw,36px);margin-bottom:14px;}
+  .hero__head .lead{font-size:15.5px;line-height:1.58;}
+  .nav__links{
+    position:fixed;inset:var(--nav-h) 0 auto;flex-direction:column;align-items:stretch;gap:0;
+    background:var(--bg-page);border-bottom:1px solid var(--divider);
+    padding:8px 24px 22px;display:none;
+  }
+  .nav__links.open{display:flex;}
+  .nav__links a{padding:13px 0;font-size:16px;border-bottom:1px solid var(--divider);}
+  .nav__links a:last-child{border-bottom:none;}
+  .nav__actions .btn--secondary{display:none;}
+  .nav__toggle{display:flex;}
+  .media{border-radius:14px;}
+  .media__cap{margin-top:8px;font-size:11.5px;}
+  .media__cap b,.media__cap i{display:none;}
+  .qcard{border-radius:14px;padding:18px 16px 16px;}
+  .qstem{font-size:15.5px;line-height:1.55;margin-bottom:14px;}
+  .options{gap:8px;margin-bottom:14px;}
+  .opt{padding:11px 12px;}
+  .opt__label{font-size:14.5px;}
+  .qfoot .btn{width:100%;}
+  .minicards{gap:12px;}
+  .libresults{padding:16px;}
+  .librail{gap:18px;padding:16px;}
+  .appmock__bar{padding:12px 14px;gap:12px;}
+  .minicard__opt{padding:9px 10px;min-height:44px;}
+  .minicards{grid-template-columns:1fr;}
+  .appmock__sample{margin-left:0;}
+  .footer__grid{grid-template-columns:1fr;gap:32px;}
+  .modal__card{padding:28px 24px;}
+  .trustrow{gap:8px 18px;font-size:12.5px;margin-top:30px;}
+  .trustrow i{display:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important;}
+}
+</style>
+<meta name="robots" content="noindex">
 </head>
+
 <body>
-    <div>
-        <h1>Coming Soon</h1>
-        <p>Our website is under construction. Stay tuned!</p>
+
+<!-- ==========================================================
+     NAV
+     ========================================================== -->
+<nav class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a href="#" class="logo" aria-label="Valentino Syndrome home">
+      <img src="logo.svg" alt="" width="194.74" height="60.85">
+    </a>
+
+    <div class="nav__links" id="navlinks">
+      <a href="#library">Library</a>
+      <a href="#method">Method</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
     </div>
+
+    <div class="nav__actions">
+      <a href="#" class="btn btn--secondary" data-signup>Log in</a>
+      <a href="#top" class="btn btn--primary" data-signup>Start Free</a>
+      <button class="nav__toggle" id="navtoggle" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ==========================================================
+     HERO = QUESTION 1
+     ========================================================== -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero__head">
+      <p class="eyebrow">NEET PG &nbsp;·&nbsp; INI CET</p>
+      <h1 class="h1">Serious preparation, one question at a time.</h1>
+      <p class="lead">Clinical vignettes with explanations written to be understood — plus the review tools that show you what you keep getting wrong.</p>
+    </div>
+
+    <div class="hero__stage">
+      <div class="hero__halo" id="heroHalo" aria-hidden="true"></div>
+      <div class="hero__visual">
+        <div class="media">
+          <div class="media__fill" id="heroFill" aria-hidden="true"></div>
+          <div class="media__art" id="heroArt">
+            <!-- PLACEHOLDER ILLUSTRATION — swap for a real clinical still/video -->
+            <svg viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated peripheral blood smear showing a sheathed microfilaria among red blood cells">
+              <defs>
+                <linearGradient id="smear" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F6E7E4"/>
+                  <stop offset="55%" stop-color="#EEDAD8"/>
+                  <stop offset="100%" stop-color="#E3CFD0"/>
+                </linearGradient>
+                <filter id="soft"><feGaussianBlur stdDeviation="1.4"/></filter>
+              </defs>
+              <rect width="1200" height="675" fill="url(#smear)"/>
+              <g fill="#E3B9B4" opacity="0.72" filter="url(#soft)">
+                <circle cx="90" cy="80" r="34"/><circle cx="190" cy="140" r="30"/><circle cx="300" cy="70" r="33"/>
+                <circle cx="420" cy="130" r="29"/><circle cx="520" cy="60" r="35"/><circle cx="640" cy="120" r="31"/>
+                <circle cx="760" cy="55" r="30"/><circle cx="880" cy="110" r="34"/><circle cx="1010" cy="65" r="29"/>
+                <circle cx="1120" cy="140" r="33"/><circle cx="60" cy="250" r="31"/><circle cx="180" cy="320" r="34"/>
+                <circle cx="300" cy="250" r="28"/><circle cx="410" cy="340" r="33"/><circle cx="530" cy="260" r="30"/>
+                <circle cx="660" cy="330" r="34"/><circle cx="790" cy="250" r="29"/><circle cx="900" cy="350" r="32"/>
+                <circle cx="1030" cy="265" r="30"/><circle cx="1150" cy="340" r="33"/><circle cx="120" cy="480" r="33"/>
+                <circle cx="250" cy="560" r="29"/><circle cx="360" cy="470" r="32"/><circle cx="470" cy="580" r="30"/>
+                <circle cx="600" cy="490" r="34"/><circle cx="720" cy="590" r="28"/><circle cx="840" cy="480" r="33"/>
+                <circle cx="950" cy="575" r="30"/><circle cx="1070" cy="490" r="32"/><circle cx="1160" cy="600" r="29"/>
+              </g>
+              <path d="M40 400 C 200 250, 320 480, 470 350 S 700 250, 830 360 S 1060 470, 1190 340"
+                    fill="none" stroke="#C89AA0" stroke-width="26" stroke-linecap="round" opacity="0.55"/>
+              <path d="M40 400 C 200 250, 320 480, 470 350 S 700 250, 830 360 S 1060 470, 1190 340"
+                    fill="none" stroke="#FBF2F0" stroke-width="17" stroke-linecap="round" opacity="0.92"/>
+              <g fill="#5B2A4E">
+                <circle cx="120" cy="336" r="6"/><circle cx="180" cy="288" r="6"/><circle cx="250" cy="300" r="6"/>
+                <circle cx="320" cy="356" r="6"/><circle cx="400" cy="368" r="6"/><circle cx="480" cy="330" r="6"/>
+                <circle cx="560" cy="292" r="6"/><circle cx="640" cy="272" r="6"/><circle cx="720" cy="272" r="6"/>
+                <circle cx="800" cy="298" r="6"/><circle cx="880" cy="360" r="6"/><circle cx="960" cy="410" r="6"/>
+                <circle cx="1040" cy="428" r="6"/><circle cx="1120" cy="392" r="6"/>
+              </g>
+            </svg>
+          </div>
+          <button type="button" class="media__shuffle" id="heroShuffle" aria-label="Show another question" title="Show another question">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          </button>
+        </div>
+        <p class="media__cap" id="mediaCap">
+          <b>Microbiology</b>
+        </p>
+      </div>
+
+      <div class="qcard" id="qcard">
+        <div class="qmeta" id="qmeta">
+          <span class="chip">Microbiology</span>
+          <span class="chip"><span class="diff"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span> Moderate</span>
+          <span class="chip" id="qprov">NEET PG &rsquo;23 &middot; &rsquo;17 &middot; &rsquo;15</span>
+        </div>
+
+        <p class="qstem" id="qstem">A 35-year-old migrant worker from a filariasis-endemic region undergoes nocturnal blood smear examination. The smear reveals sheathed microfilariae with periodic nocturnal appearance in peripheral circulation. What is the pathophysiological basis for this periodicity?</p>
+
+        <fieldset class="options" id="qoptions">
+          <legend>Select one answer</legend>
+
+          <label class="opt">
+            <input type="radio" name="q1" value="A">
+            <span class="opt__mark" aria-hidden="true"></span>
+            <span class="opt__label"><span class="opt__key">A.</span> Migration to pulmonary capillaries during daytime due to oxygen tension changes</span>
+          </label>
+
+          <label class="opt">
+            <input type="radio" name="q1" value="B">
+            <span class="opt__mark" aria-hidden="true"></span>
+            <span class="opt__label"><span class="opt__key">B.</span> Synchronization with vector feeding activity mediated by host circadian rhythms</span>
+          </label>
+
+          <label class="opt">
+            <input type="radio" name="q1" value="C">
+            <span class="opt__mark" aria-hidden="true"></span>
+            <span class="opt__label"><span class="opt__key">C.</span> Active avoidance of host immune surveillance during peak cortisol levels</span>
+          </label>
+
+          <label class="opt">
+            <input type="radio" name="q1" value="D">
+            <span class="opt__mark" aria-hidden="true"></span>
+            <span class="opt__label"><span class="opt__key">D.</span> Temperature-dependent motility changes in response to diurnal body temperature variation</span>
+          </label>
+        </fieldset>
+
+        <div class="qfoot">
+          <button class="btn btn--primary btn--lg" id="seeExplanation" disabled>See Explanation</button>
+          <span class="qhint" id="qhint">Pick an answer to reveal the explanation.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="trustrow">
+      <span><b>3 lakh+</b> questions in the bank, served daily to your plan</span>
+      <i></i>
+      <span>AI-generated <b>explanations</b></span>
+      <i></i>
+      <span>Built for <b>future</b> exam pattern</span>
+    </div>
+  </div>
+</header>
+
+<!-- ==========================================================
+     LIBRARY (stats)
+     ========================================================== -->
+<section class="section" id="library">
+  <div class="ecg-divider" id="ecgDivider" aria-hidden="true">
+    <svg viewBox="0 0 1200 84" preserveAspectRatio="none" focusable="false">
+      <path class="ecg-base" d="M0 42h150l20-14 16 26 20-40 14 28h180l20-14 16 26 20-40 14 28h180l20-14 16 26 20-40 14 28h180l20-14 16 26 20-40 14 28h170"/>
+      <path class="ecg-run" pathLength="1000" d="M0 42h150l20-14 16 26 20-40 14 28h180l20-14 16 26 20-40 14 28h180l20-14 16 26 20-40 14 28h180l20-14 16 26 20-40 14 28h170"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;max-width:640px;margin:0 auto 48px;">
+      <p class="eyebrow">01 &middot; The Library</p>
+      <h2 class="h2">Your library grows with every day you practise.</h2>
+      <p class="lead" style="margin-top:16px;">Questions are served into your library within your daily plan quota, tagged by subject, topic and difficulty. Once served, they stay searchable and revisable forever, whatever plan you later choose.</p>
+    </div>
+
+    <div class="appmock reveal" id="appmock">
+      <div class="appmock__bar">
+        <label class="appmock__search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Search sample questions</span>
+          <input type="search" id="libSearch" placeholder="Search your library&hellip;" autocomplete="off">
+        </label>
+        <p class="appmock__count" id="libCount" aria-live="polite">Showing 9 of 9 served questions</p>
+        <span class="appmock__sample">Example week &middot; sample data</span>
+      </div>
+
+      <div class="appmock__body">
+        <aside class="librail">
+          <div>
+            <h3>Subject</h3>
+            <div class="fchips" id="subjectChips"></div>
+          </div>
+          <div>
+            <h3>Difficulty</h3>
+            <div class="seg" id="diffSeg" role="group" aria-label="Difficulty filter">
+              <button type="button" data-diff="0" class="is-on" aria-pressed="true">All</button>
+              <button type="button" data-diff="1" aria-pressed="false">Easy</button>
+              <button type="button" data-diff="2" aria-pressed="false">Moderate</button>
+              <button type="button" data-diff="3" aria-pressed="false">Hard</button>
+            </div>
+          </div>
+          <div class="weak" id="weakPanel">
+            <h3>Weak topics <span>&mdash; this week</span></h3>
+            <div class="weak__row">
+              <div class="weak__lab"><span>Endocrinology</span><b>68%</b></div>
+              <div class="weak__track"><i style="--w:68%;"></i></div>
+            </div>
+            <div class="weak__row">
+              <div class="weak__lab"><span>Respiratory</span><b>54%</b></div>
+              <div class="weak__track"><i style="--w:54%;"></i></div>
+            </div>
+            <div class="weak__row">
+              <div class="weak__lab"><span>Renal medicine</span><b>41%</b></div>
+              <div class="weak__track"><i style="--w:41%;"></i></div>
+            </div>
+            <p class="weak__note">Sample learner &middot; illustrative only &mdash; your panel is built from your own attempts.</p>
+          </div>
+          <button type="button" class="libreset" id="libReset">Clear filters</button>
+        </aside>
+
+        <div class="libresults">
+          <div class="minicards" id="miniCards"></div>
+          <p class="libempty" id="libEmpty" hidden>No sample questions match those filters yet.<br><button type="button" id="libReset2">Clear filters</button></p>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:13px;color:var(--text-muted);margin-top:16px;">A look at the practice interface: the same screens you get after sign-up. Questions enter your library as they are served to you. Attempt 50 today and your library grows by 50.</p>
+
+  </div>
+</section>
+
+<!-- ==========================================================
+     METHOD (value props)
+     ========================================================== -->
+<section class="section" id="method">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;max-width:640px;margin:0 auto 40px;">
+      <p class="eyebrow">02 &middot; The Method</p>
+      <h2 class="h2">Anatomy of a question.</h2>
+    </div>
+
+    <div class="anatomy" id="anatomy">
+      <figure style="margin:0;">
+        <div class="anatomy__grid">
+          <article class="apanel">
+            <div class="apanel__head">
+              <span class="apanel__tag">Q &middot; 04812</span>
+              <span class="apanel__diff"><span class="diff"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span> Moderate</span>
+            </div>
+            <p class="apanel__stem">A 32-year-old woman has fatigue, weight loss, postural dizziness and generalised hyperpigmentation. Blood pressure is 88/60 mmHg, sodium 128 mmol/L, potassium 5.4 mmol/L. What is the most likely diagnosis?</p>
+            <ul class="aopts">
+              <li class="aopt is-correct"><span class="aopt__key">A</span> Primary adrenal insufficiency <em><span class="badge badge--correct">Correct</span></em></li>
+              <li class="aopt"><span class="aopt__key">B</span> SIADH <em><span class="badge badge--secondary">Secondary</span></em></li>
+              <li class="aopt"><span class="aopt__key">C</span> Primary hyperaldosteronism <em><span class="badge badge--secondary">Secondary</span></em></li>
+              <li class="aopt"><span class="aopt__key">D</span> Phaeochromocytoma <em><span class="badge badge--fatal">Fatal</span></em></li>
+            </ul>
+          </article>
+
+          <div class="anatomy__link" aria-hidden="true"><span></span></div>
+
+          <article class="apanel">
+            <div class="apanel__head">
+              <span class="apanel__tag">Explanation</span>
+              <span class="apanel__diff">Answer <b style="color:var(--accent-hover);">A</b></span>
+            </div>
+            <p class="apanel__verdict">[A] is the clinical anchor.<span>Hypotension with hyperpigmentation, hyponatraemia and hyperkalaemia &mdash; every finding in the stem points one way.</span></p>
+            <p class="apanel__text">Autoimmune destruction of the adrenal cortex removes both cortisol and aldosterone. Aldosterone loss wastes sodium, drops volume and raises potassium; cortisol loss causes fatigue, weight loss and postural hypotension. Loss of feedback raises ACTH, whose melanocyte-stimulating fragment hyperpigments the skin.</p>
+            <table class="atable">
+              <thead><tr><th>Option</th><th>Status</th><th>Reasoning</th></tr></thead>
+              <tbody>
+                <tr><td>A &middot; Adrenal insufficiency</td><td><span class="badge badge--correct">Correct</span></td><td>Hypotension, hyponatraemia, hyperkalaemia and hyperpigmentation all fit.</td></tr>
+                <tr><td>B &middot; SIADH</td><td><span class="badge badge--secondary">Secondary</span></td><td>Euvolaemic hyponatraemia with normal potassium and blood pressure.</td></tr>
+                <tr><td>C &middot; Hyperaldosteronism</td><td><span class="badge badge--secondary">Secondary</span></td><td>The mirror image: hypertension with hypokalaemia.</td></tr>
+                <tr><td>D &middot; Phaeochromocytoma</td><td><span class="badge badge--fatal">Fatal</span></td><td>Episodic hypertension, headache and palpitations &mdash; never sustained hypotension.</td></tr>
+              </tbody>
+            </table>
+            <p class="apanel__source"><b>Source to verify:</b> Harrison&rsquo;s Principles of Internal Medicine &mdash; adrenal insufficiency.</p>
+          </article>
+        </div>
+        <figcaption class="anatomy__legend">
+          <span><b>Stem</b> &middot; Options &middot; Difficulty</span>
+          <span><b>Verdict</b> &middot; Reasoning &middot; Differential Diagnosis &middot; Source</span>
+        </figcaption>
+      </figure>
+
+      <ol class="steps">
+        <li class="step">
+          <div class="step__viz" aria-hidden="true">
+            <span class="vchip">Finding &middot; Hyperpigmentation</span>
+            <span class="vline" style="width:88%;"></span>
+            <span class="vline" style="width:64%;"></span>
+            <span class="vline" style="width:76%;margin-bottom:0;"></span>
+          </div>
+          <span class="step__num">01</span>
+          <h3>Clinical, not trivia</h3>
+          <p>A patient, a finding, a decision &mdash; the format you will actually be tested in.</p>
+        </li>
+        <li class="step">
+          <div class="step__viz" aria-hidden="true">
+            <div class="vrowline"><span class="vtick">&#10003;</span><span class="vline" style="width:58%;"></span></div>
+            <span class="vline" style="width:82%;"></span>
+            <span class="vline" style="width:70%;"></span>
+            <span class="vline" style="width:44%;margin-bottom:0;"></span>
+          </div>
+          <span class="step__num">02</span>
+          <h3>Explanations that teach</h3>
+          <p>Reasoning, differentials, and why each distractor tempts &mdash; plus the source.</p>
+        </li>
+        <li class="step">
+          <div class="step__viz" aria-hidden="true">
+            <div class="vbars">
+              <i style="height:78%;"></i><i style="height:62%;"></i><i style="height:70%;"></i><i style="height:44%;"></i><i style="height:34%;"></i>
+            </div>
+          </div>
+          <span class="step__num">03</span>
+          <h3>See what keeps slipping</h3>
+          <p>Weak topics and accuracy trends in one place, so revision is targeted.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     DASHBOARD — full analytics capability set, tier unnamed.
+     Illustrative tiles (sample figures, like the Library mock);
+     no link into the design-phase dashboard surface.
+     ========================================================== -->
+<section class="section" id="dashboard">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;max-width:640px;margin:0 auto 40px;">
+      <p class="eyebrow">03 &middot; Your dashboard</p>
+      <h2 class="h2">See what your attempts are telling you.</h2>
+      <p class="lead" style="margin-top:16px;">Every attempt is recorded, first attempts kept separate from repeats &mdash; so your dashboard shows readiness, trajectory and the traps you fall for, not just a score.</p>
+    </div>
+
+    <div class="dashboard reveal">
+      <div class="dashgrid">
+        <article class="dtile dtile--ready">
+          <div class="dtile__head"><span class="dtile__tag">Exam readiness</span><span class="dtile__diff">Indicative index</span></div>
+          <div class="dready">
+            <p class="dreadyamt">63<span> / 100</span></p>
+            <div class="dtrack" aria-hidden="true"><i></i></div>
+          </div>
+          <p class="dtile__note">Computed from accuracy, coverage, mock trend and revision &mdash; shown with its method, never as a prediction.</p>
+        </article>
+
+        <article class="dtile dtile--traj">
+          <div class="dtile__head"><span class="dtile__tag">Learning trajectory</span><span class="dtile__diff">Latest <b style="color:var(--accent-hover);">64%</b></span></div>
+          <div class="dtile__body">
+            <svg class="dtraj" viewBox="0 0 300 84" role="img" aria-label="Accuracy rising from 48 percent to 64 percent over six months">
+              <polyline points="8,62 62,54 116,58 170,44 224,34 292,20" fill="none" stroke="var(--crimson)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+              <circle cx="8" cy="62" r="4.5" fill="#fff" stroke="var(--crimson)" stroke-width="2.5"/>
+              <circle cx="116" cy="58" r="4.5" fill="#fff" stroke="var(--crimson)" stroke-width="2.5"/>
+              <circle cx="224" cy="34" r="4.5" fill="#fff" stroke="var(--crimson)" stroke-width="2.5"/>
+              <circle cx="292" cy="20" r="5" fill="#fff" stroke="var(--crimson)" stroke-width="2.5"/>
+            </svg>
+            <p class="dtile__note">First-attempt accuracy over six months &mdash; improvement you can verify, not familiarity.</p>
+          </div>
+        </article>
+
+        <article class="dtile dtile--weak">
+          <div class="dtile__head"><span class="dtile__tag">Weak areas</span><span class="dtile__diff">Needs attention</span></div>
+          <div class="dtile__body">
+            <div class="dbar"><div class="dbar__lab"><span>Endocrinology</span><b>68%</b></div><div class="dtrack2"><i style="width:68%;"></i></div></div>
+            <div class="dbar"><div class="dbar__lab"><span>Respiratory</span><b>54%</b></div><div class="dtrack2"><i style="width:54%;"></i></div></div>
+            <div class="dbar"><div class="dbar__lab"><span>Renal medicine</span><b>41%</b></div><div class="dtrack2"><i style="width:41%;"></i></div></div>
+            <p class="dtile__note">Subject &times; difficulty, and the distractor traps you fall for &mdash; shown by where you actually lose marks.</p>
+          </div>
+        </article>
+
+        <article class="dtile dtile--rev">
+          <div class="dtile__head"><span class="dtile__tag">Revision due</span><span class="dtile__diff">Spaced queue</span></div>
+          <div class="dtile__body">
+            <div class="drevrow"><span class="drevrow__name">Endocrinology<small>Adrenal insufficiency &middot; 4 attempts</small></span><span class="drevrow__due">Due today</span></div>
+            <div class="drevrow"><span class="drevrow__name">Respiratory<small>Volume &amp; compliance &middot; 3 attempts</small></span><span class="drevrow__due">Due tomorrow</span></div>
+            <div class="drevrow"><span class="drevrow__name">Renal medicine<small>Electrolytes &middot; 2 attempts</small></span><span class="drevrow__due">Due in 3 days</span></div>
+            <p class="dtile__note">A study plan generated from your mistakes &mdash; one correct answer never counts as mastered.</p>
+          </div>
+        </article>
+
+        <article class="dtile dtile--mock">
+          <div class="dtile__head"><span class="dtile__tag">Latest mock</span><span class="dtile__diff">Percentile</span></div>
+          <div class="dtile__body">
+            <div class="dmock">
+              <p class="dmock__amt">78.4th<span>percentile &middot; trend rising</span></p>
+              <div style="flex:1;min-width:0;" aria-hidden="true">
+                <div class="dbar"><div class="dbar__lab"><span>AI-generated set</span><b>64%</b></div><div class="dtrack2"><i style="width:64%;"></i></div></div>
+                <div class="dbar"><div class="dbar__lab"><span>Last year's paper</span><b>71%</b></div><div class="dtrack2"><i style="width:71%;"></i></div></div>
+              </div>
+            </div>
+            <p class="dtile__note">Mock trend, percentile and previous-year performance by year &mdash; the honest readiness signal.</p>
+          </div>
+        </article>
+      </div>
+      <p class="dashsample">Illustrative dashboard &middot; sample student figures</p>
+      <p class="dashforward">Included in the plans below &mdash; <a href="#pricing">choose your depth</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     PRICING
+     ========================================================== -->
+<section class="section" id="pricing">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;max-width:660px;margin:0 auto;">
+      <p class="eyebrow">04 &middot; Pricing</p>
+      <h2 class="h2">Start free. Prepare affordably.</h2>
+      <p class="lead" style="margin-top:16px;">Upgrade when you need more powerful tools.</p>
+
+      <div class="ptoggle">
+        <span class="ptoggle__lbl on" id="lblMonthly">Monthly</span>
+        <label class="switch">
+          <input type="checkbox" id="billingToggle" aria-label="Bill annually">
+          <span class="track"></span>
+          <span class="thumb"></span>
+        </label>
+        <span class="ptoggle__lbl" id="lblAnnual">Annual - <span class="ptoggle__save">Save upto 50%!</span></span>
+      </div>
+    </div>
+
+    <div class="plans reveal">
+
+      <!-- EXPLORER -->
+      <article class="plan">
+        <div class="plan__head">
+          <span class="plan__name">Explorer</span>
+          <span class="plan__tagline">Experience Valentino Syndrome.</span>
+        </div>
+        <div class="plan__price">
+          <span class="plan__amt">₹0</span>
+          <span class="plan__per">one-time trial</span>
+          </div>
+          <div class="plan__savezone"><span class="save" data-save></span></div>
+        <div class="plan__quota"><b>60 MCQs in total</b>one-time lifetime allowance</div>
+        <ul class="plan__list">
+          <li>All available subjects and difficulty levels</li>
+          <li>Correct answers and explanations</li>
+          <li>Basic performance summary</li>
+          <li>Access to the MCQ practice interface</li>
+          <li><span class="muted">Upgrade for daily practice and deeper insights</span></li>
+        </ul>
+        <div class="plan__cta">
+          <a href="#" class="btn btn--secondary" data-signup>Get started free</a>
+        </div>
+      </article>
+
+      <!-- LEARNER -->
+      <article class="plan">
+        <div class="plan__head">
+          <span class="plan__name">Learner</span>
+          <span class="plan__tagline">Build your daily practice habit.</span>
+        </div>
+        <div class="plan__price">
+          <span class="plan__amt" data-m="₹99">₹99</span>
+          <span class="plan__per" data-m="/ month">/ month</span>
+          </div>
+          <div class="plan__savezone"><span class="save" data-save></span></div>
+        <div class="plan__quota plan__quota--recharge"><b>60 questions a day</b><span class="plan__recharge"><strong>&#8377;29 Recharge</strong> &middot; +60 MCQs &middot; credits carry forward</span></div>
+        <ul class="plan__list">
+          <li>Affordable, consistent daily question practice</li>
+          <li>All subjects and difficulty levels</li>
+          <li>Correct answers and explanations</li>
+          <li>Basic performance dashboard</li>
+          <li>Subject-wise accuracy</li>
+          <li>Daily and weekly activity</li>
+          <li>Study streak tracking</li>
+        </ul>
+        <div class="plan__cta">
+          <a href="#" class="btn btn--primary" data-signup>Choose Learner</a>
+        </div>
+      </article>
+
+      <!-- ASPIRANT -->
+      <article class="plan plan--rec">
+        <span class="plan__rec">RECOMMENDED</span>
+        <div class="plan__head">
+          <span class="plan__name">Aspirant</span>
+          <span class="plan__tagline">Prepare smarter. Perform better.</span>
+        </div>
+        <div class="plan__price">
+          <span class="plan__amt" data-m="₹499" data-y="₹3,599">₹499</span>
+          <span class="plan__per" data-m="/ month" data-y="/ year">/ month</span>
+          </div>
+          <div class="plan__savezone"><span class="save" data-save>Save 40% &middot; 12 months upfront</span></div>
+        <div class="plan__quota"><b>200 questions a day</b>monthly or annual billing</div>
+        <ul class="plan__list">
+          <li>Advanced performance dashboard</li>
+          <li>Topic-wise performance analysis</li>
+          <li>Difficulty-wise performance analysis</li>
+          <li>Historical performance trends</li>
+          <li>Weak-topic identification</li>
+          <li>Advanced wrong-answer tracking</li>
+          <li>Subject tests and full-length mock examinations</li>
+          <li>Mock examination performance analysis</li>
+          <li>All-India ranking and percentile, when available</li>
+        </ul>
+        <div class="plan__cta">
+          <a href="#" class="btn btn--primary" data-signup>Choose Aspirant</a>
+        </div>
+      </article>
+
+      <!-- TOPPER -->
+      <article class="plan plan--premium">
+        <span class="plan__rec">MOST COMPREHENSIVE</span>
+        <div class="plan__head">
+          <span class="plan__name">Topper</span>
+          <span class="plan__tagline">Take control of your entire preparation.</span>
+        </div>
+        <div class="plan__price">
+          <span class="plan__amt" data-m="₹999" data-y="₹5,999">₹999</span>
+          <span class="plan__per" data-m="/ month" data-y="/ year">/ month</span>
+          </div>
+          <div class="plan__savezone"><span class="save" data-save>Save 50% &middot; 12 months upfront</span></div>
+        <div class="plan__quota"><b>300 questions a day</b>monthly or annual billing</div>
+        <ul class="plan__list">
+          <li>Personalised revision scheduler</li>
+          <li>Intelligent revision recommendations</li>
+          <li>Advanced mistake-pattern analysis</li>
+          <li>Customised practice tests</li>
+          <li>Comprehensive mock examination analytics</li>
+          <li>Long-term preparation tracking</li>
+          <li>Advanced AI-assisted study guidance</li>
+          <li>FMGE-oriented mock examinations and preparation tools, where applicable</li>
+        </ul>
+        <div class="plan__cta">
+          <a href="#" class="btn btn--primary" data-signup>Choose Topper</a>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="plans__note">*All prices in Indian rupees. Cancel anytime — access continues until the end of the paid period.</p>
+
+    <!-- Mobile sticky CTA for recommended tier -->
+    <div class="mobile-cta" aria-hidden="true">
+      <div style="max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:200px;">
+          <div style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-hover);margin-bottom:2px;">RECOMMENDED</div>
+          <div style="font-family:var(--font-display);font-size:18px;font-weight:600;">Aspirant</div>
+          <div style="font-size:14px;color:var(--text-secondary);margin-top:2px;">₹499/mo — 200 questions/day</div>
+        </div>
+        <a href="#" class="btn btn--primary btn--lg" data-signup>Choose Aspirant</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     FAQ
+     ========================================================== -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;">
+      <p class="eyebrow">05 &middot; Questions</p>
+      <h2 class="h2">Before you start.</h2>
+    </div>
+
+    <div class="faq reveal">
+      <details>
+        <summary>What do I get on the free tier?</summary>
+        <div class="faq__body">Explorer gives you 60 MCQs once, across all available subjects and difficulty levels, with the correct answer, explanation, a basic performance summary and access to the MCQ practice interface. Questions served into your library stay available after you change plans.</div>
+      </details>
+      <details>
+        <summary>Why are there daily limits?</summary>
+        <div class="faq__body">Real preparation is a daily habit rather than a weekend binge. Paid allowances reset each day to keep practice sustainable; Explorer&rsquo;s 60 questions are a one-time trial. Learner students can also buy a &#8377;29 recharge for 60 additional MCQs, and unused recharge credits carry forward.</div>
+      </details>
+      <details>
+        <summary>Can I use it on a phone?</summary>
+        <div class="faq__body">Yes. The question interface is built mobile-first, because most of the study happens on a phone during travel or in between ward rounds. The layout, tap targets and image zoom are all tuned for a small screen.</div>
+      </details>
+      <details>
+        <summary>What happens if an answer or explanation turns out to be wrong?</summary>
+        <div class="faq__body">Write to contact@valentinosyndrome.com with the topic and what looks wrong. Corrections are logged with an audit trail, and your past attempts keep the answer that was live at the time — history is never rewritten retroactively.</div>
+      </details>
+      <details>
+        <summary>Do I get mock exams?</summary>
+        <div class="faq__body">Yes, from the Aspirant tier and above. Mock exams use a different interaction rule to practice: the timer runs, questions advance automatically, and answers are only revealed once the paper is submitted.</div>
+      </details>
+      <details>
+        <summary>Can I cancel?</summary>
+        <div class="faq__body">At any time, from your account. Annual plans (Aspirant and Topper) are paid upfront for 12 months. Access continues until the end of the period you have already paid for, and there is no lock-in on annual plans.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     CTA BAND
+     ========================================================== -->
+<section class="section ctaband" id="cta">
+  <div class="cta-ecg" aria-hidden="true">
+    <svg viewBox="0 0 1200 84" preserveAspectRatio="none" focusable="false">
+      <path pathLength="1000" d="M0 42h150l20-14 16 26 20-40 14 28h180l20-14 16 26 20-40 14 28h180l20-14 16 26 20-40 14 28h180l20-14 16 26 20-40 14 28h170"/>
+    </svg>
+  </div>
+  <div class="wrap reveal">
+    <h2 class="h2">Start with one question. See whether the explanation lands.</h2>
+    <p class="lead">The first 60 MCQs are free, with the same interface and the same explanations you will use every day after that.</p>
+    <a href="#" class="btn btn--primary btn--lg" data-signup>Start Free Practice</a>
+  </div>
+</section>
+
+<!-- ==========================================================
+     FOOTER
+     ========================================================== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a href="#" class="logo logo--sm" aria-label="Valentino Syndrome home">
+          <img src="logo.svg" alt="" width="194.74" height="60.85">
+        </a>
+        <p class="muted" style="margin-top:18px;font-size:14px;max-width:280px;line-height:1.6;">A question bank for NEET PG and INI CET, built around clinical reasoning and explanations you can actually check.</p>
+      </div>
+      <div>
+        <h4><a href="#">Product</a></h4>
+        <ul>
+          <li><a href="#library">Library</a></li>
+          <li><a href="#method">Method</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#top">Sample question</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><a href="company.html">Company</a></h4>
+        <ul>
+          <li><a href="company.html#about">About</a></li>
+          <li><a href="company.html#standards">Editorial standards</a></li>
+          <li><a href="company.html#report">Report a question</a></li>
+          <li><a href="company.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><a href="legal.html">Legal</a></h4>
+        <ul>
+          <li><a href="legal.html#privacy">Privacy</a></li>
+          <li><a href="legal.html#terms">Terms</a></li>
+          <li><a href="legal.html#cookies">Cookie policy</a></li>
+          <li><a href="legal.html#licences">Licences</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__note">
+      <span>© 2026 Valentino Syndrome. All rights reserved.</span>
+      <span>Not affiliated with any examination authority. Educational use only.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ==========================================================
+     SIGNUP MODAL
+     ========================================================== -->
+<div class="modal" id="signupModal" role="dialog" aria-modal="true" aria-labelledby="signupTitle">
+  <div class="modal__card">
+    <button class="modal__close" id="modalClose" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+
+    <div id="signupForm">
+      <h3 id="signupTitle">Create a free account</h3>
+      <p>60 free MCQs, full explanations, no card required.</p>
+      <form id="emailForm" novalidate>
+        <div class="field" id="emailField">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          <span class="err">Enter a valid email address.</span>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block btn--lg" id="submitBtn">Send magic link</button>
+      </form>
+      <div class="or">or</div>
+      <button class="btn btn--secondary btn--block" type="button" id="googleBtn">Continue with Google</button>
+      <p class="legal">By continuing you agree to the <a href="legal.html#terms">Terms</a> and <a href="legal.html#privacy">Privacy Policy</a>.</p>
+    </div>
+
+    <div class="sent" id="sentState">
+      <div class="sent__ico" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+      </div>
+      <h3>Check your inbox</h3>
+      <p>We sent a sign-in link to <b id="sentEmail">your email</b>.</p>
+      <p>Open it on this device to continue to the question.</p>
+      <div class="sent__timer" id="sentTimer">You can request another link in 60s.</div>
+      <button class="btn btn--primary btn--lg" id="modalContinue" type="button">Continue to the question</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg">Link sent</span>
+</div>
+
+<!-- GENERATED:BEGIN -->
+<script>
+"use strict";
+/* ---- dom.js ---- */
+/** Shared element lookup helpers. */
+function must(id) {
+    const el = document.getElementById(id);
+    if (!el)
+        throw new Error(`#${id} not found`);
+    return el;
+}
+function mustOne(selector) {
+    const el = document.querySelector(selector);
+    if (!el)
+        throw new Error(`${selector} not found`);
+    return el;
+}
+
+/* ---- supabase-auth.js ---- */
+/**
+ * Minimal hand-written Supabase Auth client (phase 1: login only).
+ *
+ * Deliberately NOT the supabase-js library: this project builds with tsc
+ * only (no bundler) and inlines every script, so a small fetch client
+ * against the Auth REST API fits the architecture with no dependencies
+ * and no CDN. Scope is exactly: send magic link (implicit return),
+ * consume the session from the return, store/refresh it, call
+ * ensure_app_user(), sign out.
+ *
+ * Config lives here and nowhere else: the dev project URL + publishable
+ * (anon) key. Both are public-by-design values (RLS is the protection);
+ * the secret/service-role key must never appear in browser code. At the
+ * future account move only these two constants change.
+ *
+ * Session tokens persist in localStorage (same model as supabase-js
+ * defaults) under vs.auth.session.
+ */
+/* Demo mode for the static GitHub Pages test publish (scripts/
+   publish-test.mjs flips this to true in the published copies only):
+   auth calls become local simulations — no network, no account. */
+const VS_DEMO_MODE = true;
+const VS_AUTH_URL = "https://ddenquordpfqqaegxssc.supabase.co";
+const VS_AUTH_PUBLISHABLE_KEY = "sb_publishable_vhInHu2vQjez_Vt7FKyg7g_ukfqfycj";
+const VS_AUTH_SESSION_KEY = "vs.auth.session";
+const VS_AUTH_VERIFIER_KEY = "vs.auth.pkce_verifier";
+function vsAuthHeaders(bearer) {
+    return {
+        apikey: VS_AUTH_PUBLISHABLE_KEY,
+        Authorization: `Bearer ${bearer ?? VS_AUTH_PUBLISHABLE_KEY}`,
+        "Content-Type": "application/json",
+    };
+}
+function vsAuthIsRecord(v) {
+    return typeof v === "object" && v !== null;
+}
+function vsAuthStoreSession(payload) {
+    if (!vsAuthIsRecord(payload))
+        return null;
+    const access = payload["access_token"];
+    const refresh = payload["refresh_token"];
+    if (typeof access !== "string" || !access)
+        return null;
+    const user = vsAuthIsRecord(payload["user"]) ? payload["user"] : null;
+    const expRaw = payload["expires_at"];
+    const expiresIn = payload["expires_in"];
+    const nowSec = Math.floor(Date.now() / 1000);
+    const session = {
+        access_token: access,
+        refresh_token: typeof refresh === "string" ? refresh : "",
+        expires_at: typeof expRaw === "number"
+            ? expRaw
+            : nowSec + (typeof expiresIn === "number" ? expiresIn : 3600),
+        user_id: user && typeof user["id"] === "string" ? user["id"] : null,
+        email: user && typeof user["email"] === "string" ? user["email"] : null,
+    };
+    try {
+        localStorage.setItem(VS_AUTH_SESSION_KEY, JSON.stringify(session));
+    }
+    catch {
+        /* storage unavailable: session simply will not persist */
+    }
+    return session;
+}
+function vsAuthReadStoredSession() {
+    try {
+        const raw = localStorage.getItem(VS_AUTH_SESSION_KEY);
+        if (!raw)
+            return null;
+        const parsed = JSON.parse(raw);
+        if (!vsAuthIsRecord(parsed))
+            return null;
+        const access = parsed["access_token"];
+        if (typeof access !== "string" || !access)
+            return null;
+        return {
+            access_token: access,
+            refresh_token: typeof parsed["refresh_token"] === "string" ? parsed["refresh_token"] : "",
+            expires_at: typeof parsed["expires_at"] === "number" ? parsed["expires_at"] : 0,
+            user_id: typeof parsed["user_id"] === "string" ? parsed["user_id"] : null,
+            email: typeof parsed["email"] === "string" ? parsed["email"] : null,
+        };
+    }
+    catch {
+        return null;
+    }
+}
+function vsAuthClearSession() {
+    try {
+        localStorage.removeItem(VS_AUTH_SESSION_KEY);
+        localStorage.removeItem(VS_AUTH_VERIFIER_KEY);
+    }
+    catch {
+        /* storage unavailable */
+    }
+}
+async function vsAuthTokenRequest(grantType, body) {
+    try {
+        const res = await fetch(`${VS_AUTH_URL}/auth/v1/token?grant_type=${grantType}`, {
+            method: "POST",
+            headers: vsAuthHeaders(),
+            body: JSON.stringify(body),
+        });
+        if (!res.ok)
+            return null;
+        const payload = await res.json();
+        return vsAuthStoreSession(payload);
+    }
+    catch {
+        return null;
+    }
+}
+/**
+ * Send a magic-link email using the implicit return flow: the link
+ * lands on redirectTo exactly as given (no extra query parameters —
+ * PKCE challenge parameters on it broke Supabase's redirect allow-list
+ * matching in dev, falling back to the Site URL) with the session
+ * tokens in the URL fragment, which vsAuthCompleteReturn() consumes.
+ */
+async function vsAuthSendMagicLink(email, redirectTo) {
+    if (VS_DEMO_MODE)
+        return true;
+    try {
+        const res = await fetch(`${VS_AUTH_URL}/auth/v1/otp?flow_type=implicit`, {
+            method: "POST",
+            headers: vsAuthHeaders(),
+            /* Raw Auth API expects snake_case inside options (the JS client's
+               camelCase emailRedirectTo is translated by gotrue-js before
+               sending; sending it verbatim is silently ignored and every
+               link falls back to the Site URL). */
+            body: JSON.stringify({
+                email,
+                options: { email_redirect_to: redirectTo },
+            }),
+        });
+        return res.ok;
+    }
+    catch {
+        return false;
+    }
+}
+/**
+ * Start Google OAuth sign-in (implicit return, same flow as magic
+ * links): sends the browser to Supabase's authorize endpoint, which
+ * redirects via Google back to redirectTo with the session in the URL
+ * fragment (vsAuthCompleteReturn consumes it). Requires the Google
+ * provider enabled in the Supabase dashboard (owner step).
+ */
+function vsAuthSignInWithGoogle(redirectTo) {
+    if (VS_DEMO_MODE) {
+        window.location.href = redirectTo;
+        return;
+    }
+    const url = `${VS_AUTH_URL}/auth/v1/authorize?provider=google` +
+        `&flow_type=implicit&redirect_to=${encodeURIComponent(redirectTo)}`;
+    window.location.href = url;
+}
+/**
+ * Complete a magic-link return, if this page load is one. Primary path
+ * is the implicit #access_token fragment (see vsAuthSendMagicLink);
+ * a PKCE ?code= return is also exchanged when one arrives. Auth
+ * params are scrubbed from the URL either way.
+ */
+async function vsAuthCompleteReturn() {
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    if (code) {
+        let verifier = null;
+        try {
+            verifier = localStorage.getItem(VS_AUTH_VERIFIER_KEY);
+        }
+        catch {
+            verifier = null;
+        }
+        try {
+            localStorage.removeItem(VS_AUTH_VERIFIER_KEY);
+        }
+        catch {
+            /* ignore */
+        }
+        params.delete("code");
+        const clean = `${window.location.pathname}${params.toString() ? `?${params.toString()}` : ""}`;
+        window.history.replaceState(null, "", clean);
+        if (!verifier)
+            return null;
+        return vsAuthTokenRequest("pkce", { auth_code: code, code_verifier: verifier });
+    }
+    const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const access = hash.get("access_token");
+    if (access) {
+        const session = vsAuthStoreSession({
+            access_token: access,
+            refresh_token: hash.get("refresh_token") ?? "",
+            expires_in: Number(hash.get("expires_in") ?? 3600),
+        });
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        return session;
+    }
+    return null;
+}
+/** Stored session, refreshed transparently when expired/expiring. */
+async function vsAuthGetSession() {
+    const stored = vsAuthReadStoredSession();
+    if (!stored)
+        return null;
+    const nowSec = Math.floor(Date.now() / 1000);
+    if (stored.expires_at > nowSec + 60)
+        return stored;
+    if (!stored.refresh_token) {
+        vsAuthClearSession();
+        return null;
+    }
+    const refreshed = await vsAuthTokenRequest("refresh_token", {
+        refresh_token: stored.refresh_token,
+    });
+    if (!refreshed)
+        vsAuthClearSession();
+    return refreshed;
+}
+/** Resolve (creating if needed) the permanent app user for this session. */
+async function vsAuthEnsureAppUser(session) {
+    try {
+        const res = await fetch(`${VS_AUTH_URL}/rest/v1/rpc/ensure_app_user`, {
+            method: "POST",
+            headers: vsAuthHeaders(session.access_token),
+            body: JSON.stringify({}),
+        });
+        if (!res.ok)
+            return null;
+        const payload = await res.json();
+        if (!vsAuthIsRecord(payload))
+            return null;
+        const appUserId = payload["app_user_id"];
+        const tier = payload["tier"];
+        if (typeof appUserId !== "string" || typeof tier !== "string")
+            return null;
+        return { app_user_id: appUserId, tier };
+    }
+    catch {
+        return null;
+    }
+}
+async function vsAuthSignOut() {
+    const stored = vsAuthReadStoredSession();
+    vsAuthClearSession();
+    if (!stored)
+        return;
+    try {
+        await fetch(`${VS_AUTH_URL}/auth/v1/logout`, {
+            method: "POST",
+            headers: vsAuthHeaders(stored.access_token),
+            body: JSON.stringify({}),
+        });
+    }
+    catch {
+        /* offline sign-out still clears the local session */
+    }
+}
+
+/* ---- hero-data.js ---- */
+/**
+ * Hero: one random media + MCQ pair (of 19, one per department).
+ * Only the selected pair's media is ever requested, so a visit costs one
+ * still or one short low-bitrate loop — never nineteen. Text for all pairs
+ * ships in this file and costs nothing.
+ *
+ * To attach real art to a pair, set `media` (and optionally `poster`,
+ * `alt`, `pos`), e.g.:
+ *   media: { type: "video", src: "media/ophthalmology.mp4",
+ *            mobile: "media/ophthalmology-720.mp4" },
+ *   poster: "media/ophthalmology.jpg", alt: "Fundus photograph …",
+ *   pos: "50% 38%", credit: "Dr X", licence: "CC BY 4.0",
+ *   sourceUrl: "https://…"
+ * `pos` sets object-position. `credit`/`licence`/`sourceUrl` are audit
+ * fields carried in the payload for the Legal licences register — they are
+ * never rendered on the image itself (owner decision 2026-12-23).
+ */
+const SUBJECTS = [
+    { code: "ANATOMY", display: "Anatomy", order: 1 },
+    { code: "PHYSIOLOGY", display: "Physiology", order: 2 },
+    { code: "BIOCHEMISTRY", display: "Biochemistry", order: 3 },
+    { code: "PATHOLOGY", display: "Pathology", order: 4 },
+    { code: "MICROBIOLOGY", display: "Microbiology", order: 5 },
+    { code: "PHARMACOLOGY", display: "Pharmacology", order: 6 },
+    { code: "FORENSIC_MEDICINE", display: "Forensic Medicine", order: 7 },
+    { code: "COMMUNITY_MEDICINE", display: "Community Medicine", order: 8 },
+    { code: "GENERAL_MEDICINE", display: "General Medicine", order: 9 },
+    { code: "GENERAL_SURGERY", display: "General Surgery", order: 10 },
+    { code: "OBSTETRICS_AND_GYNAECOLOGY", display: "Obstetrics & Gynaecology", order: 11 },
+    { code: "PAEDIATRICS", display: "Paediatrics", order: 12 },
+    { code: "OPHTHALMOLOGY", display: "Ophthalmology", order: 13 },
+    { code: "ENT", display: "ENT", order: 14 },
+    { code: "ORTHOPAEDICS", display: "Orthopaedics", order: 15 },
+    { code: "DERMATOLOGY", display: "Dermatology", order: 16 },
+    { code: "PSYCHIATRY", display: "Psychiatry", order: 17 },
+    { code: "RADIOLOGY", display: "Radiology", order: 18 },
+    { code: "ANAESTHESIOLOGY", display: "Anaesthesiology", order: 19 },
+];
+const PAIRS = [
+    {
+        /* Real-media pair (2026-12-26): DTI tractography connectome.
+           Canonical record: ~/mcq-bank/worked-examples/connectome-tractography-anatomy-001/mcq.json */
+        dept: "Anatomy", subjectCode: "ANATOMY", topic: "Neuroanatomy", diff: 2,
+        concept: "Diffusion tensor imaging tractography colour coding",
+        cognitiveTask: "interpretation", supportedCompetencies: ["Recognition", "Mechanism"],
+        mediaKind: "ct_mri",
+        keyFindings: [
+            "Red-dominant fibres run left-right across the midline",
+            "Green-dominant fibres run anteroposteriorly within each hemisphere",
+            "Blue-dominant fibres run superior-inferiorly, including descending brainstem tracts",
+        ],
+        finding: "Colour-coded DTI fibre tracts of the cerebral hemispheres and brainstem",
+        media: { type: "image", src: "media/connectome/connectome.jpg" },
+        alt: "Diffusion tensor tractography of the human brain showing colour-coded white matter fibres on a black background",
+        pos: "50% 50%",
+        credit: "jgmarcelino (Flickr/Wikimedia Commons)", licence: "CC BY 2.0",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Connectome.jpg",
+        stem: "A 26-year-old software engineer is evaluated for drug-resistant focal epilepsy, and the neurosurgical team requests diffusion tensor imaging to map white-matter pathways before a possible temporal lobe resection. The tractography reconstruction shown here colours each reconstructed fibre by the principal direction in which water molecules diffuse along it: red-dominant bundles sweep left-to-right across the midline, blue-dominant bundles dive superiorly and inferiorly through the brainstem, and the great green-dominant bundles arch front-to-back within each cerebral hemisphere. Fibres appearing predominantly green in this reconstruction are oriented predominantly in which direction?",
+        options: ["Left-right (mediolateral)", "Anteroposterior", "Superior-inferior (craniocaudal)", "Oblique, without a principal axis"],
+    },
+    {
+        /* Real-media pair (2026-12-26): cropped cardiac-cycle animation.
+           Canonical: ~/mcq-bank/worked-examples/cardiac-cycle-physiology-001/mcq.json.
+           Licence: owner-confirmed free for commercial use (Wikimedia/Flickr). */
+        dept: "Physiology", subjectCode: "PHYSIOLOGY", topic: "CVS Physiology", diff: 1,
+        concept: "Cardiac cycle events and heart sounds",
+        cognitiveTask: "recognition", supportedCompetencies: ["Mechanism", "Clinical reasoning"],
+        mediaKind: "video",
+        dynamicFindings: [
+            "Ventricles contract and narrow during systole, then relax and refill in diastole",
+            "AV valve leaflets close at the onset of ventricular contraction",
+            "Semilunar outflow opens as ventricular pressure exceeds arterial pressure",
+        ],
+        finding: "Animated cropped cardiac cycle: chambers contract and valves open and close through systole and diastole",
+        media: { type: "video", src: "media/physiology/heart.mp4" },
+        poster: "media/physiology/poster.jpg",
+        alt: "Animated four-chamber view of the human heart contracting through the cardiac cycle on a black background",
+        pos: "50% 50%",
+        credit: "Wikimedia Commons / Flickr (owner-confirmed free for commercial use)",
+        licence: "Free for commercial use (Wikimedia/Flickr — owner-confirmed 2026-12-26)",
+        sourceUrl: "https://commons.wikimedia.org/",
+        stem: "During a physiology practical, a healthy 21-year-old volunteer is auscultated while the cardiac cycle is animated on screen. Watch closely as the atria finish emptying, the ventricles begin to contract, and the cusps of the mitral and tricuspid valves swing shut while the chordae tendineae snap taut and the papillary muscles take up tension. At that exact instant the first heart sound (S1) booms through the stethoscope, just before the carotid upstroke. This first heart sound is produced primarily by:",
+        options: ["Closure of the atrioventricular (mitral and tricuspid) valves", "Closure of the aortic and pulmonary valves", "Rapid filling of the ventricles during diastole", "Contraction of the papillary muscles alone"],
+    },
+    {
+        /* Real-media pair (2026-12-26): polarized urea crystals.
+           Canonical: ~/mcq-bank/worked-examples/urea-cycle-biochemistry-001/mcq.json */
+        dept: "Biochemistry", subjectCode: "BIOCHEMISTRY", topic: "Protein Metabolism", diff: 3,
+        concept: "Urea cycle and hyperammonaemia",
+        cognitiveTask: "diagnosis", supportedCompetencies: ["Mechanism", "Clinical reasoning"],
+        mediaKind: "clinical_photo",
+        keyFindings: [
+            "Long needle-like urea crystals with peach/teal birefringence under polarized light",
+            "Crystals cluster in rosettes against a pink ground",
+            "No cellular structures \u2014 a pure crystallised compound preparation",
+        ],
+        finding: "Polarized-light urea crystals (transparent crystals colourised by polarizing filters)",
+        media: { type: "image", src: "media/urea-crystals/urea.jpg" },
+        alt: "Polarized-light micrograph of urea crystals showing long iridescent needle-like crystals on a pink background",
+        pos: "50% 50%",
+        credit: "Fernan Federici and Marcia Sartor (Wellcome Collection)",
+        licence: "CC BY 4.0",
+        sourceUrl: "https://wellcomecollection.org/works/t4gkyaj6",
+        stem: "A term newborn boy, normal at birth, becomes progressively drowsy over the first 48 hours of life, feeds poorly, and develops tachypnoea and vomiting. Blood ammonia is markedly elevated with respiratory alkalosis; plasma amino acids show raised glutamine and low citrulline. Urine orotic acid is strikingly elevated, yet there is no megaloblastic anaemia. The compound crystallised under polarized light in the image is the end-product of the pathway this infant cannot complete. The most likely enzyme deficiency is:",
+        options: ["Carbamoyl phosphate synthetase I (CPS-I)", "Ornithine transcarbamylase (OTC)", "Argininosuccinate synthetase", "Arginase"],
+    },
+    {
+        /* Real-media pair (2026-12-26): multiphoton HeLa fluorescence image.
+           Replaces the Pap test fixture (kept in media/test-pap-clue-cells/).
+           Canonical: ~/mcq-bank/worked-examples/hela-multiphoton-pathology-001/mcq.json.
+           Licence: owner-confirmed free for commercial use (Wikimedia/Flickr). */
+        dept: "Pathology", subjectCode: "PATHOLOGY", topic: "Cell Injury and Adaptation", diff: 2,
+        concept: "Fluorescence microscopy and immortal cell lines",
+        cognitiveTask: "interpretation", supportedCompetencies: ["Recognition", "Mechanism"],
+        mediaKind: "clinical_photo",
+        keyFindings: [
+            "One or two large cyan DNA-dense structures per cell — the nuclei",
+            "Magenta microtubule meshwork fills the cytoplasm around each nucleus",
+            "Cells are densely packed, flattened and irregularly shaped in culture",
+        ],
+        finding: "HeLa cells: cyan DNA-dense nuclei within magenta microtubule cytoskeletons",
+        media: { type: "image", src: "media/pathology-hela/hela.jpg" },
+        alt: "Multiphoton fluorescence micrograph of HeLa cells with magenta microtubule cytoskeletons and cyan nuclei on a black background",
+        pos: "50% 50%",
+        credit: "Wikimedia Commons / Flickr (owner-confirmed free for commercial use)",
+        licence: "Free for commercial use (Wikimedia/Flickr — owner-confirmed 2026-12-26)",
+        sourceUrl: "https://commons.wikimedia.org/",
+        stem: "A cell-biology laboratory is imaging a long-established human cell line derived from a cervical carcinoma biopsy, using a multiphoton laser-scanning microscope. In this field the cytoskeleton has been immunofluorescently labelled for tubulin and glows magenta throughout the cytoplasm of every cell, while a DNA-selective cyan fluorophore lights up exactly one large rounded structure in each cell \u2014 occasionally two side by side in cells caught in the act of dividing. The magenta meshwork surrounding each cell is immunostained tubulin. The cyan structures are located in the:",
+        options: ["Nucleus", "Mitochondria", "Golgi apparatus", "Lysosomes"],
+    },
+    {
+        /* Real-media pair (2026-12-26): polarized-light aspirin 'flower'.
+           Canonical: ~/mcq-bank/worked-examples/aspirin-flower-pharmacology-001/mcq.json */
+        dept: "Pharmacology", subjectCode: "PHARMACOLOGY", topic: "Autacoids and Inflammation", diff: 1,
+        concept: "Aspirin irreversible COX-1 acetylation",
+        cognitiveTask: "recognition", supportedCompetencies: ["Mechanism", "Clinical reasoning"],
+        mediaKind: "clinical_photo",
+        keyFindings: [
+            "Plate-like crystals radiating as a flower/star under polarized light",
+            "Iridescent blue-violet birefringence across the crystal petals",
+            "No cellular structures \u2014 a pure drug-crystal preparation",
+        ],
+        finding: "Polarized-light micrograph of aspirin (acetylsalicylic acid) crystals in a flower/star pattern",
+        media: { type: "image", src: "media/pharmacology-aspirin/aspirin.jpg" },
+        alt: "Polarized-light micrograph of aspirin crystals forming an iridescent flower-like star",
+        pos: "50% 50%",
+        credit: "Ing. Lucia Dovalov\u00e1 (Wikimedia Commons)",
+        licence: "CC BY-SA 4.0",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Flower_of_aspirin.JPG",
+        stem: "The polarized-light micrograph shows recrystallized crystals of the world's oldest antiplatelet drug. A 62-year-old man taking 75 mg daily of this drug is scheduled for elective spinal surgery. Why must the drug be stopped 7 days before the procedure despite its plasma half-life being only about 15\u201320 minutes?",
+        options: ["Active salicylate metabolites stay bound to plasma albumin for 7 days", "It irreversibly acetylates serine-530 on platelet COX-1, and anucleate platelets cannot synthesize new enzyme", "It induces hepatic CYP2C9, which accelerates prostacyclin breakdown for one week", "It irreversibly blocks platelet P2Y12 ADP receptors until megakaryocytes release new platelets"],
+    },
+    {
+        /* Real-media pair (2026-12-26): Bipolaris mucoid-impaction field,
+           stem rewritten to match the image (was actinomyces test fixture).
+           Canonical: ~/mcq-bank/worked-examples/bipolaris-mucoid-impaction-microbiology-001/mcq.json */
+        dept: "Microbiology", subjectCode: "MICROBIOLOGY", topic: "Allergic fungal disease", diff: 2,
+        concept: "Bipolaris allergic fungal rhinosinusitis/bronchopulmonary mycosis",
+        cognitiveTask: "diagnosis", supportedCompetencies: ["Recognition", "Interpretation"],
+        mediaKind: "clinical_photo",
+        keyFindings: [
+            "Fungal hyphae embedded in thick bronchial mucus (mucoid impaction)",
+            "Eosinophil-rich mucin background",
+            "No tissue invasion by broad ribbon-like hyphae",
+        ],
+        finding: "Mucoid impaction of bronchi associated with Bipolaris species",
+        media: { type: "image", src: "media/test-actinomyces/actinomyces-granuloma.jpg" },
+        alt: "Bronchial mucus showing fungal hyphae within mucoid impaction associated with Bipolaris species",
+        pos: "50% 42%",
+        credit: "Flickr/Wikimedia (owner-confirmed free for commercial use)",
+        licence: "Free for commercial use (Wikimedia/Flickr — owner-confirmed 2026-12-26)",
+        sourceUrl: "https://commons.wikimedia.org/",
+        stem: "A 34-year-old woman with poorly controlled asthma presents with recurrent episodes of cough productive of thick, rubbery mucus plugs. She has had two admissions in the past year for wheeze that responds sluggishly to bronchodilators and corticosteroids. Chest imaging shows central bronchiectasis with finger-in-glove mucoid impactions. Bronchoscopy retrieves a tenacious mucus plug; microscopy shows fungal hyphae embedded in eosinophil-rich mucin studded with Charcot\u2013Leyden crystals. Aspergillus precipitins and galactomannan are negative, while total serum IgE is markedly elevated. The most likely organism is:",
+        options: [
+            "Aspergillus fumigatus",
+            "Bipolaris species",
+            "Rhizopus arrhizus",
+            "Candida albicans",
+        ],
+    },
+    {
+        /* Real-media pair (2026-12-26): centric diatom TEM.
+           Canonical: ~/mcq-bank/worked-examples/centric-diatom-forensic-001/mcq.json */
+        dept: "Forensic Medicine", subjectCode: "FORENSIC_MEDICINE", topic: "Forensic Pathology", diff: 2,
+        concept: "Diatom test in drowning",
+        cognitiveTask: "interpretation", supportedCompetencies: ["Recognition", "Clinical reasoning"],
+        mediaKind: "clinical_photo",
+        keyFindings: [
+            "Radially symmetric centric diatom with a patterned silica frustule",
+            "Acid-resistant siliceous exoskeleton (SiO2) that survives tissue digestion",
+            "Species profile must match the suspected drowning-site water",
+        ],
+        finding: "Centric diatom (transmission electron micrograph) \u2014 acid-resistant silica frustule",
+        media: { type: "image", src: "media/diatom/diatom.jpg" },
+        alt: "Transmission electron micrograph of a radially symmetric centric diatom with a blue patterned silica frustule on a white background",
+        pos: "50% 50%",
+        credit: "Kevin Mackenzie, University of Aberdeen (Wellcome Collection)",
+        licence: "CC BY 4.0",
+        sourceUrl: "https://wellcomecollection.org/works/m8eqr54n",
+        stem: "A body is recovered from a canal after being seen to fall from a bridge. External examination shows no injuries, and the lungs are overinflated with froth at the mouth and nostrils. At autopsy, tissue from a closed cavity \u2014 the femur bone marrow \u2014 is acid-digested, and microscopy reveals abundant intact frustules of the radially symmetric algae shown in the image, with a species profile matching a control sample from the canal water. This finding most strongly supports:",
+        options: ["Antemortem drowning (the victim breathed water in before death)", "Post-mortem submersion of the body in water", "Decomposition artefact unrelated to the cause of death", "Lightning strike with arborescent skin markings"],
+    },
+    {
+        /* Real-media pair (2026-12-26): Plasmodium ookinetes SEM.
+           Canonical: ~/mcq-bank/worked-examples/plasmodium-ookinetes-community-001/mcq.json */
+        dept: "Community Medicine", subjectCode: "COMMUNITY_MEDICINE", topic: "Communicable and NCD Epidemiology", diff: 3,
+        concept: "Malaria parasite life cycle in the mosquito vector",
+        cognitiveTask: "recognition", supportedCompetencies: ["Interpretation", "Clinical reasoning"],
+        mediaKind: "clinical_photo",
+        keyFindings: [
+            "Two purple motile ookinetes (fertilised zygotes) against yellow cellular debris",
+            "Elongated banana-shaped ookinete stage ~12 micrometres long",
+            "The stage that burrows through the mosquito midgut wall",
+        ],
+        finding: "False-coloured SEM of two Plasmodium ookinetes burrowing through the mosquito midgut wall",
+        media: { type: "image", src: "media/plasmodium/ookinetes.jpg" },
+        alt: "False-coloured scanning electron micrograph of two purple Plasmodium ookinetes against yellow debris on a black background",
+        pos: "50% 50%",
+        credit: "Leandro Lemgruber, University of Glasgow (Wellcome Collection)",
+        licence: "CC BY 4.0",
+        sourceUrl: "https://wellcomecollection.org/works/bx9pv7cj",
+        stem: "A field entomology team dissects Anopheles mosquitoes caught resting indoors in a malaria-endemic district and examines midgut contents by scanning electron microscopy. The image shows two purple, elongated, motile structures \u2014 fertilised zygotes that have just formed in the mosquito stomach after a blood meal containing gametocytes. These ookinetes will now burrow through the midgut wall and, at the next stage of sporogony, develop into:",
+        options: ["Sporozoites inside the salivary glands", "Oocysts on the outer wall of the midgut", "Merozoites invading hepatocytes", "Gametocytes circulating in human blood"],
+    },
+    {
+        /* Real-media pair (2026-12-26): coronary CT angiography 3D render.
+           Canonical: ~/mcq-bank/worked-examples/coronary-cta-general-medicine-001/mcq.json */
+        dept: "General Medicine", subjectCode: "GENERAL_MEDICINE", topic: "IHD and MI", diff: 2,
+        concept: "Coronary dominance and PDA origin",
+        cognitiveTask: "interpretation", supportedCompetencies: ["Recognition", "Clinical reasoning"],
+        mediaKind: "ct_mri",
+        keyFindings: [
+            "Three-dimensional coronary CTA render of the heart from two angles on black",
+            "Contrast-opacified coronary arteries coursing over the red myocardial surface",
+            "Posterior descending artery arising from the right coronary artery",
+        ],
+        finding: "Coronary CT angiography: 3D cardiac render with contrast-filled coronary arteries",
+        media: { type: "image", src: "media/coronary-cta/coronary.jpg" },
+        alt: "Three-dimensional coronary CT angiography render of the heart showing contrast-filled coronary arteries on a black background",
+        pos: "50% 50%",
+        credit: "Goleisureintl (Wikimedia Commons)",
+        licence: "CC BY 4.0",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Coronary_CT_Angiography_Scan.jpg",
+        stem: "A 58-year-old man presents with an inferior ST-elevation myocardial infarction (ST elevation in II, III and aVF). Emergency coronary angiography confirms an acute thrombotic occlusion, and a subsequent coronary CT angiogram \u2014 shown here from two angles \u2014 demonstrates that the posterior descending artery (PDA) arises from the right coronary artery and supplies the AV node. Coronary dominance is defined by the vessel of origin of the PDA, so this circulation is:",
+        options: ["Left-dominant", "Right-dominant", "Co-dominant", "Anomalous left coronary from the pulmonary artery"],
+    },
+    {
+        /* Real-media pair (2026-12-26): opened gallbladder with gallstones.
+           Canonical: ~/mcq-bank/worked-examples/gallstones-general-surgery-001/mcq.json */
+        dept: "General Surgery", subjectCode: "GENERAL_SURGERY", topic: "Abdominal Surgery", diff: 2,
+        concept: "Gallstone types in chronic haemolysis",
+        cognitiveTask: "diagnosis", supportedCompetencies: ["Recognition", "Interpretation"],
+        mediaKind: "clinical_photo",
+        keyFindings: [
+            "Opened gallbladder containing numerous hard, black, faceted stones",
+            "Stones are small, dark and irregular \u2014 not single large yellow cholesterol stones",
+            "Gallbladder wall is intact around the packed calculi",
+        ],
+        finding: "Opened gallbladder containing numerous black pigment gallstones",
+        media: { type: "image", src: "media/gallstones/gallstones.jpg" },
+        alt: "Opened gallbladder containing numerous black gallstones on a blue background",
+        pos: "50% 50%",
+        credit: "Emmanuelm (Wikimedia Commons)",
+        licence: "CC BY 3.0",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Gallstones.jpg",
+        stem: "A 29-year-old woman with sickle cell disease presents with recurrent right-upper-quadrant pain radiating to the right shoulder, precipitated by fatty meals. Ultrasonography shows multiple small echogenic foci with posterior shadowing packed inside the gallbladder. At cholecystectomy the opened gallbladder contains the numerous hard, black, faceted stones shown in the image. These are most likely:",
+        options: ["Black pigment stones", "Cholesterol stones", "Brown pigment stones", "Mixed stones from gallbladder infection"],
+    },
+    {
+        /* Real-media pair (2026-12-26): enhanced luteal-phase Pap smear.
+           Canonical: ~/mcq-bank/worked-examples/obg-pap-luteal-smear-001/mcq.json */
+        dept: "Obstetrics &amp; Gynaecology", subjectCode: "OBSTETRICS_AND_GYNAECOLOGY", topic: "Vaginal Discharge", diff: 2,
+        concept: "Pap smear physiological cytology",
+        cognitiveTask: "interpretation", supportedCompetencies: ["Recognition", "Clinical reasoning"],
+        mediaKind: "clinical_photo",
+        keyFindings: [
+            "Glycogenated intermediate squamous cells in folded sheets",
+            "Abundant lactobacilli (D\u00f6derlein bacilli) in the background",
+            "Cytolysis of intermediate cells; no koilocytes, no clue-cell coating, no pseudohyphae",
+        ],
+        finding: "Luteal-phase Pap smear: glycogenated intermediate cells, abundant lactobacilli (D\u00f6derlein cytolysis), folded sheets",
+        media: { type: "image", src: "media/obg-pap/pap.jpg" },
+        alt: "Papanicolaou-stained cervical smear in the luteal phase showing glycogenated intermediate squamous cells with abundant lactobacilli and cytolysis",
+        pos: "50% 50%",
+        credit: "Manuel Medina (Flickr)",
+        licence: "Public domain",
+        sourceUrl: "https://www.flickr.com/photos/97815254@N06/9181725786/",
+        stem: "A 27-year-old woman attends for routine cervical screening on day 21 of her menstrual cycle. She is entirely asymptomatic, has no abnormal discharge, and her cervix looks normal on speculum examination. The laboratory reports a cellular smear dominated by large glycogen-rich intermediate squamous cells in folded sheets, many ruptured and lysed, floating in a background crowded with lactobacilli. No koilocytic halos, no clue-cell coating and no fungal pseudohyphae are seen. This finding is:",
+        options: ["Physiological (normal luteal-phase cytolysis)", "CIN 1 / koilocytic change", "Bacterial vaginosis with clue cells", "Candida infection with pseudohyphae"],
+    },
+    {
+        /* Real-media pair (2026-12-26): wrist radiograph in rickets.
+           Canonical: ~/mcq-bank/worked-examples/rickets-paediatrics-001/mcq.json */
+        dept: "Paediatrics", subjectCode: "PAEDIATRICS", topic: "Micronutrients", diff: 2,
+        concept: "Vitamin D deficiency rickets",
+        cognitiveTask: "diagnosis", supportedCompetencies: ["Recognition", "Interpretation"],
+        mediaKind: "xray",
+        keyFindings: [
+            "Widened distal radial and ulnar metaphyses with cupping, fraying and splaying",
+            "Rachitic rosary equivalent at the wrist \u2014 unmineralised osteoid at the growth plate",
+            "Generalised osteopenia of the carpal and metacarpal bones",
+        ],
+        finding: "Wrist radiograph showing metaphyseal cupping, fraying and splaying of rickets",
+        media: { type: "image", src: "media/paediatrics-rickets/rickets.jpg" },
+        alt: "Radiograph of both wrists in a child showing cupping, fraying and splaying of the distal radial and ulnar metaphyses",
+        pos: "50% 50%",
+        credit: "Dr Frank Gaillard/Radiopaedia (Wikimedia Commons)",
+        licence: "CC BY-SA 3.0",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:RicketsXray.jpg",
+        stem: "An 18-month-old toddler who has been exclusively breastfed without vitamin D supplementation is brought for bowing of the legs and swelling of both wrists. He sits late, has frontal bossing, and a rachitic rosary at the costochondral junctions. The wrist radiograph is shown. Serum calcium is low-normal, phosphate is low, alkaline phosphatase is markedly raised, and parathyroid hormone is elevated. The most likely diagnosis is:",
+        options: ["Vitamin D deficiency rickets", "Scurvy", "Achondroplasia", "X-linked hypophosphataemic rickets"],
+    },
+    {
+        /* Real-media pair (2026-12-26): fundus photograph, cherry-red spot.
+           Canonical record: ~/mcq-bank/worked-examples/cherry-red-spot-crao-ophthalmology-001/mcq.json */
+        dept: "Ophthalmology", subjectCode: "OPHTHALMOLOGY", topic: "Retina and Optic Nerve", diff: 2,
+        concept: "Central retinal artery occlusion",
+        cognitiveTask: "diagnosis", supportedCompetencies: ["Recognition", "Interpretation"],
+        mediaKind: "fundus",
+        keyFindings: [
+            "Pale, oedematous retina from inner-retinal ischaemia",
+            "Cherry-red spot at the macula — the fovea keeps its choroidal colour while surrounding retina infarcts",
+            "Attenuated, thread-like retinal arterioles",
+        ],
+        finding: "Pale retina with cherry-red spot at the macula (left eye fundus)",
+        media: { type: "image", src: "media/cherry-red-spot/fundus.jpg" },
+        alt: "Fundus photograph of the left eye showing a pale retina with a cherry-red spot at the macula",
+        pos: "50% 50%",
+        credit: "Hamad Madi et al., Annals of Thoracic Surgery (Directive Publications), 2026",
+        licence: "CC BY (Creative Commons Attribution)",
+        sourceUrl: "https://doi.org/10.52338/aots.2026.5747",
+        stem: "A 68-year-old man with type 2 diabetes and hypertension wakes up two hours ago with sudden, complete, painless loss of vision in his left eye. He describes it as a curtain of grey with no flashes, floaters or pain, and there has been no preceding transient episode. Visual acuity is counting fingers with a relative afferent pupillary defect, and the dilated fundus photograph is shown. What is the diagnosis?",
+        options: ["Central retinal artery occlusion", "Central retinal vein occlusion", "Vitreous haemorrhage", "Rhegmatogenous retinal detachment"],
+    },
+    {
+        /* Real-media pair (2026-12-26): attic cholesteatoma otoscopy.
+           Canonical: ~/mcq-bank/worked-examples/attic-cholesteatoma-ent-001/mcq.json */
+        dept: "ENT", subjectCode: "ENT", topic: "Ear", diff: 2,
+        concept: "Acquired attic cholesteatoma",
+        cognitiveTask: "diagnosis", supportedCompetencies: ["Recognition", "Interpretation"],
+        mediaKind: "clinical_photo",
+        keyFindings: [
+            "Perforation of the pars flaccida (attic) with granulation tissue and keratin debris",
+            "Thickened, oedematous white surface epithelium from chronic discharge",
+            "Attic/pars flaccida location above the lateral process of the malleus",
+        ],
+        finding: "Attic (pars flaccida) perforation with granulation tissue suggesting underlying cholesteatoma",
+        media: { type: "image", src: "media/ent-attic/attic.jpg" },
+        alt: "Otoscopy showing a perforation of the pars flaccida with granulation tissue and keratin debris in the attic of the tympanic membrane",
+        pos: "50% 50%",
+        credit: "Michael Hawke MD (Wikimedia Commons)",
+        licence: "CC BY 4.0",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Attic_Cholesteatoma.jpg",
+        stem: "A 38-year-old man presents with years of foul-smelling, blood-stained right ear discharge and progressive conductive hearing loss. Otoscopy shows a small perforation in the attic (pars flaccida) of the tympanic membrane with granulation tissue and whitish keratin debris, as shown in the image. The pars tensa is intact. This attic defect carries a high risk of:",
+        options: ["Acquired cholesteatoma with scutum and incus erosion", "Benign central perforation healing spontaneously", "Otitis externa confined to the canal skin", "Glomus tympanicum arising from the promontory"],
+    },
+    {
+        /* Real-media pair (2026-12-26): 3D CT bony pelvis.
+           Canonical: ~/mcq-bank/worked-examples/pelvis-ct-orthopaedics-001/mcq.json */
+        dept: "Orthopaedics", subjectCode: "ORTHOPAEDICS", topic: "Spine", diff: 2,
+        concept: "Pelvic ring fracture patterns",
+        cognitiveTask: "interpretation", supportedCompetencies: ["Recognition", "Clinical reasoning"],
+        mediaKind: "ct_mri",
+        keyFindings: [
+            "Three-dimensional CT reconstruction of the intact bony pelvis and proximal femora",
+            "Sacroiliac joints and pubic symphysis form the pelvic ring",
+            "Superior pubic ramus close to the corona mortis vascular anastomosis",
+        ],
+        finding: "3D rendered CT of the bony pelvis viewed from the front",
+        media: { type: "image", src: "media/orthopaedics-pelvis/pelvis.jpg" },
+        alt: "Three-dimensional CT render of the bony pelvis and proximal femora viewed from the front on a black background",
+        pos: "50% 50%",
+        credit: "Bjoertvedt (Wikimedia Commons)",
+        licence: "CC BY-SA 3.0",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Pelvis_CT_3d_front_01.jpg",
+        stem: "A 44-year-old motorcyclist is brought to the emergency department after a high-energy collision. He is haemodynamically borderline with a pelvic binder in place. Imaging of the pelvic ring \u2014 anatomy shown in the 3D reconstruction \u2014 demonstrates widening of the pubic symphysis with diastasis and opening of the sacroiliac joints anteriorly, like an open book, without vertical displacement. This injury pattern is classified as:",
+        options: ["Anteroposterior compression (open-book) injury", "Lateral compression injury", "Vertical shear injury", "Isolated acetabular fracture"],
+    },
+    {
+        /* Real-media pair (2026-12-26): FDG-PET normal brain.
+           Canonical: ~/mcq-bank/worked-examples/pet-brain-psychiatry-001/mcq.json */
+        dept: "Psychiatry", subjectCode: "PSYCHIATRY", topic: "Psychotic Disorders", diff: 3,
+        concept: "Schizophrenia neurobiology: hypofrontality and dopamine",
+        cognitiveTask: "interpretation", supportedCompetencies: ["Recognition", "Mechanism"],
+        mediaKind: "ct_mri",
+        keyFindings: [
+            "FDG-PET axial brain slice with grey-matter glucose uptake (yellow-red cortical ribbon) exceeding white matter (blue-green)",
+            "Numeric metabolic scale (MG GLU) alongside the slice",
+            "Symmetric bilateral cortical activation in this normal study",
+        ],
+        finding: "Cerebral glucose FDG-PET tomogram of a normal brain",
+        media: { type: "image", src: "media/psychiatry-pet/pet.jpg" },
+        alt: "FDG-PET scan of a normal brain showing a yellow-red cortical ribbon and blue-green white matter on a black background",
+        pos: "50% 50%",
+        credit: "NINDS/NIH (Wikimedia Commons)",
+        licence: "Public domain",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Pet_scan_of_a_normal_brain.jpg",
+        stem: "A 24-year-old man with schizophrenia performs poorly on working-memory and executive-function tasks despite adequate effort. Functional imaging research using FDG-PET (a normal study is shown) consistently demonstrates reduced glucose metabolism in the dorsolateral prefrontal cortex during such cognitive challenges, alongside increased presynaptic striatal dopamine synthesis. The prefrontal finding is termed:",
+        options: ["Hypofrontality", "Hyperfrontality", "Mesolimbic cortical excess", "Cerebellar hypermetabolism"],
+    },
+    {
+        /* Real-media pair (2026-12-26): Madura foot (mycetoma).
+           Canonical: ~/mcq-bank/worked-examples/madura-foot-dermatology-001/mcq.json */
+        dept: "Dermatology", subjectCode: "DERMATOLOGY", topic: "Fungal Skin Infections", diff: 2,
+        concept: "Mycetoma (Madura foot) eumycetoma vs actinomycetoma",
+        cognitiveTask: "diagnosis", supportedCompetencies: ["Recognition", "Interpretation"],
+        mediaKind: "clinical_photo",
+        keyFindings: [
+            "Massive painless tumefaction of the foot with lobulated nodules",
+            "Multiple draining sinus tracts across the dorsum and toes",
+            "Deformed toes fused by chronic subcutaneous swelling",
+        ],
+        finding: "Madura foot: painless tumefaction with multiple draining sinuses and grains",
+        media: { type: "image", src: "media/dermatology-madura/madura.jpg" },
+        alt: "Foot with massive lobulated swelling and draining sinuses characteristic of mycetoma (Madura foot)",
+        pos: "50% 50%",
+        credit: "Wikimedia Commons",
+        licence: "CC BY-SA",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Madura_foot.jpg",
+        stem: "A 52-year-old agricultural worker from Tamil Nadu, who habitually walks barefoot, presents with a slowly enlarging, painless swelling of the foot over 8 years. Examination shows massive tumefaction with multiple discharging sinus tracts, and the discharge contains firm black granules. There is no fever and lymphadenopathy is absent. The grain colour and chronic indolent course most strongly indicate:",
+        options: ["Eumycetoma due to Madurella mycetomatis", "Actinomycetoma due to Nocardia species", "Sporotrichosis due to Sporothrix schenckii", "Cutaneous tuberculosis due to Mycobacterium tuberculosis"],
+    },
+    {
+        /* Real-media pair (2026-12-26): stroboscopy of normal vocal cords.
+           Canonical: ~/mcq-bank/worked-examples/stroboscopy-anaesthesiology-001/mcq.json.
+           Video pair: excluded from the hero deck for the first renders of a
+           session (bandwidth guard), like Physiology/Radiology. */
+        dept: "Anaesthesiology", subjectCode: "ANAESTHESIOLOGY", topic: "Airway Management", diff: 1,
+        concept: "Cormack-Lehane laryngoscopic grading",
+        cognitiveTask: "interpretation", supportedCompetencies: ["Recognition", "Clinical reasoning"],
+        mediaKind: "video",
+        dynamicFindings: [
+            "Both vocal cords abduct and adduct symmetrically through the respiratory cycle",
+            "The entire glottic opening, including the anterior commissure, is visible",
+            "No pooling, lesion or cord immobility is seen",
+        ],
+        finding: "Stroboscopic rigid laryngoscopy: normal female vocal cords vibrating with a small posterior gap",
+        media: { type: "video", src: "media/anaesthesia-strobe/strobe.mp4" },
+        poster: "media/anaesthesia-strobe/poster.jpg",
+        alt: "Stroboscopic laryngoscopy video showing normal female vocal cords vibrating symmetrically",
+        pos: "50% 50%",
+        credit: "James P. Thomas (Wikimedia Commons)",
+        licence: "CC BY 3.0",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Stroboscopy_Normal_Female_Vocal_Cords.webm",
+        stem: "During rapid-sequence induction for emergency surgery, the anaesthetist performs direct laryngoscopy and records the best view obtained. The laryngoscopic image (shown here as a stroboscopy clip of normal cords) demonstrates the entire glottic opening, including the vocal cords and the anterior commissure. By the Cormack\u2013Lehane classification, this view is:",
+        options: ["Grade I", "Grade II", "Grade III", "Grade IV"],
+    },
+    {
+        /* Real-media pair (2026-12-26): rotating helical 3D DSA loop.
+           Canonical record: ~/mcq-bank/worked-examples/helical-3d-dsa-radiology-001/mcq.json */
+        dept: "Radiology", subjectCode: "RADIOLOGY", topic: "Radiological Investigations", diff: 2,
+        concept: "Digital subtraction angiography principle",
+        cognitiveTask: "interpretation", supportedCompetencies: ["Mechanism", "Recognition"],
+        mediaKind: "video",
+        dynamicFindings: [
+            "The vascular tree rotates continuously, revealing anterior, lateral and posterior relationships",
+            "The carotid bifurcation and siphon change apparent overlap as rotation proceeds",
+            "Fine intracranial branches become separable from the main trunks at different angles",
+        ],
+        finding: "Rotating 3D MIP reconstruction of head-and-neck arteries (aortic arch to vertex) with bone removed",
+        media: { type: "video", src: "media/helical-dsa/dsa.mp4" },
+        poster: "media/helical-dsa/poster.jpg",
+        alt: "Rotating three-dimensional digital subtraction angiogram showing head and neck arteries in white against a black background",
+        pos: "50% 50%",
+        credit: "He et al., Radiological Society of North America (Radiology 2026)",
+        licence: "CC BY 4.0",
+        sourceUrl: "https://doi.org/10.1148/radiol.260398",
+        stem: "In the neurointerventional suite, a patient with bilateral carotid disease undergoes a single-injection helical three-dimensional angiogram covering the aortic arch to the vertex. The rotating maximum-intensity-projection reconstruction flows continuously on screen, arteries blazing white against black \u2014 yet the dense petrous temporal bone and skull base that encase the carotid siphon have completely vanished, even though every vessel segment passes straight through bone. The principal reason for this absence of bone is that digital subtraction angiography:",
+        options: [
+            "Uses ultrasound instead of X-rays to image the vessels",
+            "Subtracts a pre-contrast mask image from post-contrast images, removing structures unchanged between them",
+            "Reconstructs only calcified structures by thresholding high attenuation values",
+            "Projects the highest-attenuation voxel along each ray, discarding bone",
+        ],
+    },
+];
+const DIFF_LABEL = { 1: "Easy", 2: "Moderate", 3: "Hard" };
+const KEYS = ["A", "B", "C", "D"];
+const DECK_KEY = "vs.hero.deck";
+const SEEN_KEY = "vs.hero.seen";
+const RENDERS_KEY = "vs.hero.renders";
+/* Bandwidth guard (owner, 2026-12-26): video pairs stay out of the deck
+   for the first HERO_VIDEO_AFTER_RENDERS renders of a session (initial
+   load + refreshes/shuffles), so a first visit always lands on a still
+   or text pair. Videos enter the deck from the next render onward.
+   Forced ?pair= deep links bypass this (explicit reviewer intent). */
+const HERO_VIDEO_AFTER_RENDERS = 5;
+const LAST_KEY = "vs.hero.last";
+const ANSWER_KEY = "vs.hero.answer";
+/* LAST_KEY is exported for the dashboard bait handoff: after sign-up the
+   attempt view replays the hero pair the visitor actually saw. */
+
+let heroVideo = null;
+function setHeroVideo(v) {
+    heroVideo = v;
+}
+function pauseHeroMedia() {
+    if (heroVideo && !heroVideo.paused)
+        heroVideo.pause();
+}
+function readJSON(key, fallback) {
+    try {
+        const raw = sessionStorage.getItem(key);
+        return raw === null ? fallback : JSON.parse(raw);
+    }
+    catch {
+        return fallback;
+    }
+}
+function writeJSON(key, value) {
+    try {
+        sessionStorage.setItem(key, JSON.stringify(value));
+    }
+    catch {
+        /* storage unavailable (private mode): selection simply won't persist */
+    }
+}
+/* Bait handoff keys live in localStorage, not sessionStorage: a magic
+   link typically opens in a new tab, and sessionStorage does not carry
+   across tabs — the preserved hero pick must survive that hop. */
+function readLocalJSON(key, fallback) {
+    try {
+        const raw = localStorage.getItem(key);
+        return raw === null ? fallback : JSON.parse(raw);
+    }
+    catch {
+        return fallback;
+    }
+}
+function writeLocalJSON(key, value) {
+    try {
+        localStorage.setItem(key, JSON.stringify(value));
+    }
+    catch {
+        /* storage unavailable: the handoff simply will not carry over */
+    }
+}
+function removeLocalKey(key) {
+    try {
+        localStorage.removeItem(key);
+    }
+    catch {
+        /* storage unavailable */
+    }
+}
+function shuffled(n) {
+    const a = [];
+    for (let i = 0; i < n; i++)
+        a.push(i);
+    for (let i = n - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = a[i];
+        a[i] = a[j];
+        a[j] = t;
+    }
+    return a;
+}
+/**
+ * A shuffled deck lives in sessionStorage: a refresh shows a different pair,
+ * and nothing repeats until all 19 have been seen. `?pair=<n>` overrides it,
+ * which is how each pair gets reviewed as real assets arrive. The in-page
+ * shuffle button calls pickNextPair() — the same deck step without forcing
+ * the `?pair=` override that testing URLs carry.
+ */
+function pickFromDeck() {
+    const renders = readJSON(RENDERS_KEY, 0) + 1;
+    writeJSON(RENDERS_KEY, renders);
+    const allIndices = PAIRS.map((_, i) => i);
+    const videoIdx = allIndices.filter((i) => PAIRS[i].media?.type === "video");
+    const pool = renders <= HERO_VIDEO_AFTER_RENDERS
+        ? allIndices.filter((i) => PAIRS[i].media?.type !== "video")
+        : allIndices;
+    let seen = (readJSON(SEEN_KEY, null) ?? []).filter((i) => allIndices.includes(i));
+    const last = readLocalJSON(LAST_KEY, null);
+    let deck = (readJSON(DECK_KEY, null) ?? []).filter((i) => pool.includes(i));
+    /* Deck exhausted (or first run): start a fresh no-repeat cycle.
+       Videos are never placed in the first three slots of a fresh deck,
+       so a reshuffle landing on a page load cannot open with video. */
+    if (!deck.length) {
+        seen = [];
+        deck = shuffled(pool.length).map((n) => pool[n]);
+        for (let pos = 0; pos < Math.min(3, deck.length); pos++) {
+            if (videoIdx.includes(deck[pos])) {
+                const swap = deck.findIndex((v, j) => j >= 3 && !videoIdx.includes(v));
+                if (swap > pos) {
+                    const tmp = deck[pos];
+                    deck[pos] = deck[swap];
+                    deck[swap] = tmp;
+                }
+            }
+        }
+        if (deck.length > 1 && deck[0] === last) {
+            const tmp = deck[0];
+            deck[0] = deck[1];
+            deck[1] = tmp;
+        }
+    }
+    /* Eligibility transition (first render after the video-free phase):
+       move the not-yet-seen video pairs to the front of the remaining
+       deck once, so they surface within a few refreshes. Membership in
+       `seen` \u2014 not deck presence \u2014 is the memory, so a shown video
+       is never reinserted within the same cycle. */
+    if (renders === HERO_VIDEO_AFTER_RENDERS + 1) {
+        const upcoming = deck.filter((i) => !seen.includes(i));
+        const videosInDeck = upcoming.filter((i) => videoIdx.includes(i));
+        const rest = upcoming.filter((i) => !videoIdx.includes(i));
+        let slot = 0;
+        const insertFront = (v) => {
+            const pos = Math.min(rest.length, 1 + slot * 3 + Math.floor(Math.random() * 3));
+            rest.splice(pos, 0, v);
+            slot += 1;
+        };
+        if (videosInDeck.length)
+            videosInDeck.forEach(insertFront);
+        /* Any video not in the deck at all (e.g. reshuffled away) joins too,
+           spread out so eligible videos surface across the next several
+           refreshes instead of clustering back-to-back. */
+        for (const v of videoIdx) {
+            if (!seen.includes(v) && !rest.includes(v))
+                insertFront(v);
+        }
+        deck = rest;
+    }
+    let idx = deck.shift();
+    /* Absolute guard (covers stale decks persisted by older builds):
+       during the video-free phase, defer any video that surfaces. */
+    while (renders <= HERO_VIDEO_AFTER_RENDERS &&
+        videoIdx.includes(idx) &&
+        deck.some((i) => !videoIdx.includes(i))) {
+        deck.splice(Math.min(3, deck.length), 0, idx);
+        idx = deck.shift();
+    }
+    if (deck.length && idx === last) {
+        deck.push(idx);
+        idx = deck.shift();
+        while (renders <= HERO_VIDEO_AFTER_RENDERS &&
+            videoIdx.includes(idx) &&
+            deck.some((i) => !videoIdx.includes(i))) {
+            deck.splice(Math.min(3, deck.length), 0, idx);
+            idx = deck.shift();
+        }
+    }
+    seen.push(idx);
+    writeJSON(DECK_KEY, deck);
+    writeJSON(SEEN_KEY, seen);
+    writeLocalJSON(LAST_KEY, idx);
+    return idx;
+}
+function pickNextPair() {
+    return pickFromDeck();
+}
+function pickPair() {
+    let forced = null;
+    try {
+        forced = new URLSearchParams(location.search).get("pair");
+    }
+    catch {
+        forced = null;
+    }
+    if (forced !== null) {
+        const n = parseInt(forced, 10);
+        if (n >= 1 && n <= PAIRS.length) {
+            /* LAST_KEY means "pair currently shown" on every path, forced
+               included, so the post-sign-up bait handoff can replay it. */
+            writeLocalJSON(LAST_KEY, n - 1);
+            return n - 1;
+        }
+    }
+    return pickFromDeck();
+}
+function getPair(index) {
+    return PAIRS[index];
+}
+const PAIR_COUNT = PAIRS.length;
+
+/* ---- hero.js ---- */
+
+
+const cta = must("seeExplanation");
+const qhint = must("qhint");
+const qcard = must("qcard");
+const qoptions = must("qoptions");
+const reduceMotion = typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const noStaging = document.documentElement.classList.contains("no-staging") || reduceMotion;
+/** The card is revealed a beat after the media paints — never gated on a full
+ *  download, and never later than the inline fail-safe. */
+function revealCard(delay) {
+    if (noStaging) {
+        qcard.classList.add("is-revealed");
+        return;
+    }
+    setTimeout(() => qcard.classList.add("is-revealed"), Math.min(delay, 1000));
+}
+/** Blurred fill behind the contained media, so any aspect ratio fits the
+ *  plate without cropping clinical detail. Uses the poster for video (no
+ *  extra request) and the still itself for images. The same image also
+ *  feeds the ambient halo behind the stage (real-media pairs only): a
+ *  faint colour wash derived from the image itself, never a CSS gradient
+ *  and never under solid card text (owner decision 2026-12-23). */
+function setFill(url) {
+    const fill = document.getElementById("heroFill");
+    if (fill) {
+        fill.style.backgroundImage = url ? `url("${url.replace(/"/g, "%22")}")` : "none";
+    }
+    const halo = document.getElementById("heroHalo");
+    if (halo) {
+        halo.style.backgroundImage = url ? `url("${url.replace(/"/g, "%22")}")` : "none";
+    }
+}
+let heroNatW = 0;
+let heroNatH = 0;
+/* Desktop only: size the plate so the contained foreground's rendered
+   width matches the MCQ card width exactly (owner decision 2026-12-23).
+   Rendered width under object-fit:contain is height-constrained once the
+   plate is at least as wide as the card, so plate height =
+   cardWidth * naturalH / naturalW. Clamped so extreme ratios cannot
+   produce absurd plates; mobile keeps the CSS stacked sizing. */
+function alignHeroPlate() {
+    const plate = document.querySelector(".media");
+    if (!plate || !heroNatW || !heroNatH)
+        return;
+    const small = typeof window.matchMedia === "function" &&
+        window.matchMedia("(max-width: 959px)").matches;
+    if (small) {
+        plate.style.height = "";
+        plate.style.maxHeight = "";
+        return;
+    }
+    const card = document.getElementById("qcard");
+    if (!card)
+        return;
+    const desired = (card.offsetWidth * heroNatH) / heroNatW;
+    const clamped = Math.min(640, Math.max(240, desired));
+    plate.style.height = `${Math.round(clamped)}px`;
+    plate.style.maxHeight = "none";
+}
+function renderMedia(art, pair) {
+    if (!pair.media)
+        return;
+    const small = typeof window.matchMedia === "function" &&
+        window.matchMedia("(max-width: 959px)").matches;
+    const src = small && pair.media.mobile ? pair.media.mobile : pair.media.src;
+    if (pair.media.type === "video") {
+        const v = document.createElement("video");
+        v.muted = true;
+        v.loop = true;
+        v.playsInline = true;
+        v.setAttribute("muted", "");
+        v.setAttribute("playsinline", "");
+        v.setAttribute("preload", "metadata");
+        v.setAttribute("role", "img");
+        v.setAttribute("aria-label", pair.alt || pair.topic);
+        if (pair.poster)
+            v.poster = pair.poster;
+        v.src = src;
+        setFill(pair.poster || null);
+        let painted = false;
+        const onPainted = () => {
+            if (painted)
+                return;
+            painted = true;
+            heroNatW = v.videoWidth;
+            heroNatH = v.videoHeight;
+            alignHeroPlate();
+            revealCard(350);
+        };
+        v.addEventListener("loadeddata", onPainted);
+        v.addEventListener("canplay", onPainted);
+        art.textContent = "";
+        art.appendChild(v);
+        setHeroVideo(v);
+        const started = v.play();
+        if (started && typeof started.catch === "function") {
+            started.catch(() => undefined);
+        }
+        if (document.documentElement.classList.contains("no-staging"))
+            return;
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver((entries) => {
+                entries.forEach((en) => {
+                    if (en.isIntersecting) {
+                        const p = v.play();
+                        if (p && typeof p.catch === "function")
+                            p.catch(() => undefined);
+                    }
+                    else {
+                        v.pause();
+                    }
+                });
+            }, { threshold: 0.15 }).observe(v);
+        }
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden)
+                v.pause();
+        });
+        revealCard(900);
+        return;
+    }
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = pair.alt || pair.topic;
+    setFill(src);
+    const onDecoded = () => {
+        heroNatW = img.naturalWidth;
+        heroNatH = img.naturalHeight;
+        alignHeroPlate();
+        revealCard(350);
+    };
+    if (typeof img.decode === "function") {
+        img.decode().then(onDecoded, onDecoded);
+    }
+    art.textContent = "";
+    art.appendChild(img);
+    revealCard(900);
+}
+function renderPair(index) {
+    const pair = getPair(index);
+    let dots = "";
+    for (let i = 1; i <= 5; i++) {
+        dots += `<i class="${i <= pair.diff ? "on" : ""}"></i>`;
+    }
+    /* Chips are dept · difficulty · exam only (owner decision 2026-12-23):
+       topic is never shown on the hero card — it would give away the answer. */
+    must("qmeta").innerHTML =
+        `<span class="chip">${pair.dept}</span>` +
+            `<span class="chip"><span class="diff">${dots}</span> ${DIFF_LABEL[pair.diff]}</span>` +
+            (pair.exam ? `<span class="chip">${pair.exam}</span>` : "");
+    must("qstem").textContent = pair.stem;
+    qoptions.innerHTML =
+        "<legend>Select one answer</legend>" +
+            KEYS.map((key, o) => {
+                return (`<label class="opt">` +
+                    `<input type="radio" name="q1" value="${key}">` +
+                    `<span class="opt__mark" aria-hidden="true"></span>` +
+                    `<span class="opt__label"><span class="opt__key">${key}.</span> ${pair.options[o]}</span>` +
+                    `</label>`);
+            }).join("");
+    /* Caption pill: department only, for every pair (owner decision
+       2026-12-23). The finding text is internal authoring metadata (from the
+       source filename/mediaContext) and must never be shown — it gives away
+       the answer. Credits/licence likewise stay in the payload for the
+       Legal licences register, never on the image. */
+    must("mediaCap").innerHTML = `<b>${pair.dept}</b>`;
+    const art = must("heroArt");
+    /* Clear the outgoing pair's artwork/fill and inline plate sizing first —
+       shuffling to a placeholder pair must not leave the previous image.
+       The inline placeholder SVG is snapshotted once and restored for
+       media-less pairs, so it survives shuffling away and back. */
+    if (art.dataset.placeholder === undefined) {
+        art.dataset.placeholder = art.innerHTML;
+    }
+    art.innerHTML = pair.media ? "" : art.dataset.placeholder;
+    heroNatW = 0;
+    heroNatH = 0;
+    const plate = document.querySelector(".media");
+    if (plate) {
+        plate.style.height = "";
+        plate.style.maxHeight = "";
+    }
+    if (pair.pos)
+        art.style.setProperty("--media-pos", pair.pos);
+    if (pair.media) {
+        renderMedia(art, pair);
+    }
+    else {
+        revealCard(350);
+    }
+    cta.disabled = true;
+    cta.textContent = "See explanation";
+    qhint.textContent = "Pick an answer to reveal the explanation.";
+}
+function initHero(openModal) {
+    renderPair(pickPair());
+    /* Clean URL after a forced ?pair= render (owner decision 2026-12-23):
+       deep links still select the first pair, but the stale parameter never
+       lingers once shuffle/refresh take over. Strip only `pair` — the
+       magic-link ?code= return must survive untouched. */
+    try {
+        const url = new URL(location.href);
+        if (url.searchParams.has("pair")) {
+            url.searchParams.delete("pair");
+            history.replaceState(null, "", url.toString());
+        }
+    }
+    catch {
+        /* URL handling unavailable: the page still renders correctly */
+    }
+    window.addEventListener("resize", alignHeroPlate);
+    /* In-page shuffle: advance the same shuffled deck without reloading the
+       page (owner decision 2026-12-23). Any unsubmitted hero pick belongs to
+       the outgoing pair, so the bait handoff key is cleared first. */
+    must("heroShuffle").addEventListener("click", () => {
+        removeLocalKey(ANSWER_KEY);
+        renderPair(pickNextPair());
+    });
+    /* Selecting an answer is the commitment; the gate is the CTA, not the tap.
+       Gating the first tap would stop a student comparing the options. */
+    qoptions.addEventListener("change", (e) => {
+        const t = e.target;
+        if (!t || t.name !== "q1")
+            return;
+        cta.disabled = false;
+        qhint.textContent = "Answer saved \u2014 continue to the explanation.";
+        pauseHeroMedia();
+    });
+    cta.addEventListener("click", () => {
+        const picked = qoptions.querySelector('input[name="q1"]:checked');
+        if (!picked)
+            return;
+        writeLocalJSON(ANSWER_KEY, picked.value);
+        const title = document.getElementById("signupTitle");
+        if (title)
+            title.textContent = "See the explanation";
+        openModal();
+    });
+}
+
+/* ---- library.js ---- */
+
+
+const SAMPLE = [
+    {
+        subject: "General Medicine", topic: "Endocrinology", diff: 2, status: "wrong",
+        pick: "B", pickText: "SiADH",
+        stem: "A 32-year-old woman has fatigue, weight loss, postural dizziness and generalised hyperpigmentation. BP 88/60, Na 128, K 5.4. Most likely diagnosis?",
+    },
+    {
+        subject: "Microbiology", topic: "Filariasis", diff: 3, status: "correct",
+        pick: "B", pickText: "Circadian synchrony with vector feeding",
+        stem: "Nocturnal blood smear shows sheathed microfilariae with periodic nocturnal appearance. Basis of periodicity?",
+    },
+    {
+        subject: "Physiology", topic: "Respiratory", diff: 1, status: "none",
+        stem: "Which lung volume cannot be measured by simple spirometry?",
+    },
+    {
+        subject: "Pharmacology", topic: "Cardiovascular", diff: 2, status: "none",
+        stem: "Which antihypertensive class is avoided in late pregnancy due to fetal renal failure and oligohydramnios?",
+    },
+    {
+        subject: "General Surgery", topic: "Thyroid", diff: 1, status: "none",
+        stem: "FNAC of a 2 cm solitary thyroid nodule shows papillary carcinoma. Most appropriate operation?",
+    },
+    {
+        subject: "Paediatrics", topic: "Neonatology", diff: 2, status: "none",
+        stem: "A term neonate develops jaundice within the first 24 hours of life. Most likely cause?",
+    },
+    {
+        subject: "Orthopaedics", topic: "Trauma", diff: 3, status: "none",
+        stem: "Closed tibial shaft fracture. Earliest reliable sign of compartment syndrome?",
+    },
+    {
+        subject: "Psychiatry", topic: "Psychopathology", diff: 2, status: "none",
+        stem: "A man reports his thoughts and movements are controlled by an outside agency. This is called?",
+    },
+    {
+        subject: "Dermatology", topic: "Fungal infection", diff: 1, status: "none",
+        stem: "Annular plaques with scaly raised borders and central clearing. KOH shows septate hyphae. Organism?",
+    },
+];
+function dots(n) {
+    let s = "";
+    for (let i = 1; i <= 5; i++)
+        s += `<i class="${i <= n ? "on" : ""}"></i>`;
+    return `<span class="diff">${s}</span>`;
+}
+function initLibrary(reduceMotion) {
+    const searchEl = document.getElementById("libSearch");
+    if (!searchEl)
+        return;
+    const searchInput = searchEl;
+    let libState = { q: "", subjects: [], diff: 0 };
+    function renderSubjectChips() {
+        const seen = new Set();
+        const subjects = ["All"];
+        SAMPLE.forEach((q) => {
+            if (!seen.has(q.subject)) {
+                seen.add(q.subject);
+                subjects.push(q.subject);
+            }
+        });
+        must("subjectChips").innerHTML = subjects
+            .map((s) => {
+            const on = s === "All"
+                ? libState.subjects.length === 0
+                : libState.subjects.indexOf(s) !== -1;
+            return (`<button type="button" class="fchip${on ? " is-on" : ""}" data-subject="${s}" aria-pressed="${on}">${s}</button>`);
+        })
+            .join("");
+    }
+    function renderMinicards() {
+        const q = libState.q.trim().toLowerCase();
+        const list = SAMPLE.filter((item) => {
+            if (libState.subjects.length && libState.subjects.indexOf(item.subject) === -1)
+                return false;
+            if (libState.diff && item.diff !== libState.diff)
+                return false;
+            if (q) {
+                const hay = `${item.subject} ${item.topic} ${item.stem}`.toLowerCase();
+                if (hay.indexOf(q) === -1)
+                    return false;
+            }
+            return true;
+        });
+        must("miniCards").innerHTML = list
+            .map((item) => {
+            let foot;
+            if (item.status === "wrong") {
+                foot =
+                    `<p class="minicard__opt is-wrong"><b>${item.pick}.</b> ${item.pickText} <em>Incorrect</em></p>` +
+                        `<p class="minicard__meta">Tier: <span class="badge badge--secondary">Secondary</span></p>`;
+            }
+            else if (item.status === "correct") {
+                foot = `<p class="minicard__opt is-correct"><b>${item.pick}.</b> ${item.pickText} <em>Correct</em></p>`;
+            }
+            else {
+                foot = `<p class="minicard__meta">Not attempted</p>`;
+            }
+            const practice = item.subject === "Microbiology"
+                ? `<button type="button" class="minicard__practice" data-practice-micro>Practice</button>`
+                : "";
+            return (`<article class="minicard">` +
+                `<div class="minicard__tags"><span>${item.subject}</span><span>${item.topic}</span>` +
+                `<span class="minicard__diff">${dots(item.diff)} ${DIFF_LABEL[item.diff]}</span></div>` +
+                `<p class="minicard__stem">${item.stem}</p>${foot}${practice}</article>`);
+        })
+            .join("");
+        must("libEmpty").hidden = list.length > 0;
+        must("libCount").textContent =
+            `Showing ${list.length} of ${SAMPLE.length} served questions`;
+    }
+    function resetLib() {
+        libState = { q: "", subjects: [], diff: 0 };
+        searchInput.value = "";
+        document.querySelectorAll("#diffSeg button").forEach((b) => {
+            const on = b.getAttribute("data-diff") === "0";
+            b.classList.toggle("is-on", on);
+            b.setAttribute("aria-pressed", String(on));
+        });
+        renderSubjectChips();
+        renderMinicards();
+    }
+    renderSubjectChips();
+    renderMinicards();
+    searchEl.addEventListener("input", () => {
+        libState.q = searchInput.value;
+        renderMinicards();
+    });
+    must("subjectChips").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-subject]");
+        if (!btn)
+            return;
+        const sname = btn.getAttribute("data-subject") ?? "All";
+        if (sname === "All") {
+            libState.subjects = [];
+        }
+        else {
+            const i = libState.subjects.indexOf(sname);
+            if (i === -1)
+                libState.subjects.push(sname);
+            else
+                libState.subjects.splice(i, 1);
+        }
+        renderSubjectChips();
+        renderMinicards();
+    });
+    must("diffSeg").addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-diff]");
+        if (!btn)
+            return;
+        libState.diff = parseInt(btn.getAttribute("data-diff") ?? "0", 10) || 0;
+        this.querySelectorAll("button").forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("is-on", on);
+            b.setAttribute("aria-pressed", String(on));
+        });
+        renderMinicards();
+    });
+    must("libReset").addEventListener("click", resetLib);
+    must("libReset2").addEventListener("click", resetLib);
+    /* Practice on the Microbiology sample card scrolls to the same
+       question in the hero attempt, mirroring the dashboard flow. */
+    must("miniCards").addEventListener("click", (e) => {
+        if (!(e.target.closest("[data-practice-micro]")))
+            return;
+        const card = document.getElementById("qcard");
+        if (!card)
+            return;
+        card.scrollIntoView({
+            behavior: reduceMotion ? "auto" : "smooth",
+            block: "center",
+        });
+        const first = card.querySelector('input[name="q1"]');
+        if (first)
+            first.focus({ preventScroll: true });
+    });
+    const weakEl = document.getElementById("weakPanel");
+    if (weakEl) {
+        if (reduceMotion || !("IntersectionObserver" in window)) {
+            weakEl.classList.add("is-in");
+        }
+        else {
+            const weakIO = new IntersectionObserver((entries) => {
+                entries.forEach((en) => {
+                    if (en.isIntersecting) {
+                        weakEl.classList.add("is-in");
+                        weakIO.disconnect();
+                    }
+                });
+            }, { threshold: 0.3 });
+            weakIO.observe(weakEl);
+        }
+    }
+}
+
+/* ---- modal.js ---- */
+
+
+/* ---------- signup modal + toast ---------- */
+function initModal() {
+    const modal = must("signupModal");
+    const modalClose = must("modalClose");
+    const form = must("emailForm");
+    const sentState = must("sentState");
+    const signupForm = must("signupForm");
+    const emailField = must("emailField");
+    const emailInput = must("email");
+    const submitBtn = must("submitBtn");
+    const sentTimer = document.getElementById("sentTimer");
+    /* Sent-state button (landing sent state only; informational now that
+       the send is real — see supabase-auth.ts). */
+    const continueBtn = document.getElementById("modalContinue");
+    const toast = must("toast");
+    const toastMsg = must("toastMsg");
+    let timerHandle = null;
+    let toastHandle = null;
+    let lastFocus = null;
+    function showToast(msg) {
+        toastMsg.textContent = msg;
+        toast.classList.add("show");
+        if (toastHandle)
+            clearTimeout(toastHandle);
+        toastHandle = window.setTimeout(() => toast.classList.remove("show"), 5000);
+    }
+    function startTimer(sec) {
+        if (!sentTimer)
+            return;
+        sentTimer.textContent = `You can request another link in ${sec}s.`;
+        timerHandle = window.setInterval(() => {
+            sec -= 1;
+            if (sec <= 0) {
+                if (timerHandle)
+                    clearInterval(timerHandle);
+                timerHandle = null;
+                sentTimer.textContent = "Did not arrive? Request a new link.";
+                return;
+            }
+            sentTimer.textContent = `You can request another link in ${sec}s.`;
+        }, 1000);
+    }
+    function openModal() {
+        lastFocus = document.activeElement;
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        window.setTimeout(() => emailInput.focus(), 60);
+    }
+    function closeModal() {
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+        signupForm.style.display = "";
+        sentState.classList.remove("show");
+        emailField.classList.remove("invalid");
+        emailInput.value = "";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send magic link";
+        if (continueBtn) {
+            continueBtn.hidden = false;
+        }
+        const title = document.getElementById("signupTitle");
+        if (title)
+            title.textContent = "Create a free account";
+        if (timerHandle) {
+            clearInterval(timerHandle);
+            timerHandle = null;
+        }
+        if (lastFocus)
+            lastFocus.focus();
+    }
+    document.querySelectorAll("[data-signup]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+            e.preventDefault();
+            openModal();
+        });
+    });
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+        if (e.target === modal)
+            closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("open"))
+            closeModal();
+    });
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = emailInput.value.trim();
+        const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+        emailField.classList.toggle("invalid", !ok);
+        if (!ok) {
+            emailInput.focus();
+            return;
+        }
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending…";
+        void (async () => {
+            const redirectTo = new URL("dashboard.html", window.location.href).href;
+            const sent = await vsAuthSendMagicLink(val, redirectTo);
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Send magic link";
+            if (!sent) {
+                showToast("Could not send the magic link. Check your connection and try again.");
+                emailInput.focus();
+                return;
+            }
+            signupForm.style.display = "none";
+            sentState.classList.add("show");
+            const sentEmail = document.getElementById("sentEmail");
+            if (sentEmail)
+                sentEmail.textContent = val;
+            /* Hide the old simulated Continue button entirely: the sent copy
+               already says check the inbox, and a long disabled label here
+               overflowed the modal and covered the resend line. */
+            if (continueBtn)
+                continueBtn.hidden = true;
+            modalClose.focus();
+            showToast(`Magic link sent to ${val}`);
+            startTimer(60);
+        })();
+    });
+    /* Google OAuth (restored 2026-12-26): full-page redirect to Supabase
+       authorize; the session returns in the URL fragment and the landing
+       catch-all forwards to the dashboard (bait pick preserved). Requires
+       the Google provider enabled in the Supabase dashboard. */
+    const googleBtn = document.getElementById("googleBtn");
+    if (googleBtn) {
+        googleBtn.addEventListener("click", () => {
+            vsAuthSignInWithGoogle(new URL("dashboard.html", window.location.href).href);
+        });
+    }
+    /* The sent state's button is informational only: the real return is
+       the email link landing on dashboard.html with the session, where
+       the hero bait question (vs.hero.last / vs.hero.answer in
+       localStorage) replays with the pick preserved. */
+    if (continueBtn) {
+        continueBtn.addEventListener("click", () => {
+            closeModal();
+        });
+    }
+    return openModal;
+}
+
+/* ---- pricing.js ---- */
+
+/* ---------- pricing toggle ----------
+ * Instant swap: SAVE is plain text in a reserved slot (visibility only),
+ * so toggling never reflows the card and needs no fade animation.
+ * The saving % is computed live from the prices in the markup
+ * (data-m / data-y on .plan__amt) so it can never drift out of sync:
+ *   pct = round((1 - annual / (monthly * 12)) * 100)
+ * e.g. Aspirant: 1 - 3599/5988 = 39.90% -> "Save 40% · 12 months upfront".
+ * Only Aspirant and Topper carry data-y in the revised pricing structure;
+ * Explorer and Learner omit it, so annual mode leaves their prices unchanged.
+ * Change a price in the HTML and the badge follows automatically. */
+function initPricing() {
+    const toggle = must("billingToggle");
+    const lblM = must("lblMonthly");
+    const lblY = must("lblAnnual");
+    function applyBilling(annual) {
+        lblM.classList.toggle("on", !annual);
+        lblY.classList.toggle("on", annual);
+        document.querySelectorAll(".plan__amt").forEach((el) => {
+            const v = annual ? el.dataset.y : el.dataset.m;
+            if (v !== undefined)
+                el.textContent = v;
+        });
+        document.querySelectorAll(".plan__per").forEach((el) => {
+            const v = annual ? el.dataset.y : el.dataset.m;
+            if (v !== undefined)
+                el.textContent = v;
+        });
+        document.querySelectorAll("[data-save]").forEach((el) => {
+            const plan = el.closest(".plan");
+            const amtEl = plan ? plan.querySelector(".plan__amt") : null;
+            const monthly = amtEl
+                ? parseFloat(String(amtEl.dataset.m || "").replace(/[^0-9.]/g, ""))
+                : NaN;
+            const yearly = amtEl
+                ? parseFloat(String(amtEl.dataset.y || "").replace(/[^0-9.]/g, ""))
+                : NaN;
+            const pct = monthly > 0 && yearly > 0 && yearly < monthly * 12
+                ? Math.round((1 - yearly / (monthly * 12)) * 100)
+                : null;
+            if (pct !== null)
+                el.textContent = `Save ${pct}% · 12 months upfront`;
+            el.classList.toggle("show", annual && pct !== null);
+        });
+    }
+    toggle.addEventListener("change", () => applyBilling(toggle.checked));
+    applyBilling(false);
+}
+
+/* ---- reveal.js ---- */
+
+/* ---------- nav shadow on scroll + mobile sticky CTA past hero ---------- */
+function initNav() {
+    const nav = must("nav");
+    const heroEl = document.getElementById("top");
+    const stickyCta = document.querySelector(".mobile-cta");
+    const onScroll = () => {
+        nav.classList.toggle("scrolled", window.scrollY > 12);
+        if (stickyCta && heroEl) {
+            const past = window.scrollY > heroEl.offsetTop + heroEl.offsetHeight - 240;
+            stickyCta.classList.toggle("is-on", past);
+        }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    /* ---------- mobile menu ---------- */
+    const navToggle = must("navtoggle");
+    const navLinks = must("navlinks");
+    navToggle.addEventListener("click", () => {
+        const open = navLinks.classList.toggle("open");
+        navToggle.setAttribute("aria-expanded", String(open));
+    });
+    navLinks.addEventListener("click", (e) => {
+        if (e.target.tagName === "A") {
+            navLinks.classList.remove("open");
+            navToggle.setAttribute("aria-expanded", "false");
+        }
+    });
+}
+/* ---------- quiet scroll reveals (shared helper) ---------- */
+function observeReveal(el, reduceMotion, threshold = 0.12) {
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+        el.classList.add("is-in");
+        return;
+    }
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+            if (en.isIntersecting) {
+                el.classList.add("is-in");
+                io.disconnect();
+            }
+        });
+    }, { threshold });
+    io.observe(el);
+    /* Fail-safe: never leave content hidden if the observer never fires. */
+    setTimeout(() => el.classList.add("is-in"), 3000);
+}
+function initReveals(reduceMotion) {
+    /* Method diagram: one quiet reveal on entry. No pinning, no library. */
+    const anatomyEl = document.getElementById("anatomy");
+    if (anatomyEl)
+        observeReveal(anatomyEl, reduceMotion);
+    /* Remaining sections: heading/cards reveal as they scroll into view. */
+    document.querySelectorAll(".reveal").forEach((el) => {
+        if (reduceMotion || !("IntersectionObserver" in window)) {
+            el.classList.add("is-in");
+            return;
+        }
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((en) => {
+                if (en.isIntersecting) {
+                    en.target.classList.add("is-in");
+                    io.unobserve(en.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        io.observe(el);
+    });
+    setTimeout(() => {
+        document
+            .querySelectorAll(".reveal")
+            .forEach((el) => el.classList.add("is-in"));
+    }, 3000);
+}
+/* ---------- ECG divider: loop the sweep only while it is on screen ---------- */
+function initEcgDivider(reduceMotion) {
+    const ecgDivider = document.getElementById("ecgDivider");
+    if (!ecgDivider)
+        return;
+    const set = (on) => {
+        ecgDivider.classList.toggle("is-in", on);
+    };
+    const check = () => {
+        const b = ecgDivider.getBoundingClientRect();
+        set(b.top < window.innerHeight * 0.95 && b.bottom > 0);
+    };
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+        set(true);
+        return;
+    }
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => set(en.isIntersecting));
+    }, { threshold: 0.15 });
+    io.observe(ecgDivider);
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    check();
+}
+
+/* ---- main.js ---- */
+
+
+
+
+
+
+(function main() {
+    const reduceMotion = typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function initLanding() {
+        initNav();
+        const openModal = initModal();
+        initHero(openModal);
+        initLibrary(reduceMotion);
+        initPricing();
+        initReveals(reduceMotion);
+        initEcgDivider(reduceMotion);
+    }
+    /* Catch-all magic-link return: tokens sometimes land on this page
+       (Site-URL fallback, or production root where this file is the
+       index) instead of dashboard.html. Capture the session here and
+       forward to the dashboard; the dashboard boot then provisions the
+       app user and replays the bait. Expired/error fragments are
+       scrubbed and the landing page initializes normally. */
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const isReturn = new URLSearchParams(window.location.search).has("code") ||
+        hashParams.has("access_token");
+    if (isReturn) {
+        void (async () => {
+            const session = await vsAuthCompleteReturn();
+            if (session) {
+                window.location.href = new URL("dashboard.html", window.location.href).href;
+                return;
+            }
+            initLanding();
+        })();
+        return;
+    }
+    if (hashParams.has("error") || hashParams.has("error_code")) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    initLanding();
+})();
+
+</script>
+<!-- GENERATED:END -->
 </body>
 </html>

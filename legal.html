@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Legal — Valentino Syndrome</title>
+<meta name="description" content="Privacy policy, terms of use, cookie policy and licences & attribution register for Valentino Syndrome." />
+<link rel="canonical" href="https://www.valentinosyndrome.com/legal.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Valentino Syndrome" />
+<meta property="og:title" content="Legal — Valentino Syndrome" />
+<meta property="og:description" content="Privacy policy, terms of use, cookie policy and licences & attribution register." />
+<meta property="og:url" content="https://www.valentinosyndrome.com/legal.html" />
+<meta property="og:image" content="https://www.valentinosyndrome.com/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Legal — Valentino Syndrome" />
+<meta name="twitter:description" content="Privacy policy, terms of use, cookie policy and licences & attribution register." />
+<meta name="twitter:image" content="https://www.valentinosyndrome.com/og-image.png" />
+
+<!-- Fonts: Fraunces (display/serif), Inter (UI/body). Logo is a vector SVG (logo.svg) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   TOKENS — identical to index.html so the legal
+   page is visually the same product. Keep in sync by hand.
+   ============================================================ */
+:root{
+  --bg-page:#FDFBF7;
+  --bg-section:#FAF8F3;
+  --bg-surface:#FFFFFF;
+  --text-primary:#1C1917;
+  --text-secondary:#78716C;
+  --text-muted:#6F6862;
+  --divider:#E7E5E4;
+  --accent:#D6336C;
+  --accent-hover:#C02A5E;
+  --accent-light:#FDF2F2;
+  --focus-ring:#B83A5A;
+  --success:#047857;
+  --error:#B91C1C;
+  --crimson:#9F2440;
+
+  --radius:16px;
+  --radius-lg:24px;
+  --radius-xl:32px;
+  --pill:9999px;
+
+  --shadow-soft:0 1px 3px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:0 4px 12px rgba(0,0,0,.05), 0 2px 4px rgba(0,0,0,.04);
+  --shadow-lg:0 12px 32px rgba(0,0,0,.07), 0 4px 8px rgba(0,0,0,.04);
+  --shadow-modal:0 24px 64px rgba(0,0,0,.16), 0 8px 16px rgba(0,0,0,.06);
+
+  --font-display:"Fraunces",Georgia,serif;
+  --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+
+  --section-y:45px;
+  --nav-h:72px;
+  --maxw:1200px;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--bg-page);
+  color:var(--text-primary);
+  font-family:var(--font-sans);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+p{margin:0;}
+ul{margin:0;padding:0;list-style:none;}
+::selection{background:var(--accent-light);color:var(--accent);}
+
+:focus-visible{
+  outline:2px solid var(--focus-ring);
+  outline-offset:3px;
+  border-radius:4px;
+}
+
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+.eyebrow{
+  font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--crimson);margin-bottom:16px;
+}
+.h1{font-family:var(--font-display);font-size:clamp(34px,5.2vw,56px);font-weight:600;letter-spacing:-0.025em;line-height:1.08;margin:0;}
+.lead{font-size:17px;color:var(--text-secondary);line-height:1.65;}
+
+/* Continuous dot texture — same data URI as the landing page. */
+body, .hero, .section, .footer{position:relative;}
+.hero,.section,.footer{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><circle cx='1.2' cy='1.2' r='1.2' fill='%231C1917' fill-opacity='0.055'/></svg>");
+}
+
+/* ============================================================
+   LOGO / NAV / FOOTER — mirrored from the landing page
+   ============================================================ */
+.logo{position:relative;display:block;width:199.47px;height:56.19px;}
+.logo img{position:absolute;left:-.35px;top:2.65px;width:194.74px;height:auto;}
+.logo--sm{width:142.89px;height:42.19px;}
+.logo--sm img{left:-.25px;top:3.25px;width:140.54px;}
+
+.nav{
+  position:sticky;top:0;z-index:60;height:var(--nav-h);
+  display:flex;align-items:center;
+  transition:background .25s ease, box-shadow .25s ease, backdrop-filter .25s ease;
+}
+.nav.scrolled{
+  background:rgba(253,251,247,.82);
+  backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  box-shadow:0 1px 0 var(--divider);
+}
+.nav__inner{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;}
+.nav__links{display:flex;align-items:center;gap:32px;}
+.nav__links a{font-size:14.5px;font-weight:500;color:var(--text-secondary);transition:color .15s;}
+.nav__links a:hover{color:var(--text-primary);}
+.nav__actions{display:flex;align-items:center;gap:10px;}
+.nav__toggle{display:none;width:40px;height:40px;border-radius:10px;align-items:center;justify-content:center;background:none;border:0;cursor:pointer;color:inherit;}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:var(--pill);font-weight:500;font-size:15px;
+  padding:11px 22px;transition:background .18s ease,color .18s ease,transform .12s ease,box-shadow .18s ease;
+  white-space:nowrap;cursor:pointer;border:0;font-family:inherit;
+}
+.btn:active{transform:translateY(1px);}
+.btn--primary{background:var(--accent);color:#fff;}
+.btn--primary:hover{background:var(--accent-hover);}
+.btn--secondary{background:transparent;color:var(--crimson);box-shadow:inset 0 0 0 1px var(--divider);}
+.btn--secondary:hover{box-shadow:inset 0 0 0 1px var(--crimson);color:var(--crimson);}
+
+.footer{border-top:1px solid var(--divider);padding:64px 0 40px;}
+.footer__grid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:40px;}
+.footer h4{font-family:var(--font-sans);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin:0 0 16px;}
+.footer li{margin-bottom:10px;}
+.footer li a{font-size:14.5px;color:var(--text-secondary);transition:color .15s;}
+.footer li a:hover{color:var(--text-primary);}
+.footer__note{margin-top:52px;padding-top:26px;border-top:1px solid var(--divider);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);}
+
+/* ============================================================
+   LEGAL PAGE
+   ============================================================ */
+.legal-hero{padding:48px 0 0;text-align:center;max-width:760px;margin:0 auto;}
+.legal-hero .lead{margin-top:18px;}
+.legal-index{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px;}
+.legal-index a{
+  border:1px solid var(--divider);background:var(--bg-surface);border-radius:999px;
+  padding:8px 16px;font-size:13px;font-weight:500;color:var(--text-secondary);
+  transition:border-color .15s ease,color .15s ease;
+}
+.legal-index a:hover{border-color:var(--crimson);color:var(--crimson);}
+
+.section{padding:var(--section-y) 0;}
+.legal-col{max-width:820px;margin:0 auto;}
+.lsec{scroll-margin-top:calc(var(--nav-h) + 24px);padding:36px 0;border-top:1px solid var(--divider);}
+.lsec:first-of-type{border-top:0;padding-top:8px;}
+.lsec h2{
+  font-family:var(--font-display);font-size:clamp(24px,3vw,32px);font-weight:600;
+  letter-spacing:-.02em;line-height:1.15;margin:0 0 6px;
+}
+.lsec .updated{font-size:12.5px;color:var(--text-muted);margin-bottom:18px;}
+.lsec h3{font-family:var(--font-display);font-size:18px;font-weight:600;margin:26px 0 8px;}
+.lsec p{font-size:15.5px;line-height:1.7;color:var(--text-secondary);margin-bottom:14px;}
+.lsec p b{color:var(--text-primary);font-weight:600;}
+.lsec ul.list{list-style:disc;padding-left:22px;margin-bottom:14px;}
+.lsec ul.list li{font-size:15.5px;line-height:1.65;color:var(--text-secondary);margin-bottom:6px;}
+.lsec a.inline{color:var(--crimson);text-decoration:underline;text-underline-offset:3px;}
+
+.lictable{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0 8px;}
+.lictable th{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--divider);}
+.lictable td{padding:13px 12px 13px 0;border-bottom:1px solid var(--divider);color:var(--text-secondary);vertical-align:top;line-height:1.55;}
+.lictable td:first-child{font-weight:600;color:var(--text-primary);}
+.lictable a{color:var(--crimson);text-decoration:underline;text-underline-offset:3px;}
+.licnote{
+  background:var(--bg-surface);border:1px solid var(--divider);border-left:3px solid var(--crimson);
+  border-radius:10px;padding:14px 16px;font-size:13.5px;line-height:1.65;color:var(--text-secondary);
+  margin-top:18px;
+}
+.licnote b{color:var(--text-primary);}
+
+@media (max-width:980px){
+  .footer__grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:760px){
+  :root{--nav-h:64px;--section-y:40px;}
+  .nav__links{
+    position:fixed;inset:var(--nav-h) 0 auto;flex-direction:column;align-items:stretch;gap:0;
+    background:var(--bg-page);border-bottom:1px solid var(--divider);
+    padding:8px 24px 22px;display:none;
+  }
+  .nav__links.open{display:flex;}
+  .nav__links a{padding:13px 0;font-size:16px;border-bottom:1px solid var(--divider);}
+  .nav__links a:last-child{border-bottom:none;}
+  .nav__actions .btn--secondary{display:none;}
+  .nav__toggle{display:flex;}
+  .footer__grid{grid-template-columns:1fr;gap:32px;}
+  .lictable td:first-child{white-space:normal;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important;}
+}
+</style>
+<meta name="robots" content="noindex">
+</head>
+<body>
+
+<!-- ==========================================================
+     NAV — mirrors the landing page; links return to sections
+     ========================================================== -->
+<nav class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a href="index.html" class="logo" aria-label="Valentino Syndrome home">
+      <img src="logo.svg" alt="" width="194.74" height="60.85">
+    </a>
+
+    <div class="nav__links" id="navlinks">
+      <a href="index.html#library">Library</a>
+      <a href="index.html#method">Method</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#faq">FAQ</a>
+    </div>
+
+    <div class="nav__actions">
+      <a href="index.html" class="btn btn--secondary">Log in</a>
+      <a href="index.html" class="btn btn--primary">Start Free</a>
+      <button class="nav__toggle" id="navtoggle" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ==========================================================
+     LEGAL HERO
+     ========================================================== -->
+<header class="hero">
+  <div class="wrap">
+    <div class="legal-hero">
+      <p class="eyebrow">Legal</p>
+      <h1 class="h1">Privacy, terms, cookies &amp; licences.</h1>
+      <p class="lead">Everything legal for Valentino Syndrome lives on this one page. Use the shortcuts below — or simply scroll.</p>
+      <nav class="legal-index" aria-label="Legal sections">
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+        <a href="#cookies">Cookie policy</a>
+        <a href="#licences">Licences &amp; credits</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- ==========================================================
+     LEGAL SECTIONS
+     ========================================================== -->
+<main class="section">
+  <div class="wrap">
+    <div class="legal-col">
+
+      <section class="lsec" id="privacy" aria-labelledby="privacy-h">
+        <h2 id="privacy-h">Privacy Policy</h2>
+        <p class="updated">Last updated: 26 December 2026</p>
+        <p>This page explains, in plain language, what personal information Valentino Syndrome collects, why, and the choices you have. It is written for our current service as a question bank for NEET PG and INI CET. <b>We only list processors and storage mechanisms we actually use.</b> When we add a processor (for example payments), this list will be updated here first.</p>
+
+        <h3>What we collect</h3>
+        <ul class="list">
+          <li><b>Account data</b> — your email address, used to send a one-time sign-in link (magic link). We do not ask for a password.</li>
+          <li><b>Learning data</b> — answers you attempt, bookmarks, accuracy and topic performance, used to build your revision views.</li>
+          <li><b>Technical data</b> — device and browser information, and logs needed to keep the service secure and working.</li>
+        </ul>
+        <p>We do not collect payment card details on this site; payments, where offered, are processed by our payment provider under its own privacy policy.</p>
+
+        <h3>How we use it</h3>
+        <ul class="list">
+          <li>To create and secure your account, and to sign you in via magic link.</li>
+          <li>To show your questions, explanations, bookmarks and progress.</li>
+          <li>To operate, maintain and secure the service, and to prevent abuse.</li>
+          <li>To send service messages you expect (for example, sign-in links). We do not send marketing email without consent.</li>
+        </ul>
+
+        <h3>What we do not do</h3>
+        <p>We do not sell your personal information. We do not use your learning data to advertise third-party products. Sharing is limited to the processors listed below, strictly to run the service:</p>
+        <ul class="list">
+          <li><b>Supabase</b> — authentication and database (account, attempts and plan records).</li>
+          <li><b>Google</b> — only if you choose &ldquo;Continue with Google&rdquo;: sign-in identity via Google OAuth (your Google account email/name are used to create and access your account; nothing is posted publicly).</li>
+          <li><b>Cloudflare</b> — hosting of this website and, as the service goes live, question/media storage.</li>
+          <li><b>Zoho</b> — delivery of sign-in (magic-link) emails.</li>
+          <li><b>Google Fonts</b> — delivery of the site's typefaces from fonts.googleapis.com; Google may log the request (IP address) when fonts load. No advertising or analytics cookies are set by us.</li>
+          <li><b>Payments:</b> no payment provider is connected yet. When subscriptions launch, the processor will be named here before any charge is taken.</li>
+        </ul>
+
+        <h3>Retention &amp; security</h3>
+        <p>Account and learning data are kept while your account is active. You may request deletion at any time (see below); backups are purged on a rolling cycle. We protect data with access controls and encryption in transit, but no method is perfectly secure — please report anything suspicious to contact@valentinosyndrome.com.</p>
+
+        <h3>Your choices</h3>
+        <ul class="list">
+          <li><b>Access &amp; correction</b> — request a copy of your personal data, or ask us to correct it.</li>
+          <li><b>Deletion</b> — ask us to delete your account and associated data.</li>
+          <li><b>Withdraw consent</b> — where processing rests on consent, you may withdraw it at any time.</li>
+        </ul>
+        <p>Write to contact@valentinosyndrome.com. We aim to respond within 30 days. If you believe we have handled your data unlawfully, you may complain to your local data-protection authority.</p>
+      </section>
+
+      <section class="lsec" id="terms" aria-labelledby="terms-h">
+        <h2 id="terms-h">Terms of Use</h2>
+        <p class="updated">Last updated: 26 December 2026</p>
+        <p>Welcome to Valentino Syndrome. By creating an account or using the service you agree to these Terms. If you do not agree, please do not use the service.</p>
+
+        <h3>The service</h3>
+        <p>Valentino Syndrome provides a question bank for NEET PG and INI CET preparation: clinical questions, explanations, bookmarks, and review tools that show your accuracy and weak topics. Features and daily limits may vary by plan and may change over time; material changes will be communicated in the product.</p>
+
+        <h3>Accounts</h3>
+        <ul class="list">
+          <li>You sign in with a magic link sent to your email. Keep access to that mailbox secure — anyone with the link can sign in as you.</li>
+          <li>You are responsible for activity under your account. One account is for one person; sharing accounts is not permitted.</li>
+          <li>You must be legally able to enter into these Terms in your jurisdiction.</li>
+        </ul>
+
+        <h3>Acceptable use</h3>
+        <ul class="list">
+          <li>Use the service for your own preparation. Do not scrape, bulk-download, or systematically copy questions or explanations.</li>
+          <li>Do not attempt to circumvent limits, security, or access controls, or to disrupt the service.</li>
+          <li>Do not submit unlawful, infringing, or harmful content through any reporting or contact feature.</li>
+        </ul>
+
+        <h3>Educational content &amp; disclaimer</h3>
+        <p>Questions and explanations are for exam preparation and education only. They are not affiliated with any examination authority, do not replace textbooks or courses, and are not medical advice. Clinical guidance evolves; always check the cited source for anything you rely on professionally.</p>
+
+        <h3>Plans, billing, cancellation</h3>
+        <p>Paid plans are billed in advance as selected (monthly or annually) through our payment provider. Access continues until the end of the paid period after cancellation; there is no lock-in on annual plans. For charges taken in error or duplicate charges, contact contact@valentinosyndrome.com and we will refund or correct them. Daily question limits apply per plan as described at purchase.</p>
+
+        <h3>Intellectual property</h3>
+        <p>The service, interface and our original content are protected. Third-party material used under open licences remains subject to those licences — see <a class="inline" href="#licences">Licences &amp; credits</a> below. You retain rights in anything you submit; you grant us the rights needed to operate the service with it.</p>
+
+        <h3>Liability &amp; changes</h3>
+        <p>The service is provided “as is” without warranties of uninterrupted availability or exam outcomes. To the extent permitted by law, To the extent permitted by law, our aggregate liability arising from the service is limited to the fees you paid us in the twelve months before the claim. These Terms are governed by the laws of India. We may update these Terms or the service; continued use after notice constitutes acceptance. Questions: contact@valentinosyndrome.com.</p>
+      </section>
+
+      <section class="lsec" id="cookies" aria-labelledby="cookies-h">
+        <h2 id="cookies-h">Cookie Policy</h2>
+        <p class="updated">Last updated: 26 December 2026</p>
+        <p>A cookie is a small text file stored on your device. This page lists every cookie (and similar storage, such as `localStorage`) Valentino Syndrome uses, and why. <b>Update this list whenever you add or remove storage</b> — an incomplete list is worse than none.</p>
+
+        <h3>Cookies we use</h3>
+        <table class="lictable">
+          <thead><tr><th>Name</th><th>Purpose</th><th>Type</th><th>Duration</th></tr></thead>
+          <tbody>
+            <tr><td>vs.auth.session (browser local storage, not a cookie)</td><td>Keeps you signed in between visits (sign-in tokens)</td><td>Necessary</td><td>Until you sign out or clear browser storage</td></tr>
+            <tr><td>vs.hero.last / vs.hero.answer (local storage)</td><td>Preserves the sample question and your pick across the sign-in email hop, so you land on the same question</td><td>Necessary (functional)</td><td>Cleared automatically after sign-in completes</td></tr>
+            <tr><td>Dashboard session storage (vs.dashboard.*)</td><td>Remembers the question in progress and served/attempt state during a visit (design preview)</td><td>Necessary (functional)</td><td>Session only — cleared when the tab closes</td></tr>
+          </tbody>
+        </table>
+        <p>We currently set <b>no analytics, advertising or tracking cookies</b>, and we do not use third-party trackers. If that changes, this table will be updated and, where consent is required, we will ask before setting non-essential storage.</p>
+
+        <h3>Browser storage</h3>
+        <p>Some in-session state (for example, which sample question the landing page showed you) is kept in your browser’s session storage and cleared when the tab closes. It is not personal data and is not sent to our servers.</p>
+
+        <h3>Your choices</h3>
+        <ul class="list">
+          <li>You can block or delete cookies in your browser settings; necessary cookies are required for sign-in to work.</li>
+          <li>Because we set no non-essential cookies today, there is no cookie-settings panel. You can block or clear local storage in your browser settings at any time; clearing vs.auth.session will sign you out.</li>
+        </ul>
+      </section>
+
+      <section class="lsec" id="licences" aria-labelledby="licences-h">
+        <h2 id="licences-h">Licences &amp; Credits</h2>
+        <p class="updated">Last updated: 26 December 2026</p>
+        <p>Valentino Syndrome is built to be credited honestly without turning this page into a wall of names. Learning material and media are drawn from open repositories made available for reuse — including commercial use — under permissive licences. This section is the register: one row per <b>source collection</b>, kept current as material is added.</p>
+
+        <h3>Source register</h3>
+        <table class="lictable">
+          <thead><tr><th>Source</th><th>Licence</th><th>Used for</th><th>Link</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Wikimedia Commons</td>
+              <td>CC BY 4.0 / CC BY 3.0 / CC BY-SA 4.0 / CC BY-SA 3.0 / Public Domain (per file)</td>
+              <td>media</td>
+              <td><a href="https://commons.wikimedia.org/" rel="noopener">commons.wikimedia.org</a></td>
+            </tr>
+            <tr>
+              <td>Wellcome Collection</td>
+              <td>CC BY 4.0</td>
+              <td>media</td>
+              <td><a href="https://wellcomecollection.org/" rel="noopener">wellcomecollection.org</a></td>
+            </tr>
+            <tr>
+              <td>Flickr (free-licence uploads)</td>
+              <td>Public Domain / CC BY 2.0 (per file)</td>
+              <td>media</td>
+              <td><a href="https://www.flickr.com/" rel="noopener">flickr.com</a></td>
+            </tr>
+            <tr>
+              <td>Valentino Syndrome original content</td>
+              <td>All rights reserved (AI-generated explanations are ours to publish and correct)</td>
+              <td>questions / explanations</td>
+              <td>&mdash;</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>One row per collection — not per author. Per-file author, licence and source URL travel with each item's metadata, and the exact licence for a file is the one on its source page.</p>
+
+        <h3>How individual authors are credited</h3>
+        <p>Where a licence requires attribution, the author’s name, the licence, and the source link <b>travel with the item in its data record</b> (question/media metadata) — deliberately never as a credit line printed on the media itself. This register is the auditable summary published for readers; the per-item metadata is the legal record.</p>
+
+        <div class="licnote">
+          <b>Note on “free for commercial use”.</b> Collections differ: CC BY requires attribution; CC BY-SA additionally requires share-alike licensing of adaptations; NC and ND variants restrict commercial use and derivatives and are <b>not</b> used without separate permission. Each collection above was checked against its licence deed before inclusion.
+        </div>
+
+        <h3>Trademarks &amp; exam names</h3>
+        <p>Examination names (NEET PG, INI CET and others) are used descriptively to identify the examinations this service prepares students for. Valentino Syndrome is not affiliated with, endorsed by, or sponsored by any examination authority.</p>
+
+        <h3>Report an attribution issue</h3>
+        <p>If you are an author whose work appears here without correct credit, or you hold rights in material you believe is misattributed, contact us at contact@valentinosyndrome.com. We will correct or remove the item promptly.</p>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<!-- ==========================================================
+     FOOTER — mirrors the landing page
+     ========================================================== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a href="index.html" class="logo logo--sm" aria-label="Valentino Syndrome home">
+          <img src="logo.svg" alt="" width="194.74" height="60.85">
+        </a>
+        <p style="margin-top:18px;font-size:14px;max-width:280px;line-height:1.6;color:var(--text-secondary);">A question bank for NEET PG and INI CET, built around clinical reasoning and explanations you can actually check.</p>
+      </div>
+      <div>
+        <h4><a href="index.html">Product</a></h4>
+        <ul>
+          <li><a href="index.html#library">Library</a></li>
+          <li><a href="index.html#method">Method</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="index.html">Sample question</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><a href="company.html">Company</a></h4>
+        <ul>
+          <li><a href="company.html#about">About</a></li>
+          <li><a href="company.html#standards">Editorial standards</a></li>
+          <li><a href="company.html#report">Report a question</a></li>
+          <li><a href="company.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><a href="#">Legal</a></h4>
+        <ul>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#terms">Terms</a></li>
+          <li><a href="#cookies">Cookie policy</a></li>
+          <li><a href="#licences">Licences</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__note">
+      <span>© 2026 Valentino Syndrome. All rights reserved.</span>
+      <span>Not affiliated with any examination authority. Educational use only.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- GENERATED:BEGIN -->
+<script>
+"use strict";
+/* ---- dom.js ---- */
+/** Shared element lookup helpers. */
+function must(id) {
+    const el = document.getElementById(id);
+    if (!el)
+        throw new Error(`#${id} not found`);
+    return el;
+}
+function mustOne(selector) {
+    const el = document.querySelector(selector);
+    if (!el)
+        throw new Error(`${selector} not found`);
+    return el;
+}
+
+/* ---- chrome.js ---- */
+
+/** Shared chrome for legal.html / company.html: sticky nav shadow + mobile menu. */
+function initChrome() {
+    const nav = must("nav");
+    const onScroll = () => {
+        nav.classList.toggle("scrolled", window.scrollY > 12);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const navToggle = document.getElementById("navtoggle");
+    const navLinks = document.getElementById("navlinks");
+    if (navToggle && navLinks) {
+        navToggle.addEventListener("click", () => {
+            const open = navLinks.classList.toggle("open");
+            navToggle.setAttribute("aria-expanded", String(open));
+        });
+        navLinks.addEventListener("click", (e) => {
+            if (e.target.tagName === "A") {
+                navLinks.classList.remove("open");
+                navToggle.setAttribute("aria-expanded", "false");
+            }
+        });
+    }
+}
+
+/* ---- legal.js ---- */
+
+(function main() {
+    initChrome();
+})();
+
+</script>
+<!-- GENERATED:END -->
+</body>
+</html>
