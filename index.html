@@ -756,7 +756,6 @@ html.no-staging .qcard.is-revealed{animation:none;}
 .mobile-cta{display:none;position:fixed;bottom:0;left:0;right:0;z-index:80;padding:14px 20px;background:rgba(253,251,247,.98);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--divider);box-shadow:0 -4px 20px rgba(0,0,0,.06);}
 @media (max-width:640px){
   .mobile-cta.is-on{display:block;}
-  .plan--rec .plan__cta{display:none;}
 }
 .mobile-cta .btn{width:100%;}
 
@@ -1440,7 +1439,7 @@ html.no-staging .qcard.is-revealed{animation:none;}
           <li>Study streak tracking</li>
         </ul>
         <div class="plan__cta">
-          <a href="#" class="btn btn--primary" data-signup>Choose Learner</a>
+          <a href="#" class="btn btn--primary">Choose Learner</a>
         </div>
       </article>
 
@@ -1470,7 +1469,7 @@ html.no-staging .qcard.is-revealed{animation:none;}
           <li>All-India ranking and percentile, when available</li>
         </ul>
         <div class="plan__cta">
-          <a href="#" class="btn btn--primary" data-signup>Choose Aspirant</a>
+          <a href="#" class="btn btn--primary">Choose Aspirant</a>
         </div>
       </article>
 
@@ -1499,7 +1498,7 @@ html.no-staging .qcard.is-revealed{animation:none;}
           <li>FMGE-oriented mock examinations and preparation tools, where applicable</li>
         </ul>
         <div class="plan__cta">
-          <a href="#" class="btn btn--primary" data-signup>Choose Topper</a>
+          <a href="#" class="btn btn--primary">Choose Topper</a>
         </div>
       </article>
 
@@ -3716,11 +3715,15 @@ function initPricing() {
     document.querySelectorAll(".plan").forEach((plan) => {
         const planName = (plan.querySelector(".plan__name")?.textContent ?? "").trim();
         const annualEligible = !!plan.querySelector(".plan__amt")?.dataset.y;
+        /* Card Choose buttons only SELECT the plan (pin the sticky bar);
+           they no longer open the signup popup — that stays on the free
+           Explorer card and on the sticky bar's own Choose button
+           (owner request 2026-12-26). */
         plan
-            .querySelectorAll("[data-signup]")
-            .forEach((btn) => btn.addEventListener("click", () => {
+            .querySelectorAll(".plan__cta .btn")
+            .forEach((btn) => btn.addEventListener("click", (e) => {
+            e.preventDefault();
             rememberSelection(planName, annualEligible);
-            /* Pin the sticky bar to the chosen plan immediately. */
             stickyPlan = plan;
             stickyLocked = true;
             updateSticky();
