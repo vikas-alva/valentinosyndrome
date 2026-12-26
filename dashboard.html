@@ -6677,7 +6677,7 @@ function initHandlePicker(onChosen) {
     let dismissed = false;
     function formatHandle(p) {
         const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-        return `Dr.${cap(p.adjective)}${cap(p.noun)}_${p.number}_${p.storyLabel}`;
+        return `Dr.${cap(p.adjective)}${cap(p.noun)}${p.number}${p.storyLabel}`;
     }
     function needsPassword() {
         return (mode === "onboard" &&
