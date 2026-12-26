@@ -687,13 +687,13 @@ html.no-staging .qcard.is-revealed{animation:none;}
 .save.show{visibility:visible;}
 .plan__quota{margin-top:0;padding:12px 0 14px;border-top:1px solid var(--divider);font-size:13px;line-height:1.5;color:var(--text-muted);}
 .plan__quota b{display:block;font-family:var(--font-display);font-size:20px;font-weight:600;letter-spacing:-.01em;color:var(--text-primary);margin-bottom:3px;}
-.plan__recharge{display:block;}
-.plan__recharge strong{color:var(--crimson);font-weight:600;}
-.plan__quota--recharge{
+.plan__recharge-row{
   background-color:#FBE9EE;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><circle cx='1.2' cy='1.2' r='1.2' fill='%239F2440' fill-opacity='0.07'/></svg>");
-  border:1px solid #F0D3DA;border-radius:12px;padding:12px 14px 14px;margin-bottom:2px;
+  border:1px solid #F0D3DA;border-radius:12px;padding:10px 14px;margin:0 0 14px;
+  font-size:13px;line-height:1.5;color:var(--text-secondary);
 }
+.plan__recharge-row strong{color:var(--crimson);font-weight:600;}
 .plan__list{margin:0;padding:0;list-style:none;display:grid;flex:1;}
 .plan__list li{
   display:block;
@@ -711,6 +711,8 @@ html.no-staging .qcard.is-revealed{animation:none;}
   mask-size:contain;mask-position:center;mask-repeat:no-repeat;
 }
 .plan__list li b{color:var(--text-primary);font-weight:500;}
+.tg-ico{display:inline-flex;vertical-align:-5px;margin-right:7px;}
+.tg-ico img{width:21px;height:21px;display:block;}
 .plan__list li > span{font-weight:400;}
 .plan__list .muted{color:var(--text-muted);font-style:italic;}
 .plan__cta{margin-top:auto;padding-top:22px;}
@@ -1420,8 +1422,10 @@ html.no-staging .qcard.is-revealed{animation:none;}
           <span class="plan__per" data-m="/ month">/ month</span>
           </div>
           <div class="plan__savezone"><span class="save" data-save></span></div>
-        <div class="plan__quota plan__quota--recharge"><b>60 questions a day</b><span class="plan__recharge"><strong>&#8377;29 Recharge</strong> &middot; +60 MCQs &middot; credits carry forward</span></div>
+        <div class="plan__quota"><b>60 questions a day</b>monthly billing</div>
+        <div class="plan__recharge-row"><strong>&#8377;29 Recharge</strong> &middot; +60 MCQs &middot; credits carry forward</div>
         <ul class="plan__list">
+          <li><span class="tg-ico" aria-hidden="true"><img src="media/telegram-logo.svg" alt="" width="21" height="21"></span>Daily MCQ practice on our Telegram channel</li>
           <li>Affordable, consistent daily question practice</li>
           <li>All subjects and difficulty levels</li>
           <li>Correct answers and explanations</li>
@@ -1449,6 +1453,7 @@ html.no-staging .qcard.is-revealed{animation:none;}
           <div class="plan__savezone"><span class="save" data-save>Save 40% &middot; 12 months upfront</span></div>
         <div class="plan__quota"><b>200 questions a day</b>monthly or annual billing</div>
         <ul class="plan__list">
+          <li><span class="tg-ico" aria-hidden="true"><img src="media/telegram-logo.svg" alt="" width="21" height="21"></span>Daily MCQ practice on our Telegram channel</li>
           <li>Advanced performance dashboard</li>
           <li>Topic-wise performance analysis</li>
           <li>Difficulty-wise performance analysis</li>
@@ -1478,6 +1483,7 @@ html.no-staging .qcard.is-revealed{animation:none;}
           <div class="plan__savezone"><span class="save" data-save>Save 50% &middot; 12 months upfront</span></div>
         <div class="plan__quota"><b>300 questions a day</b>monthly or annual billing</div>
         <ul class="plan__list">
+          <li><span class="tg-ico" aria-hidden="true"><img src="media/telegram-logo.svg" alt="" width="21" height="21"></span>Daily MCQ practice on our Telegram channel</li>
           <li>Personalised revision scheduler</li>
           <li>Intelligent revision recommendations</li>
           <li>Advanced mistake-pattern analysis</li>
