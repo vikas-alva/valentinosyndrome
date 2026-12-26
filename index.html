@@ -872,6 +872,9 @@ html.no-staging .qcard.is-revealed{animation:none;}
 .field.invalid .err{display:block;}
 .or{display:flex;align-items:center;gap:14px;margin:18px 0;color:var(--text-muted);font-size:12px;}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--divider);}
+.pwdalt{display:block;margin:8px auto 0;background:none;border:0;font:inherit;font-size:13px;font-weight:500;color:var(--crimson);cursor:pointer;padding:6px 8px;}
+.pwdalt:hover{text-decoration:underline;text-underline-offset:3px;}
+[hidden]{display:none!important;}
 .legal{font-size:12px;color:var(--text-muted);text-align:center;margin-top:18px;line-height:1.6;}
 .legal a{text-decoration:underline;}
 .sent{display:none;text-align:center;}
@@ -1636,7 +1639,14 @@ html.no-staging .qcard.is-revealed{animation:none;}
           <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
           <span class="err">Enter a valid email address.</span>
         </div>
+        <div class="field" id="pwdField" hidden>
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="At least 6 characters" autocomplete="current-password">
+          <span class="err">Use at least 6 characters.</span>
+        </div>
         <button type="submit" class="btn btn--primary btn--block btn--lg" id="submitBtn">Send magic link</button>
+        <button type="button" class="pwdalt" id="pwdToggle">Use a password instead</button>
+        <button type="button" class="pwdalt" id="pwdForgot" hidden>Forgot password?</button>
       </form>
       <div class="or">or</div>
       <button class="btn btn--secondary btn--block" type="button" id="googleBtn">Continue with Google</button>
@@ -1706,6 +1716,7 @@ const VS_AUTH_URL = "https://ddenquordpfqqaegxssc.supabase.co";
 const VS_AUTH_PUBLISHABLE_KEY = "sb_publishable_vhInHu2vQjez_Vt7FKyg7g_ukfqfycj";
 const VS_AUTH_SESSION_KEY = "vs.auth.session";
 const VS_AUTH_VERIFIER_KEY = "vs.auth.pkce_verifier";
+const VS_AUTH_RECOVERY_KEY = "vs.auth.recovery";
 function vsAuthHeaders(bearer) {
     return {
         apikey: VS_AUTH_PUBLISHABLE_KEY,
@@ -1771,6 +1782,7 @@ function vsAuthClearSession() {
     try {
         localStorage.removeItem(VS_AUTH_SESSION_KEY);
         localStorage.removeItem(VS_AUTH_VERIFIER_KEY);
+        localStorage.removeItem(VS_AUTH_RECOVERY_KEY);
     }
     catch {
         /* storage unavailable */
@@ -1837,6 +1849,136 @@ function vsAuthSignInWithGoogle(redirectTo) {
         `&flow_type=implicit&redirect_to=${encodeURIComponent(redirectTo)}`;
     window.location.href = url;
 }
+async function vsAuthErrorText(res) {
+    try {
+        const payload = await res.json();
+        if (vsAuthIsRecord(payload)) {
+            const msg = payload["msg"] ?? payload["message"] ?? payload["error_description"] ?? payload["error"];
+            if (typeof msg === "string" && msg)
+                return msg;
+        }
+    }
+    catch {
+        /* fall through to the generic message */
+    }
+    return "Something went wrong. Please try again.";
+}
+/**
+ * Email + password sign-up (owner request 2026-12-26: non-Google
+ * accounts carry a password credential in addition to magic links).
+ * With email confirmations enabled this returns needsConfirmation and
+ * no session until the confirmation link is clicked; otherwise the
+ * session is stored and signedIn is true.
+ */
+async function vsAuthSignUpWithPassword(email, password, redirectTo) {
+    if (VS_DEMO_MODE)
+        return { ok: true, signedIn: true, needsConfirmation: false };
+    try {
+        const res = await fetch(`${VS_AUTH_URL}/auth/v1/signup?redirect_to=${encodeURIComponent(redirectTo)}`, {
+            method: "POST",
+            headers: vsAuthHeaders(),
+            body: JSON.stringify({ email, password }),
+        });
+        const payload = await res.json().catch(() => null);
+        if (!res.ok) {
+            return {
+                ok: false,
+                signedIn: false,
+                needsConfirmation: false,
+                error: vsAuthIsRecord(payload) && typeof payload["msg"] === "string" ? payload["msg"] : "Could not create the account. Please try again.",
+            };
+        }
+        if (vsAuthIsRecord(payload) && typeof payload["access_token"] === "string") {
+            vsAuthStoreSession(payload);
+            return { ok: true, signedIn: true, needsConfirmation: false };
+        }
+        return { ok: true, signedIn: false, needsConfirmation: true };
+    }
+    catch {
+        return { ok: false, signedIn: false, needsConfirmation: false, error: "Could not create the account. Check your connection and try again." };
+    }
+}
+/** Email + password sign-in; stores the session on success. */
+async function vsAuthSignInWithPassword(email, password) {
+    if (VS_DEMO_MODE)
+        return { ok: true, signedIn: true, needsConfirmation: false };
+    try {
+        const res = await fetch(`${VS_AUTH_URL}/auth/v1/token?grant_type=password`, {
+            method: "POST",
+            headers: vsAuthHeaders(),
+            body: JSON.stringify({ email, password }),
+        });
+        if (!res.ok) {
+            return {
+                ok: false,
+                signedIn: false,
+                needsConfirmation: false,
+                error: await vsAuthErrorText(res),
+            };
+        }
+        const payload = await res.json();
+        if (!vsAuthStoreSession(payload)) {
+            return { ok: false, signedIn: false, needsConfirmation: false, error: "Could not sign in. Please try again." };
+        }
+        return { ok: true, signedIn: true, needsConfirmation: false };
+    }
+    catch {
+        return { ok: false, signedIn: false, needsConfirmation: false, error: "Could not sign in. Check your connection and try again." };
+    }
+}
+/** Send the password-reset email; the link returns to redirectTo with a
+    recovery session (type=recovery), which the dashboard turns into a
+    set-new-password gate. */
+async function vsAuthSendPasswordReset(email, redirectTo) {
+    if (VS_DEMO_MODE)
+        return true;
+    try {
+        const res = await fetch(`${VS_AUTH_URL}/auth/v1/recover?redirect_to=${encodeURIComponent(redirectTo)}`, {
+            method: "POST",
+            headers: vsAuthHeaders(),
+            body: JSON.stringify({ email }),
+        });
+        return res.ok;
+    }
+    catch {
+        return false;
+    }
+}
+/** Set a new password for the signed-in (or recovery) session. */
+async function vsAuthUpdatePassword(newPassword) {
+    if (VS_DEMO_MODE)
+        return true;
+    const session = vsAuthReadStoredSession();
+    if (!session)
+        return false;
+    try {
+        const res = await fetch(`${VS_AUTH_URL}/auth/v1/user`, {
+            method: "PUT",
+            headers: vsAuthHeaders(session.access_token),
+            body: JSON.stringify({ password: newPassword }),
+        });
+        return res.ok;
+    }
+    catch {
+        return false;
+    }
+}
+function vsAuthIsPasswordRecovery() {
+    try {
+        return localStorage.getItem(VS_AUTH_RECOVERY_KEY) === "1";
+    }
+    catch {
+        return false;
+    }
+}
+function vsAuthClearPasswordRecovery() {
+    try {
+        localStorage.removeItem(VS_AUTH_RECOVERY_KEY);
+    }
+    catch {
+        /* ignore */
+    }
+}
 /**
  * Complete a magic-link return, if this page load is one. Primary path
  * is the implicit #access_token fragment (see vsAuthSendMagicLink);
@@ -1870,6 +2012,14 @@ async function vsAuthCompleteReturn() {
     const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
     const access = hash.get("access_token");
     if (access) {
+        if (hash.get("type") === "recovery") {
+            try {
+                localStorage.setItem(VS_AUTH_RECOVERY_KEY, "1");
+            }
+            catch {
+                /* ignore */
+            }
+        }
         const session = vsAuthStoreSession({
             access_token: access,
             refresh_token: hash.get("refresh_token") ?? "",
@@ -3080,9 +3230,40 @@ function initModal() {
     const continueBtn = document.getElementById("modalContinue");
     const toast = must("toast");
     const toastMsg = must("toastMsg");
+    const pwdField = must("pwdField");
+    const pwdInput = must("password");
+    const pwdToggle = must("pwdToggle");
+    const pwdForgot = must("pwdForgot");
     let timerHandle = null;
     let toastHandle = null;
     let lastFocus = null;
+    /* Password mode (owner request 2026-12-26): email+password as an
+       alternative to magic links; Google is untouched. loginMode comes
+       from the clicked entry (data-login). */
+    let loginMode = false;
+    let pwdMode = false;
+    const sentParas = sentState.querySelectorAll("p");
+    const sentPara0Orig = sentParas[0]?.innerHTML ?? "";
+    const sentPara1Orig = sentParas[1]?.textContent ?? "";
+    function restoreSentCopy() {
+        if (sentParas[0])
+            sentParas[0].innerHTML = sentPara0Orig;
+        if (sentParas[1])
+            sentParas[1].textContent = sentPara1Orig;
+        if (sentTimer)
+            sentTimer.textContent = "You can request another link in 60s.";
+    }
+    function applyModeUI() {
+        pwdField.hidden = !pwdMode;
+        submitBtn.textContent = pwdMode
+            ? loginMode
+                ? "Sign in with password"
+                : "Create account with password"
+            : "Send magic link";
+        pwdToggle.textContent = pwdMode ? "Use a magic link instead" : "Use a password instead";
+        pwdForgot.hidden = !(pwdMode && loginMode);
+        pwdInput.autocomplete = loginMode ? "current-password" : "new-password";
+    }
     function showToast(msg) {
         toastMsg.textContent = msg;
         toast.classList.add("show");
@@ -3114,6 +3295,9 @@ function initModal() {
         const title = document.getElementById("signupTitle");
         if (title)
             title.textContent = login ? "Welcome back" : "Create a free account";
+        loginMode = login;
+        pwdMode = false;
+        applyModeUI();
         modal.classList.add("open");
         document.body.style.overflow = "hidden";
         window.setTimeout(() => emailInput.focus(), 60);
@@ -3125,8 +3309,12 @@ function initModal() {
         sentState.classList.remove("show");
         emailField.classList.remove("invalid");
         emailInput.value = "";
+        pwdMode = false;
+        pwdInput.value = "";
+        pwdField.classList.remove("invalid");
+        restoreSentCopy();
         submitBtn.disabled = false;
-        submitBtn.textContent = "Send magic link";
+        applyModeUI();
         if (continueBtn) {
             continueBtn.hidden = false;
         }
@@ -3164,18 +3352,67 @@ function initModal() {
             emailInput.focus();
             return;
         }
+        const redirectTo = new URL("dashboard.html", window.location.href).href;
+        if (pwdMode) {
+            const pwd = pwdInput.value;
+            const pwdOk = pwd.length >= 6;
+            pwdField.classList.toggle("invalid", !pwdOk);
+            if (!pwdOk) {
+                pwdInput.focus();
+                return;
+            }
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Please wait…";
+            void (async () => {
+                const r = loginMode
+                    ? await vsAuthSignInWithPassword(val, pwd)
+                    : await vsAuthSignUpWithPassword(val, pwd, redirectTo);
+                submitBtn.disabled = false;
+                applyModeUI();
+                if (!r.ok) {
+                    showToast(r.error ?? "Something went wrong. Please try again.");
+                    pwdInput.focus();
+                    return;
+                }
+                if (r.signedIn) {
+                    window.location.href = redirectTo;
+                    return;
+                }
+                /* Confirmation required: reuse the sent state with adapted copy. */
+                restoreSentCopy();
+                const sentEmailNow = document.getElementById("sentEmail");
+                if (sentEmailNow)
+                    sentEmailNow.textContent = val;
+                const first = sentParas[0]?.firstChild;
+                if (first)
+                    first.textContent = "We sent a confirmation link to ";
+                if (sentParas[1]) {
+                    sentParas[1].textContent =
+                        "Open it to confirm your account, then sign in with your email and password.";
+                }
+                if (sentTimer)
+                    sentTimer.textContent = "After confirming, come back here and choose Log in.";
+                signupForm.style.display = "none";
+                sentState.classList.add("show");
+                if (continueBtn)
+                    continueBtn.hidden = true;
+                showToast(`Confirmation link sent to ${val}`);
+                modalClose.focus();
+            })();
+            return;
+        }
         submitBtn.disabled = true;
         submitBtn.textContent = "Sending…";
         void (async () => {
-            const redirectTo = new URL("dashboard.html", window.location.href).href;
             const sent = await vsAuthSendMagicLink(val, redirectTo);
             submitBtn.disabled = false;
-            submitBtn.textContent = "Send magic link";
+            applyModeUI();
             if (!sent) {
                 showToast("Could not send the magic link. Check your connection and try again.");
                 emailInput.focus();
                 return;
             }
+            restoreSentCopy();
             signupForm.style.display = "none";
             sentState.classList.add("show");
             const sentEmail = document.getElementById("sentEmail");
@@ -3189,6 +3426,36 @@ function initModal() {
             modalClose.focus();
             showToast(`Magic link sent to ${val}`);
             startTimer(60);
+        })();
+    });
+    pwdToggle.addEventListener("click", () => {
+        pwdMode = !pwdMode;
+        if (!pwdMode) {
+            pwdInput.value = "";
+            pwdField.classList.remove("invalid");
+        }
+        applyModeUI();
+        if (pwdMode)
+            pwdInput.focus();
+    });
+    /* Forgot password (login + password mode): reset email lands on the
+       dashboard, where the recovery session opens the set-new-password
+       gate (dashboard-gate.ts reset mode). */
+    pwdForgot.addEventListener("click", () => {
+        const val = emailInput.value.trim();
+        const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+        emailField.classList.toggle("invalid", !ok);
+        if (!ok) {
+            emailInput.focus();
+            return;
+        }
+        pwdForgot.disabled = true;
+        void (async () => {
+            const sent = await vsAuthSendPasswordReset(val, new URL("dashboard.html", window.location.href).href);
+            pwdForgot.disabled = false;
+            showToast(sent
+                ? `Password reset link sent to ${val}`
+                : "Could not send the reset link. Please try again.");
         })();
     });
     /* Google OAuth (restored 2026-12-26): full-page redirect to Supabase
