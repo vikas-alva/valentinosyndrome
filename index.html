@@ -3596,6 +3596,10 @@ function initPricing() {
        (Aspirant/Topper) and always syncs with the main toggle. */
     let stickyPlan = document.querySelector(".plan--rec") ??
         document.querySelector(".plan");
+    /* Once the user taps Choose on any plan, the sticky bar locks to
+       that plan (owner request 2026-12-26) and scroll-spy stops
+       overriding it; tapping another plan's Choose re-locks to it. */
+    let stickyLocked = false;
     function updateSticky() {
         if (!stickyPlan)
             return;
@@ -3680,6 +3684,8 @@ function initPricing() {
     /* Scroll-spy: sticky bar mirrors the plan card currently on screen. */
     if ("IntersectionObserver" in window) {
         const io = new IntersectionObserver((entries) => {
+            if (stickyLocked)
+                return;
             /* Pick the intersecting card whose top sits lowest in the band
                (the incoming card on mobile; on desktop all cards share a
                row and the sticky bar is hidden anyway). */
@@ -3712,13 +3718,20 @@ function initPricing() {
         const annualEligible = !!plan.querySelector(".plan__amt")?.dataset.y;
         plan
             .querySelectorAll("[data-signup]")
-            .forEach((btn) => btn.addEventListener("click", () => rememberSelection(planName, annualEligible)));
+            .forEach((btn) => btn.addEventListener("click", () => {
+            rememberSelection(planName, annualEligible);
+            /* Pin the sticky bar to the chosen plan immediately. */
+            stickyPlan = plan;
+            stickyLocked = true;
+            updateSticky();
+        }));
     });
     stickyCta?.addEventListener("click", () => {
         const planName = (stickyPlan?.querySelector(".plan__name")?.textContent ?? "").trim();
         const annualEligible = !!stickyPlan?.querySelector(".plan__amt")?.dataset.y;
         if (planName)
             rememberSelection(planName, annualEligible);
+        stickyLocked = true;
     });
 }
 
