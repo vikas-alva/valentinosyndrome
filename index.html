@@ -2174,7 +2174,7 @@ const PAIRS = [
         keyFindings: [
             "Three-dimensional coronary CTA render of the heart from two angles on black",
             "Contrast-opacified coronary arteries coursing over the red myocardial surface",
-            "Posterior descending artery arising from the right coronary artery",
+            "Posterior descending branch visible in the posterior render, traceable at the crux to the vessel in the right AV groove",
         ],
         finding: "Coronary CT angiography: 3D cardiac render with contrast-filled coronary arteries",
         media: { type: "image", src: "media/coronary-cta/coronary.jpg" },
@@ -2183,7 +2183,7 @@ const PAIRS = [
         credit: "Goleisureintl (Wikimedia Commons)",
         licence: "CC BY 4.0",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Coronary_CT_Angiography_Scan.jpg",
-        stem: "A 58-year-old man presents with an inferior ST-elevation myocardial infarction (ST elevation in II, III and aVF). Emergency coronary angiography confirms an acute thrombotic occlusion, and a subsequent coronary CT angiogram \u2014 shown here from two angles \u2014 demonstrates that the posterior descending artery (PDA) arises from the right coronary artery and supplies the AV node. Coronary dominance is defined by the vessel of origin of the PDA, so this circulation is:",
+        stem: "A 58-year-old man presents with an inferior ST-elevation myocardial infarction (ST elevation in II, III and aVF). A coronary CT angiogram is shown from anterior (left) and posterior (right) angles. On the posterior render, trace the posterior descending artery (PDA) back to the parent vessel that gives it off at the crux. Coronary dominance is defined by that parent vessel, so this circulation is:",
         options: ["Left-dominant", "Right-dominant", "Co-dominant", "Anomalous left coronary from the pulmonary artery"],
     },
     {
@@ -2299,36 +2299,36 @@ const PAIRS = [
     {
         /* Real-media pair (2026-12-26): 3D CT bony pelvis.
            Canonical: ~/mcq-bank/worked-examples/pelvis-ct-orthopaedics-001/mcq.json */
-        dept: "Orthopaedics", subjectCode: "ORTHOPAEDICS", topic: "Spine", diff: 2,
-        concept: "Pelvic ring fracture patterns",
+        dept: "Orthopaedics", subjectCode: "ORTHOPAEDICS", topic: "Pelvic ring anatomy", diff: 1,
+        concept: "Sacroiliac joints as posterior pelvic ring",
         cognitiveTask: "interpretation", supportedCompetencies: ["Recognition", "Clinical reasoning"],
         mediaKind: "ct_mri",
         keyFindings: [
-            "Three-dimensional CT reconstruction of the intact bony pelvis and proximal femora",
-            "Sacroiliac joints and pubic symphysis form the pelvic ring",
-            "Superior pubic ramus close to the corona mortis vascular anastomosis",
+            "Midline sacrum in the centre, flanked laterally by the iliac bones",
+            "Paired sacroiliac joints posterolateral to the sacrum close the posterior pelvic ring",
+            "Hip joints sit inferiorly and laterally, where the femoral heads meet the acetabula",
         ],
-        finding: "3D rendered CT of the bony pelvis viewed from the front",
+        finding: "3D rendered CT of the bony pelvis and proximal femora",
         media: { type: "image", src: "media/orthopaedics-pelvis/pelvis.jpg" },
-        alt: "Three-dimensional CT render of the bony pelvis and proximal femora viewed from the front on a black background",
+        alt: "Three-dimensional CT render of the bony pelvis and proximal femora on a black background",
         pos: "50% 50%",
         credit: "Bjoertvedt (Wikimedia Commons)",
         licence: "CC BY-SA 3.0",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Pelvis_CT_3d_front_01.jpg",
-        stem: "A 44-year-old motorcyclist is brought to the emergency department after a high-energy collision. He is haemodynamically borderline with a pelvic binder in place. Imaging of the pelvic ring \u2014 anatomy shown in the 3D reconstruction \u2014 demonstrates widening of the pubic symphysis with diastasis and opening of the sacroiliac joints anteriorly, like an open book, without vertical displacement. This injury pattern is classified as:",
-        options: ["Anteroposterior compression (open-book) injury", "Lateral compression injury", "Vertical shear injury", "Isolated acetabular fracture"],
+        stem: "On this 3D CT reconstruction of the bony pelvis, the sacrum lies in the midline (centre) flanked by the iliac bones. Identify the paired articulations immediately lateral to the sacrum that, together with the pubic symphysis, close the pelvic ring and transfer load from the spine to the femora. These joints are:",
+        options: ["Hip (acetabulofemoral) joints", "Sacroiliac joints", "Lumbosacral facet joints", "Pubic symphysis"],
     },
     {
         /* Real-media pair (2026-12-26): FDG-PET normal brain.
            Canonical: ~/mcq-bank/worked-examples/pet-brain-psychiatry-001/mcq.json */
-        dept: "Psychiatry", subjectCode: "PSYCHIATRY", topic: "Psychotic Disorders", diff: 3,
-        concept: "Schizophrenia neurobiology: hypofrontality and dopamine",
+        dept: "Psychiatry", subjectCode: "PSYCHIATRY", topic: "Neuroimaging", diff: 1,
+        concept: "FDG-PET cerebral glucose metabolism",
         cognitiveTask: "interpretation", supportedCompetencies: ["Recognition", "Mechanism"],
         mediaKind: "ct_mri",
         keyFindings: [
             "FDG-PET axial brain slice with grey-matter glucose uptake (yellow-red cortical ribbon) exceeding white matter (blue-green)",
             "Numeric metabolic scale (MG GLU) alongside the slice",
-            "Symmetric bilateral cortical activation in this normal study",
+            "Dark-blue central regions (ventricles/CSF and deep white matter) show low uptake",
         ],
         finding: "Cerebral glucose FDG-PET tomogram of a normal brain",
         media: { type: "image", src: "media/psychiatry-pet/pet.jpg" },
@@ -2337,8 +2337,8 @@ const PAIRS = [
         credit: "NINDS/NIH (Wikimedia Commons)",
         licence: "Public domain",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Pet_scan_of_a_normal_brain.jpg",
-        stem: "A 24-year-old man with schizophrenia performs poorly on working-memory and executive-function tasks despite adequate effort. Functional imaging research using FDG-PET (a normal study is shown) consistently demonstrates reduced glucose metabolism in the dorsolateral prefrontal cortex during such cognitive challenges, alongside increased presynaptic striatal dopamine synthesis. The prefrontal finding is termed:",
-        options: ["Hypofrontality", "Hyperfrontality", "Mesolimbic cortical excess", "Cerebellar hypermetabolism"],
+        stem: "This normal axial FDG-PET brain slice is displayed with its metabolic scale (MG GLU) at right. The brightest uptake (yellow-red) forms a peripheral ribbon, while the centre is blue-green. The bright peripheral tissue is:",
+        options: ["White matter", "Cerebral cortex (grey matter)", "Ventricular CSF", "Calvarial bone"],
     },
     {
         /* Real-media pair (2026-12-26): Madura foot (mycetoma).
@@ -2367,16 +2367,16 @@ const PAIRS = [
            Canonical: ~/mcq-bank/worked-examples/stroboscopy-anaesthesiology-001/mcq.json.
            Video pair: excluded from the hero deck for the first renders of a
            session (bandwidth guard), like Physiology/Radiology. */
-        dept: "Anaesthesiology", subjectCode: "ANAESTHESIOLOGY", topic: "Airway Management", diff: 1,
-        concept: "Cormack-Lehane laryngoscopic grading",
+        dept: "Anaesthesiology", subjectCode: "ANAESTHESIOLOGY", topic: "Laryngeal nerve supply", diff: 1,
+        concept: "Recurrent laryngeal nerve function",
         cognitiveTask: "interpretation", supportedCompetencies: ["Recognition", "Clinical reasoning"],
         mediaKind: "video",
         dynamicFindings: [
             "Both vocal cords abduct and adduct symmetrically through the respiratory cycle",
-            "The entire glottic opening, including the anterior commissure, is visible",
-            "No pooling, lesion or cord immobility is seen",
+            "No cord immobility is seen on either side",
+            "No pooling or lesion is seen",
         ],
-        finding: "Stroboscopic rigid laryngoscopy: normal female vocal cords vibrating with a small posterior gap",
+        finding: "Stroboscopic rigid laryngoscopy: normal female vocal cords abducting and adducting symmetrically",
         media: { type: "video", src: "media/anaesthesia-strobe/strobe.mp4" },
         poster: "media/anaesthesia-strobe/poster.jpg",
         alt: "Stroboscopic laryngoscopy video showing normal female vocal cords vibrating symmetrically",
@@ -2384,8 +2384,8 @@ const PAIRS = [
         credit: "James P. Thomas (Wikimedia Commons)",
         licence: "CC BY 3.0",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Stroboscopy_Normal_Female_Vocal_Cords.webm",
-        stem: "During rapid-sequence induction for emergency surgery, the anaesthetist performs direct laryngoscopy and records the best view obtained. The laryngoscopic image (shown here as a stroboscopy clip of normal cords) demonstrates the entire glottic opening, including the vocal cords and the anterior commissure. By the Cormack\u2013Lehane classification, this view is:",
-        options: ["Grade I", "Grade II", "Grade III", "Grade IV"],
+        stem: "In this stroboscopy clip, both vocal cords abduct and adduct symmetrically through the respiratory cycle, with no immobility on either side. Bilateral cord movement principally indicates intact function of the:",
+        options: ["External branches of the superior laryngeal nerves", "Internal branches of the superior laryngeal nerves", "Recurrent laryngeal nerves", "Glossopharyngeal nerves"],
     },
     {
         /* Real-media pair (2026-12-26): rotating helical 3D DSA loop.
