@@ -6607,6 +6607,163 @@ function initDashboardLibrary(onPractice) {
     };
 }
 
+/* ---- dashboard-handle.js ---- */
+
+
+function initHandlePicker(onChosen) {
+    const modal = must("handleModal");
+    const closeBtn = must("handleClose");
+    const titleEl = must("handleTitle");
+    const introEl = must("handleIntro");
+    const userSection = must("handleUserSection");
+    const candidateEl = must("handleCandidate");
+    const refreshBtn = must("handleRefresh");
+    const useBtn = must("handleUse");
+    const pwdField = must("handlePwdField");
+    const pwdInput = must("handlePassword");
+    const errorEl = must("handleError");
+    const cancelBtn = must("handleCancel");
+    let ensured = null;
+    let candidate = null;
+    let passwordDone = false;
+    let mode = "onboard";
+    function formatHandle(p) {
+        const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+        return `Dr.${cap(p.adjective)}${cap(p.noun)}_${p.number}_${p.storyLabel}`;
+    }
+    function needsPassword() {
+        return (mode === "onboard" &&
+            ensured !== null &&
+            ensured.provider !== "google" &&
+            !ensured.hasPassword &&
+            !passwordDone);
+    }
+    function showError(msg) {
+        errorEl.textContent = msg;
+        errorEl.hidden = !msg;
+    }
+    async function fetchCandidate() {
+        refreshBtn.disabled = true;
+        candidateEl.textContent = "Generating…";
+        candidate = await vsAuthGenerateHandleCandidate();
+        refreshBtn.disabled = false;
+        if (candidate) {
+            candidateEl.textContent = formatHandle(candidate);
+            showError("");
+        }
+        else {
+            candidateEl.textContent = "—";
+            showError("Could not generate a username right now. Tap Refresh to try again.");
+        }
+    }
+    function open() {
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+    }
+    function close() {
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+        pwdInput.value = "";
+        pwdField.classList.remove("invalid");
+        showError("");
+    }
+    function configure() {
+        const change = mode === "change";
+        titleEl.textContent = change ? "Change your username" : "Choose your username";
+        introEl.textContent = change
+            ? "Pick a new one — your current username is freed as soon as you choose."
+            : "This is your Valentino Syndrome username, generated from your number story. Tap Refresh for a new one — names you don't pick are never saved.";
+        userSection.hidden = !change && !!ensured?.handle;
+        cancelBtn.hidden = !change;
+        pwdField.hidden = !needsPassword();
+        useBtn.textContent = change ? "Use this username" : "Continue";
+    }
+    function maybeShow() {
+        if (!ensured || modal.classList.contains("open"))
+            return;
+        const needUsername = !ensured.handle;
+        if (!needUsername && !needsPassword())
+            return;
+        mode = "onboard";
+        configure();
+        open();
+        if (needUsername)
+            void fetchCandidate();
+    }
+    function openChange() {
+        if (!ensured?.handle || modal.classList.contains("open"))
+            return;
+        mode = "change";
+        configure();
+        open();
+        void fetchCandidate();
+    }
+    refreshBtn.addEventListener("click", () => {
+        void fetchCandidate();
+    });
+    closeBtn.addEventListener("click", close);
+    cancelBtn.addEventListener("click", close);
+    useBtn.addEventListener("click", () => {
+        void (async () => {
+            showError("");
+            const usernameVisible = !userSection.hidden;
+            if (needsPassword()) {
+                const pwd = pwdInput.value;
+                const pwdOk = pwd.length >= 6;
+                pwdField.classList.toggle("invalid", !pwdOk);
+                if (!pwdOk) {
+                    pwdInput.focus();
+                    return;
+                }
+                useBtn.disabled = true;
+                const okPwd = await vsAuthUpdatePassword(pwd);
+                useBtn.disabled = false;
+                if (!okPwd) {
+                    showError("Could not set your password. Please try again.");
+                    pwdInput.focus();
+                    return;
+                }
+                passwordDone = true;
+                if (ensured)
+                    ensured.hasPassword = true;
+                pwdField.hidden = true;
+            }
+            if (!usernameVisible) {
+                close();
+                return;
+            }
+            if (!candidate) {
+                showError("Tap Refresh to generate a username first.");
+                return;
+            }
+            useBtn.disabled = true;
+            const handle = await vsAuthChooseHandle(candidate);
+            useBtn.disabled = false;
+            if (!handle) {
+                showError("That username was just taken — tap Refresh for a new one.");
+                return;
+            }
+            if (ensured)
+                ensured.handle = handle;
+            onChosen(handle);
+            close();
+        })();
+    });
+    /* Nav handle click -> change-username picker (desktop + mobile). */
+    for (const id of ["navHandle", "navHandleMobile"]) {
+        const el = document.getElementById(id);
+        if (el)
+            el.addEventListener("click", openChange);
+    }
+    return {
+        setEnsured: (info) => {
+            ensured = info;
+        },
+        maybeShow,
+        openChange,
+    };
+}
+
 /* ---- dashboard.js ---- */
 
 
