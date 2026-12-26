@@ -2105,6 +2105,33 @@ async function vsAuthInsertRows(table, rows, opts) {
     }
 }
 /**
+ * Select rows from a public table via PostgREST with the signed-in
+ * session (RLS scopes to the user's own rows). Null on any failure or
+ * in demo mode — callers fall back to local state.
+ */
+async function vsAuthSelectRows(table, select, order) {
+    if (VS_DEMO_MODE)
+        return null;
+    const session = await vsAuthGetSession();
+    if (!session)
+        return null;
+    try {
+        const qs = `?select=${encodeURIComponent(select)}${order ? `&order=${encodeURIComponent(order)}` : ""}`;
+        const res = await fetch(`${VS_AUTH_URL}/rest/v1/${table}${qs}`, {
+            headers: vsAuthHeaders(session.access_token),
+        });
+        if (!res.ok)
+            return null;
+        const data = await res.json();
+        return Array.isArray(data)
+            ? data
+            : null;
+    }
+    catch {
+        return null;
+    }
+}
+/**
  * Sample one random username candidate (nothing stored server-side;
  * refreshing simply re-samples). Returns null on any failure.
  */

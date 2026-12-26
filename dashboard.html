@@ -2002,6 +2002,33 @@ async function vsAuthInsertRows(table, rows, opts) {
     }
 }
 /**
+ * Select rows from a public table via PostgREST with the signed-in
+ * session (RLS scopes to the user's own rows). Null on any failure or
+ * in demo mode — callers fall back to local state.
+ */
+async function vsAuthSelectRows(table, select, order) {
+    if (VS_DEMO_MODE)
+        return null;
+    const session = await vsAuthGetSession();
+    if (!session)
+        return null;
+    try {
+        const qs = `?select=${encodeURIComponent(select)}${order ? `&order=${encodeURIComponent(order)}` : ""}`;
+        const res = await fetch(`${VS_AUTH_URL}/rest/v1/${table}${qs}`, {
+            headers: vsAuthHeaders(session.access_token),
+        });
+        if (!res.ok)
+            return null;
+        const data = await res.json();
+        return Array.isArray(data)
+            ? data
+            : null;
+    }
+    catch {
+        return null;
+    }
+}
+/**
  * Sample one random username candidate (nothing stored server-side;
  * refreshing simply re-samples). Returns null on any failure.
  */
@@ -4562,6 +4589,7 @@ const DASH_ANSWER_KEY_LEGACY = "vs.dashboard.answer";
 /* Unified pool: 19 hero image pairs (indices 0\u201318) + 41 text trial
    MCQs (indices 19\u201359) = the full 60-MCQ Explorer trial set. */
 const TOTAL_MCQS = PAIR_COUNT + TRIAL_MCQS.length;
+const UUID_TO_INDEX = new Map(PAIR_MCQ_IDS.map((id, i) => [id, i]));
 /* R2 client wiring (trial): when R2_PUBLIC_BASE is set, the pool is
    fetched from R2 (pool index + q/v1 payloads, options already
    shuffled at publish) and preferred over the bundled copy; any
@@ -5013,6 +5041,58 @@ function initDashboardAttempt() {
     function setSyncUser(appUserId) {
         syncUserId = appUserId;
         harvestLegacySync();
+    }
+    /* Supabase-authoritative state load (2026-12-27): fetch the user's
+       served + attempted rows and merge into local state (DB wins) BEFORE
+       bait/serve decisions, so already-attempted is honoured on any
+       device. DB rows also mark their sync sigs done and purge any queued
+       duplicates. Failures leave local state untouched. */
+    async function loadServerState() {
+        const [servedRows, attemptRows] = await Promise.all([
+            vsAuthSelectRows("served_questions", "mcq_id,served_date", "served_at.asc"),
+            vsAuthSelectRows("attempts", "mcq_id,selected_answer,time_taken_sec", "created_at.asc"),
+        ]);
+        if (!servedRows && !attemptRows)
+            return;
+        const done = new Set(readLocalJSON(SYNC_DONE_KEY, []));
+        const history = readAttemptHistory();
+        let historyChanged = false;
+        for (const row of attemptRows ?? []) {
+            const idx = UUID_TO_INDEX.get(String(row["mcq_id"]));
+            const letter = row["selected_answer"];
+            if (idx === undefined || typeof letter !== "string" || !isKey(letter))
+                continue;
+            if (!history[idx]) {
+                const secs = row["time_taken_sec"];
+                history[idx] = {
+                    letter,
+                    seconds: typeof secs === "number" && secs >= 0 ? secs : 0,
+                };
+                historyChanged = true;
+            }
+            done.add(attemptSig(idx, letter));
+        }
+        if (historyChanged)
+            writeAttemptHistory(history);
+        const served = readServed();
+        let servedChanged = false;
+        for (const row of servedRows ?? []) {
+            const idx = UUID_TO_INDEX.get(String(row["mcq_id"]));
+            if (idx === undefined)
+                continue;
+            if (served.pairIndices.indexOf(idx) === -1) {
+                served.pairIndices.push(idx);
+                if (isMediaPair(idx))
+                    served.mediaCount += 1;
+                servedChanged = true;
+            }
+            const d = typeof row["served_date"] === "string" ? row["served_date"] : served.date;
+            done.add(servedSig(idx, d));
+        }
+        if (servedChanged)
+            writeJSON(DASH_SERVED_KEY, served);
+        writeLocalJSON(SYNC_QUEUE_KEY, readSyncQueue().filter((e) => !done.has(e.sig)));
+        writeLocalJSON(SYNC_DONE_KEY, [...done].slice(-500));
     }
     function writeAttemptState(patch) {
         const prev = readAttemptState() ?? {
@@ -5535,6 +5615,23 @@ function initDashboardAttempt() {
     function serveNext() {
         if (!eligible.length)
             return false;
+        /* Single-pending rule (owner 2026-12-27): resume the oldest
+           served-but-unattempted question first (FIFO); mint a fresh serve
+           only when none is pending — so only one Continue Practice entry
+           can exist in Library at a time. */
+        const pending = readServed().pairIndices.filter((i) => eligible.indexOf(i) !== -1 && !(i in readAttemptHistory()));
+        if (pending.length) {
+            const pick = pending[0];
+            const state = readAttemptState();
+            if (state && state.pair === pick && state.letter && !state.revealed) {
+                renderPair(pick, { letter: state.letter, keepTimerMs: elapsedMs() });
+            }
+            else {
+                renderPair(pick);
+            }
+            scrollToQuestion();
+            return true;
+        }
         const meta = tierMeta();
         const served = readServed();
         if (served.pairIndices.length >= meta.quotaTotal) {
@@ -5657,6 +5754,10 @@ function initDashboardAttempt() {
         removeLocalKey(LAST_KEY);
         if (eligible.indexOf(pairIdx) === -1)
             return false;
+        /* Already attempted (local history or DB-merged state): never
+           replay — the boot flow lands on the dashboard home instead. */
+        if (readAttemptHistory()[pairIdx])
+            return false;
         const served = markServed(pairIdx);
         served.baitIndex = pairIdx;
         writeJSON(DASH_SERVED_KEY, served);
@@ -5699,7 +5800,7 @@ function initDashboardAttempt() {
     window.addEventListener("online", () => void flushSyncQueue());
     harvestLegacySync();
     void loadR2Pool();
-    return { serveNext, servePair, showCurrent, takeBait, setSyncUser };
+    return { serveNext, servePair, showCurrent, takeBait, setSyncUser, loadServerState };
 }
 
 /* ---- dashboard-home-data.js ---- */
@@ -7260,7 +7361,11 @@ function initHandlePicker(onChosen) {
         const ensured = await vsAuthEnsureAppUser(session);
         renderHandle(ensured?.handle ?? null);
         handlePicker.setEnsured(ensured);
-        /* Attempt/served sync: queued events flush under this app user. */
+        /* Attempt/served sync: load DB state first (already-attempted
+           honoured cross-device, bait guard included), then attach the
+           app user so queued events flush under it. */
+        if (ensured)
+            await attempt.loadServerState();
         if (ensured)
             attempt.setSyncUser(ensured.app_user_id);
         /* TEMPORARY owner-requested Topper showcase (2026-12-26): always
