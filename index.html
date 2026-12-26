@@ -996,7 +996,7 @@ html.no-staging .qcard.is-revealed{animation:none;}
     </div>
 
     <div class="nav__actions">
-      <a href="#" class="btn btn--secondary" data-signup>Log in</a>
+      <a href="#" class="btn btn--secondary" data-signup data-login>Log in</a>
       <a href="#top" class="btn btn--primary" data-signup>Start Free</a>
       <button class="nav__toggle" id="navtoggle" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
@@ -1916,7 +1916,12 @@ async function vsAuthEnsureAppUser(session) {
         const tier = payload["tier"];
         if (typeof appUserId !== "string" || typeof tier !== "string")
             return null;
-        return { app_user_id: appUserId, tier };
+        const handle = payload["handle"];
+        return {
+            app_user_id: appUserId,
+            tier,
+            handle: typeof handle === "string" ? handle : null,
+        };
     }
     catch {
         return null;
@@ -3101,8 +3106,14 @@ function initModal() {
             sentTimer.textContent = `You can request another link in ${sec}s.`;
         }, 1000);
     }
-    function openModal() {
+    function openModal(login = false) {
         lastFocus = document.activeElement;
+        /* Same passwordless flow underneath; copy splits by entry point:
+           Log in -> "Welcome back", every signup entry -> "Create a free
+           account". */
+        const title = document.getElementById("signupTitle");
+        if (title)
+            title.textContent = login ? "Welcome back" : "Create a free account";
         modal.classList.add("open");
         document.body.style.overflow = "hidden";
         window.setTimeout(() => emailInput.focus(), 60);
@@ -3132,7 +3143,7 @@ function initModal() {
     document.querySelectorAll("[data-signup]").forEach((el) => {
         el.addEventListener("click", (e) => {
             e.preventDefault();
-            openModal();
+            openModal(el.hasAttribute("data-login"));
         });
     });
     modalClose.addEventListener("click", closeModal);

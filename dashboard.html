@@ -132,6 +132,8 @@ ul{margin:0;padding:0;list-style:none;}
 .nav__toggle{display:none;width:40px;height:40px;border-radius:10px;align-items:center;justify-content:center;}
 .navlib{color:var(--crimson);font-weight:600;font-size:15px;white-space:nowrap;text-transform:uppercase;}
 .navlib:hover{color:var(--crimson);opacity:.82;}
+.navhandle{font-size:13.5px;font-weight:500;color:var(--text-secondary);white-space:nowrap;}
+.navlink-handle{display:none;}
 
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -597,6 +599,7 @@ ul{margin:0;padding:0;list-style:none;}
   .velrow__lab{flex-basis:92px;}
   .boardstatline,.weak__note,.readynote,.readymethod{font-size:12px;}
   .navlink-logout{display:block;padding:13px 0;font-size:16px;border-bottom:1px solid var(--divider);color:var(--text-secondary);text-align:left;background:none;border-left:0;border-right:0;border-top:0;cursor:pointer;font-family:inherit;}
+  .navlink-handle:not([hidden]){display:block;padding:13px 0;font-size:16px;border-bottom:1px solid var(--divider);color:var(--text-secondary);font-weight:500;}
 }
 
 /* BOARD — the Overview section is a 12-column infographic grid that
@@ -951,12 +954,14 @@ ul{margin:0;padding:0;list-style:none;}
       <a href="#dashWeak">Weak areas</a>
       <a href="#dashRevision">Revision</a>
       <a href="#dashMocks">Mocks</a>
+      <span class="navlink-handle" id="navHandleMobile" hidden></span>
       <button type="button" class="navlink-logout" data-logout>Logout</button>
     </div>
 
     <div class="nav__actions">
       <a href="#" class="navlib" id="libraryBtn">Library</a>
       <button type="button" class="navlib" id="practiceBtn">Practice</button>
+      <span class="navhandle" id="navHandle" hidden></span>
       <button type="button" class="btn btn--primary" id="logoutBtn">Logout</button>
       <button class="nav__toggle" id="navtoggle" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
@@ -1856,7 +1861,12 @@ async function vsAuthEnsureAppUser(session) {
         const tier = payload["tier"];
         if (typeof appUserId !== "string" || typeof tier !== "string")
             return null;
-        return { app_user_id: appUserId, tier };
+        const handle = payload["handle"];
+        return {
+            app_user_id: appUserId,
+            tier,
+            handle: typeof handle === "string" ? handle : null,
+        };
     }
     catch {
         return null;
@@ -6278,6 +6288,22 @@ function initDashboardLibrary(onPractice) {
     function isDashTier(v) {
         return v === "Explorer" || v === "Learner" || v === "Aspirant" || v === "Topper";
     }
+    /* Generated handle (minted server-side by ensure_app_user): plain
+       text in the nav actions beside Logout — Logout stays the sole
+       accent pill — plus a line in the mobile menu. Hidden until a
+       signed-in session returns one (demo/unsigned views show nothing). */
+    function renderHandle(handle) {
+        if (!handle)
+            return;
+        for (const id of ["navHandle", "navHandleMobile"]) {
+            const el = document.getElementById(id);
+            if (!el)
+                continue;
+            el.textContent = handle;
+            el.title = "Your Valentino Syndrome handle";
+            el.removeAttribute("hidden");
+        }
+    }
     /* Today's Practice strip (dashhead): live served progress from the
        design-phase served/history state (production: served_questions
        counts). Unlocked on every tier — practice entry must never sit
@@ -6348,12 +6374,12 @@ function initDashboardLibrary(onPractice) {
             return;
         }
         const ensured = await vsAuthEnsureAppUser(session);
+        renderHandle(ensured?.handle ?? null);
         /* TEMPORARY owner-requested Topper showcase (2026-12-26): always
            render the full Topper board/features after sign-in so the design
            can be reviewed, regardless of the account's real tier in dev.
            Remove this override (restore applyTier(ensured.tier)) when real
            per-plan gating is switched on for launch. */
-        void ensured;
         homeApi.applyTier("Topper");
         updateTodayStrip();
         if (attempt.takeBait())
@@ -6407,7 +6433,8 @@ function initDashboardLibrary(onPractice) {
         }
         attempt.showCurrent();
         showAttempt();
-        openGate("Create a free account", "60 free MCQs, full explanations, no card required.");
+        /* Returning user just signed out: welcome-back copy (same flow). */
+        openGate("Welcome back", "Sign in to continue where you left off.");
     }
     document
         .querySelectorAll("#logoutBtn, [data-logout]")
@@ -6417,11 +6444,15 @@ function initDashboardLibrary(onPractice) {
         });
     });
     updateTodayStrip();
-    /* Nav actions open the same gate, with the landing page's default title. */
+    /* Nav actions open the same gate; copy splits by entry (data-login
+       -> welcome back, everything else -> create account). */
     document.querySelectorAll("[data-gate]").forEach((el) => {
         el.addEventListener("click", (e) => {
             e.preventDefault();
-            openGate("Create a free account", "60 free MCQs, full explanations, no card required.");
+            const login = el.hasAttribute("data-login");
+            openGate(login ? "Welcome back" : "Create a free account", login
+                ? "Sign in to continue where you left off."
+                : "60 free MCQs, full explanations, no card required.");
         });
     });
 })();
