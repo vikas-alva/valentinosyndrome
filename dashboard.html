@@ -882,7 +882,6 @@ ul{margin:0;padding:0;list-style:none;}
 
     <div class="nav__actions">
       <a href="#" class="navlib" id="libraryBtn">Library</a>
-      <button type="button" class="navlib" id="practiceBtn">Practice</button>
       <button type="button" class="btn btn--primary" id="logoutBtn">Logout</button>
       <button class="nav__toggle" id="navtoggle" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
@@ -4500,7 +4499,7 @@ function initDashboardGate(onContinue) {
  * is pre-signup bait. After sign-up the student lands on that same
  * question with their pick preserved (takeBait, via the hero's
  * vs.hero.last / vs.hero.answer keys), shown already revealed, and
- * only then enters normal practice: every entry point — nav
+ * only then enters normal practice: every entry point — Continue
  * Practice, Start today's review, Review rows, a Library card's
  * Practice — serves the next question from the student's served set
  * within the plan allowance (serveNext / servePair). Serve-next
@@ -6776,8 +6775,12 @@ function initDashboardLibrary(onPractice) {
             else {
                 foot = `<p class="minicard__meta">Not attempted</p>`;
             }
+            /* Label by state (owner 2026-12-27): served-but-unanswered cards
+               continue the attempt; attempted cards only reopen the revealed
+               question + explanation, i.e. a review. */
+            const practiceLabel = st ? "Review" : "Continue Practice";
             const practice = expl
-                ? `<button type="button" class="btn btn--secondary libcard__btn" data-practice-pair="${idx}">Practice</button>`
+                ? `<button type="button" class="btn btn--secondary libcard__btn" data-practice-pair="${idx}">${practiceLabel}</button>`
                 : "";
             return (`<article class="minicard">` +
                 `<div class="minicard__tags"><span>${item.dept}</span><span>${item.topic}</span>` +
@@ -7277,10 +7280,6 @@ function initHandlePicker(onChosen) {
     const libraryBtn = document.getElementById("libraryBtn");
     if (libraryBtn) {
         libraryBtn.addEventListener("click", () => showLibrary());
-    }
-    const practiceBtn = document.getElementById("practiceBtn");
-    if (practiceBtn) {
-        practiceBtn.addEventListener("click", serveNextAndShow);
     }
     const attemptLibraryBtn = document.getElementById("attemptLibraryBtn");
     if (attemptLibraryBtn) {
