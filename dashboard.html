@@ -1555,6 +1555,20 @@ ul{margin:0;padding:0;list-style:none;}
   </div>
 </div>
 
+<div class="modal" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+  <div class="modal__card">
+    <button class="modal__close" id="welcomeClose" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <h3 id="welcomeTitle">Welcome back</h3>
+    <p id="welcomeText">Pick up where you left off.</p>
+    <div class="handleactions">
+      <button class="btn btn--secondary" type="button" id="welcomeDismiss">Not now</button>
+      <button class="btn btn--primary" type="button" id="welcomeContinue" hidden>Continue Practice</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
   <span id="toastMsg">Link sent</span>
@@ -4429,6 +4443,16 @@ function initDashboardGate(onContinue) {
                     return;
                 }
                 if (r.signedIn) {
+                    /* Returning-user login: dashboard boot shows the welcome-back
+                       card once (consumed there). Sign-up does not set this. */
+                    if (mode === "login") {
+                        try {
+                            localStorage.setItem("vs.welcomeBack", "1");
+                        }
+                        catch {
+                            /* storage unavailable */
+                        }
+                    }
                     closeGate();
                     window.location.reload();
                     return;
@@ -4467,6 +4491,14 @@ function initDashboardGate(onContinue) {
                 showToast("Could not send the magic link. Check your connection and try again.");
                 emailInput.focus();
                 return;
+            }
+            if (mode === "login") {
+                try {
+                    localStorage.setItem("vs.welcomeBack", "1");
+                }
+                catch {
+                    /* storage unavailable */
+                }
             }
             restoreSentCopy();
             signupForm.style.display = "none";
@@ -4511,6 +4543,14 @@ function initDashboardGate(onContinue) {
     /* Google OAuth (restored 2026-12-26): same provider flow as the
        landing modal; returns to this page with the session in fragment. */
     googleBtn.addEventListener("click", () => {
+        if (mode === "login") {
+            try {
+                localStorage.setItem("vs.welcomeBack", "1");
+            }
+            catch {
+                /* storage unavailable */
+            }
+        }
         vsAuthSignInWithGoogle(window.location.href);
     });
     continueBtn.addEventListener("click", () => {
@@ -7348,6 +7388,56 @@ function initHandlePicker(onChosen) {
             el.removeAttribute("hidden");
         }
     }
+    /* Welcome-back card (returned-user login only): shown once after a
+       genuine fresh sign-in (explicit Log-in action flag or a just-
+       completed magic/Google return), never on plain reloads and never
+       after logout (which goes straight home). */
+    function pendingServingCount() {
+        try {
+            const servedRaw = JSON.parse(sessionStorage.getItem("vs.dashboard.served") ?? "null");
+            const attemptsRaw = JSON.parse(sessionStorage.getItem("vs.dashboard.attempts") ?? "null");
+            const indices = servedRaw && typeof servedRaw === "object" && !Array.isArray(servedRaw)
+                ? servedRaw["pairIndices"]
+                : null;
+            if (!Array.isArray(indices))
+                return 0;
+            const attempted = attemptsRaw && typeof attemptsRaw === "object" && !Array.isArray(attemptsRaw)
+                ? new Set(Object.keys(attemptsRaw))
+                : new Set();
+            return indices.filter((n) => typeof n === "number" && !attempted.has(String(n))).length;
+        }
+        catch {
+            return 0;
+        }
+    }
+    function showWelcomeCard(handle) {
+        const modal = must("welcomeModal");
+        must("welcomeTitle").textContent = handle
+            ? `Welcome back, ${handle}`
+            : "Welcome back";
+        const pending = pendingServingCount();
+        must("welcomeText").textContent =
+            pending > 0
+                ? "You have a question waiting — Continue Practice picks up right where you left off."
+                : "Pick up where you left off.";
+        must("welcomeContinue").hidden = pending === 0;
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+    }
+    function hideWelcomeCard() {
+        must("welcomeModal").classList.remove("open");
+        document.body.style.overflow = "";
+    }
+    must("welcomeClose").addEventListener("click", hideWelcomeCard);
+    must("welcomeDismiss").addEventListener("click", hideWelcomeCard);
+    must("welcomeModal").addEventListener("click", (e) => {
+        if (e.target === must("welcomeModal"))
+            hideWelcomeCard();
+    });
+    must("welcomeContinue").addEventListener("click", () => {
+        hideWelcomeCard();
+        serveNextAndShow();
+    });
     /* Username picker: onboarding (missing handle and/or password for
        non-Google accounts) runs on the home/library surfaces only, never
        over the attempt view — the bait question finishes first. */
@@ -7417,6 +7507,19 @@ function initHandlePicker(onChosen) {
             return;
         }
         const returned = await vsAuthCompleteReturn();
+        /* Genuine fresh logins only: a just-completed magic/Google return,
+           or the vs.welcomeBack flag set by an explicit Log-in action
+           (gate/modal). Plain reloads with a stored session get neither. */
+        let freshLogin = returned !== null;
+        try {
+            if (localStorage.getItem("vs.welcomeBack") === "1") {
+                freshLogin = true;
+                localStorage.removeItem("vs.welcomeBack");
+            }
+        }
+        catch {
+            /* storage unavailable */
+        }
         const session = returned ?? (await vsAuthGetSession());
         if (session && vsAuthIsPasswordRecovery()) {
             /* Password-reset return: set-new-password gate first; on success
@@ -7452,6 +7555,8 @@ function initHandlePicker(onChosen) {
         }
         else {
             handlePicker.maybeShow();
+            if (freshLogin && ensured)
+                showWelcomeCard(ensured.handle);
         }
     })();
     const libraryBtn = document.getElementById("libraryBtn");

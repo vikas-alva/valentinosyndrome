@@ -3530,6 +3530,16 @@ function initModal() {
                     return;
                 }
                 if (r.signedIn) {
+                    /* Returning-user login: dashboard boot shows the welcome-back
+                       card once. Sign-up does not set this. */
+                    if (loginMode) {
+                        try {
+                            localStorage.setItem("vs.welcomeBack", "1");
+                        }
+                        catch {
+                            /* storage unavailable */
+                        }
+                    }
                     window.location.href = redirectTo;
                     return;
                 }
@@ -3566,6 +3576,14 @@ function initModal() {
                 showToast("Could not send the magic link. Check your connection and try again.");
                 emailInput.focus();
                 return;
+            }
+            if (loginMode) {
+                try {
+                    localStorage.setItem("vs.welcomeBack", "1");
+                }
+                catch {
+                    /* storage unavailable */
+                }
             }
             restoreSentCopy();
             signupForm.style.display = "none";
@@ -3620,6 +3638,14 @@ function initModal() {
     const googleBtn = document.getElementById("googleBtn");
     if (googleBtn) {
         googleBtn.addEventListener("click", () => {
+            if (loginMode) {
+                try {
+                    localStorage.setItem("vs.welcomeBack", "1");
+                }
+                catch {
+                    /* storage unavailable */
+                }
+            }
             vsAuthSignInWithGoogle(new URL("dashboard.html", window.location.href).href);
         });
     }
