@@ -3078,6 +3078,10 @@ function initHero(openModal) {
         const t = e.target;
         if (!t || t.name !== "q1")
             return;
+        /* Persist on tap (owner feedback 2026-12-26): the pick must survive
+           sign-up even when the student goes via Log in/Google instead of
+           the hero CTA. */
+        writeLocalJSON(ANSWER_KEY, t.value);
         cta.disabled = false;
         qhint.textContent = "Answer saved \u2014 continue to the explanation.";
         pauseHeroMedia();

@@ -4533,6 +4533,9 @@ const DASH_ATTEMPT_KEY = "vs.dashboard.attempt";
    the only fresh-presentation contexts, with isolated analytics. */
 const DASH_HISTORY_KEY = "vs.dashboard.attempts";
 const DASH_SERVED_KEY = "vs.dashboard.served";
+/* Shuffled serving queue (owner request 2026-12-26): media and text
+   MCQs interleaved evenly so neither kind arrives as one clump. */
+const QUEUE_KEY = "vs.dashboard.queue";
 const DASH_WEAK_KEY = "vs.dashboard.weak";
 /* Pre-generalisation pick storage, migrated on first init below. */
 const DASH_ANSWER_KEY_LEGACY = "vs.dashboard.answer";
@@ -4898,18 +4901,9 @@ function initDashboardAttempt() {
                 img.loading = "lazy";
                 mediaEl.appendChild(img);
             }
-            const capParts = [];
-            if (pair.dept)
-                capParts.push(pair.dept.replace(/&amp;/g, "&"));
-            if (pair.finding)
-                capParts.push(pair.finding);
-            if (pair.keyFindings?.length)
-                capParts.push(pair.keyFindings.join("; "));
-            if (capParts.length) {
-                const cap = document.createElement("figcaption");
-                cap.textContent = capParts.join(" · ");
-                mediaEl.appendChild(cap);
-            }
+            /* No finding/key-findings caption in the attempt view (owner
+               request 2026-12-26): that text telegraphs the answer path.
+               Findings live only in the debrief/explanation data. */
             mediaEl.hidden = false;
         }
         else {
@@ -4917,11 +4911,7 @@ function initDashboardAttempt() {
         }
         const finding = must("qfinding");
         const derived = pair.derivedParameters ?? [];
-        if (pair.finding && !pair.media) {
-            finding.hidden = false;
-            finding.innerHTML = `<b>${pair.dept}</b> &middot; ${pair.finding}`;
-        }
-        else if (derived.length) {
+        if (derived.length) {
             finding.hidden = false;
             finding.innerHTML = derived
                 .map((d) => `<b>${d.parameter}</b>: ${d.value}` +
@@ -5286,6 +5276,44 @@ function initDashboardAttempt() {
     function scrollToQuestion() {
         questionPanel.scrollIntoView({ block: "start" });
     }
+    /* Evenly interleaved shuffled queue (owner request 2026-12-26):
+       media pairs spread across the whole set instead of arriving as
+       one clump followed by all-text questions. Persisted per browser
+       session-state; serveNext filters it against served/attempted. */
+    function readInterleavedQueue() {
+        const existing = readJSON(QUEUE_KEY, null);
+        if (existing && existing.length) {
+            const valid = existing.filter((i) => eligible.indexOf(i) !== -1);
+            if (valid.length === eligible.length)
+                return valid;
+        }
+        const shuffled = (arr) => {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        };
+        const mediaQ = shuffled(eligible.filter(isMediaPair));
+        const textQ = shuffled(eligible.filter((i) => !isMediaPair(i)));
+        const total = eligible.length;
+        const queue = [];
+        let m = 0;
+        let t = 0;
+        for (let slot = 0; slot < total; slot++) {
+            const wantMedia = Math.round(((slot + 1) * mediaQ.length) / total) >
+                Math.round((slot * mediaQ.length) / total);
+            if (wantMedia && m < mediaQ.length)
+                queue.push(mediaQ[m++]);
+            else if (t < textQ.length)
+                queue.push(textQ[t++]);
+            else if (m < mediaQ.length)
+                queue.push(mediaQ[m++]);
+        }
+        writeJSON(QUEUE_KEY, queue);
+        return queue;
+    }
     function serveNext() {
         if (!eligible.length)
             return false;
@@ -5320,11 +5348,14 @@ function initDashboardAttempt() {
             scrollToQuestion();
             return true;
         }
-        /* Served-set order. The revised pricing has no separate media cap
+        /* Interleaved queue order (media spread evenly, shuffled within
+           each kind). The revised pricing has no separate media cap
            (mediaQuota mirrors the total), so the total above is the only
            binding stop; the filter remains as a harmless guard. */
         const withinMix = candidates.filter((i) => !isMediaPair(i) || served.mediaCount < meta.mediaQuota);
-        const pick = withinMix.length ? withinMix[0] : candidates[0];
+        const queue = readInterleavedQueue();
+        const pick = queue.find((i) => withinMix.indexOf(i) !== -1) ??
+            (withinMix.length ? withinMix[0] : candidates[0]);
         markServed(pick);
         /* Heads-up before the well runs dry: if this serve leaves no fresh
            candidate, say so now — exhaustion must never arrive silently. */
@@ -5393,12 +5424,15 @@ function initDashboardAttempt() {
     function takeBait() {
         const pairIdx = readLocalJSON(LAST_KEY, null);
         const letter = readLocalJSON(ANSWER_KEY, null);
+        /* The hero question itself is the handoff (owner feedback
+           2026-12-26): show it after sign-up even when no pick was saved
+           (e.g. Log in tapped without the hero CTA); a saved pick simply
+           arrives pre-selected. */
         if (pairIdx === null ||
             typeof pairIdx !== "number" ||
             !Number.isInteger(pairIdx) ||
             pairIdx < 0 ||
-            pairIdx >= PAIR_COUNT ||
-            !isKey(letter)) {
+            pairIdx >= PAIR_COUNT) {
             return false;
         }
         removeLocalKey(ANSWER_KEY);
@@ -5408,10 +5442,10 @@ function initDashboardAttempt() {
         const served = markServed(pairIdx);
         served.baitIndex = pairIdx;
         writeJSON(DASH_SERVED_KEY, served);
-        /* Served again as a live attempt: the homepage pick shows
-           pre-selected but unrevealed, and the timer runs from this
-           render until the first click confirms or changes it. */
-        renderPair(pairIdx, { letter, revealed: false });
+        /* Served again as a live attempt: the homepage pick (if any) shows
+           pre-selected but unrevealed, and the timer runs from this render
+           until the first click confirms or changes it. */
+        renderPair(pairIdx, { letter: isKey(letter) ? letter : null, revealed: false });
         return true;
     }
     /* Initial render: restore the question in progress across reloads
