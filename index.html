@@ -1511,11 +1511,11 @@ html.no-staging .qcard.is-revealed{animation:none;}
     <div class="mobile-cta" aria-hidden="true">
       <div style="max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
         <div style="flex:1;min-width:200px;">
-          <div style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-hover);margin-bottom:2px;">RECOMMENDED</div>
-          <div style="font-family:var(--font-display);font-size:18px;font-weight:600;">Aspirant</div>
+          <div style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-hover);margin-bottom:2px;" id="stickyKicker">RECOMMENDED</div>
+          <div style="font-family:var(--font-display);font-size:18px;font-weight:600;" id="stickyName">Aspirant</div>
           <div style="font-size:14px;color:var(--text-secondary);margin-top:2px;" id="stickyPrice">₹499/mo — 200 questions/day</div>
         </div>
-        <div class="ptoggle ptoggle--mini" aria-label="Billing period">
+        <div class="ptoggle ptoggle--mini" id="stickyToggleWrap" aria-label="Billing period">
           <span class="ptoggle__lbl on" id="lblMonthlyMini">Monthly</span>
           <label class="switch">
             <input type="checkbox" id="billingToggleMini" aria-label="Bill annually">
@@ -1524,7 +1524,7 @@ html.no-staging .qcard.is-revealed{animation:none;}
           </label>
           <span class="ptoggle__lbl" id="lblAnnualMini">Annual</span>
         </div>
-        <a href="#" class="btn btn--primary btn--lg" data-signup>Choose Aspirant</a>
+        <a href="#" class="btn btn--primary btn--lg" data-signup id="stickyCta">Choose Aspirant</a>
       </div>
     </div>
   </div>
@@ -3585,7 +3585,59 @@ function initPricing() {
     const lblMMini = document.getElementById("lblMonthlyMini");
     const lblAMini = document.getElementById("lblAnnualMini");
     const stickyPrice = document.getElementById("stickyPrice");
+    const stickyName = document.getElementById("stickyName");
+    const stickyKicker = document.getElementById("stickyKicker");
+    const stickyToggleWrap = document.getElementById("stickyToggleWrap");
+    const stickyCta = document.getElementById("stickyCta");
+    let annualOn = false;
+    /* Sticky bar mirrors the plan card currently on screen (mobile,
+       owner request 2026-12-26); defaults to the recommended card. The
+       billing toggle inside it shows only for annual-capable plans
+       (Aspirant/Topper) and always syncs with the main toggle. */
+    let stickyPlan = document.querySelector(".plan--rec") ??
+        document.querySelector(".plan");
+    function updateSticky() {
+        if (!stickyPlan)
+            return;
+        const name = (stickyPlan.querySelector(".plan__name")?.textContent ?? "").trim();
+        const amt = stickyPlan.querySelector(".plan__amt");
+        const per = stickyPlan.querySelector(".plan__per");
+        const quota = (stickyPlan.querySelector(".plan__quota b")?.textContent ?? "").trim();
+        const badge = (stickyPlan.querySelector(".plan__rec")?.textContent ?? "").trim();
+        const yearly = amt?.dataset.y;
+        const useAnnual = annualOn && !!yearly;
+        const amtVal = useAnnual
+            ? yearly
+            : (amt?.dataset.m ?? (amt?.textContent ?? "").trim());
+        const perRaw = useAnnual
+            ? (per?.dataset.y ?? per?.textContent ?? "")
+            : (per?.dataset.m ?? per?.textContent ?? "");
+        const perVal = perRaw && !perRaw.startsWith("/") ? ` ${perRaw}` : perRaw;
+        let saveSuffix = "";
+        if (useAnnual && yearly) {
+            const mNum = parseFloat((amt?.dataset.m ?? "").replace(/[^0-9.]/g, ""));
+            const yNum = parseFloat(yearly.replace(/[^0-9.]/g, ""));
+            if (mNum > 0 && yNum < mNum * 12) {
+                saveSuffix = ` · Save ${Math.round((1 - yNum / (mNum * 12)) * 100)}%`;
+            }
+        }
+        if (stickyName)
+            stickyName.textContent = name;
+        if (stickyKicker) {
+            stickyKicker.textContent = badge;
+            stickyKicker.hidden = !badge;
+        }
+        if (stickyPrice) {
+            stickyPrice.textContent = `${amtVal}${perVal} — ${quota}${saveSuffix}`;
+        }
+        if (stickyToggleWrap)
+            stickyToggleWrap.hidden = !yearly;
+        if (stickyCta) {
+            stickyCta.textContent = name === "Explorer" ? "Start Free" : `Choose ${name}`;
+        }
+    }
     function applyBilling(annual) {
+        annualOn = annual;
         lblM.classList.toggle("on", !annual);
         lblY.classList.toggle("on", annual);
         toggle.checked = annual;
@@ -3593,23 +3645,7 @@ function initPricing() {
             toggleMini.checked = annual;
         lblMMini?.classList.toggle("on", !annual);
         lblAMini?.classList.toggle("on", annual);
-        /* Sticky-bar price line follows the same selection (Aspirant is the
-           first card carrying data-y, i.e. annual pricing). */
-        if (stickyPrice) {
-            const amt = document.querySelector(".plan__amt[data-y]");
-            const monthlyRaw = amt?.dataset.m ?? "";
-            const yearlyRaw = amt?.dataset.y ?? "";
-            const mNum = parseFloat(monthlyRaw.replace(/[^0-9.]/g, ""));
-            const yNum = parseFloat(yearlyRaw.replace(/[^0-9.]/g, ""));
-            if (monthlyRaw && yearlyRaw) {
-                const pct = mNum > 0 && yNum < mNum * 12
-                    ? Math.round((1 - yNum / (mNum * 12)) * 100)
-                    : null;
-                stickyPrice.textContent = annual
-                    ? `${yearlyRaw}/year — 200 questions/day${pct !== null ? ` · Save ${pct}%` : ""}`
-                    : `${monthlyRaw}/mo — 200 questions/day`;
-            }
-        }
+        /* Sticky bar refreshes at the end of applyBilling (updateSticky). */
         document.querySelectorAll(".plan__amt").forEach((el) => {
             const v = annual ? el.dataset.y : el.dataset.m;
             if (v !== undefined)
@@ -3636,10 +3672,54 @@ function initPricing() {
                 el.textContent = `Save ${pct}% · 12 months upfront`;
             el.classList.toggle("show", annual && pct !== null);
         });
+        updateSticky();
     }
     toggle.addEventListener("change", () => applyBilling(toggle.checked));
     toggleMini?.addEventListener("change", () => applyBilling(toggleMini.checked));
     applyBilling(false);
+    /* Scroll-spy: sticky bar mirrors the plan card currently on screen. */
+    if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+            /* Pick the intersecting card whose top sits lowest in the band
+               (the incoming card on mobile; on desktop all cards share a
+               row and the sticky bar is hidden anyway). */
+            const hits = entries
+                .filter((e) => e.isIntersecting)
+                .map((e) => e.target)
+                .sort((a, b) => b.getBoundingClientRect().top - a.getBoundingClientRect().top);
+            if (hits[0]) {
+                stickyPlan = hits[0];
+                updateSticky();
+            }
+        }, { rootMargin: "-40% 0px -55% 0px", threshold: 0 });
+        document
+            .querySelectorAll(".plan")
+            .forEach((p) => io.observe(p));
+    }
+    /* Capture the chosen plan + billing period the moment a Choose
+       button is tapped, so checkout later inherits the toggle state
+       instead of re-asking (payments not wired yet). */
+    function rememberSelection(planName, annualEligible) {
+        try {
+            sessionStorage.setItem("vs.plan.selection", JSON.stringify({ plan: planName, annual: annualOn && annualEligible }));
+        }
+        catch {
+            /* storage unavailable */
+        }
+    }
+    document.querySelectorAll(".plan").forEach((plan) => {
+        const planName = (plan.querySelector(".plan__name")?.textContent ?? "").trim();
+        const annualEligible = !!plan.querySelector(".plan__amt")?.dataset.y;
+        plan
+            .querySelectorAll("[data-signup]")
+            .forEach((btn) => btn.addEventListener("click", () => rememberSelection(planName, annualEligible)));
+    });
+    stickyCta?.addEventListener("click", () => {
+        const planName = (stickyPlan?.querySelector(".plan__name")?.textContent ?? "").trim();
+        const annualEligible = !!stickyPlan?.querySelector(".plan__amt")?.dataset.y;
+        if (planName)
+            rememberSelection(planName, annualEligible);
+    });
 }
 
 /* ---- reveal.js ---- */
