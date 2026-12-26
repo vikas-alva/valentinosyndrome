@@ -2029,6 +2029,31 @@ async function vsAuthSelectRows(table, select, order) {
     }
 }
 /**
+ * Call a Postgres RPC (jsonb-returning) with the signed-in session.
+ * Null on any failure/demo — callers fall back to local behaviour.
+ */
+async function vsAuthRpc(name, body) {
+    if (VS_DEMO_MODE)
+        return null;
+    const session = await vsAuthGetSession();
+    if (!session)
+        return null;
+    try {
+        const res = await fetch(`${VS_AUTH_URL}/rest/v1/rpc/${name}`, {
+            method: "POST",
+            headers: vsAuthHeaders(session.access_token),
+            body: JSON.stringify(body),
+        });
+        if (!res.ok)
+            return null;
+        const data = await res.json();
+        return vsAuthIsRecord(data) ? data : null;
+    }
+    catch {
+        return null;
+    }
+}
+/**
  * Sample one random username candidate (nothing stored server-side;
  * refreshing simply re-samples). Returns null on any failure.
  */
@@ -4798,9 +4823,11 @@ function initDashboardAttempt() {
         return DASH_TIER_META[plan] ?? DASH_TIER_META.Topper;
     }
     function todayKey() {
-        /* UTC date is fine for the design-phase sample; production keys
-           serving days per user timezone on the server. */
-        return new Date().toISOString().slice(0, 10);
+        /* IST serving day — matches serve_next_question()'s day boundary
+           (en-CA renders YYYY-MM-DD). */
+        return new Date().toLocaleDateString("en-CA", {
+            timeZone: "Asia/Kolkata",
+        });
     }
     function readServed() {
         const meta = tierMeta();
@@ -5632,6 +5659,45 @@ function initDashboardAttempt() {
             scrollToQuestion();
             return true;
         }
+        /* Signed in: server-side serving (advisory-locked RPC resumes or
+           mints exactly one pending across devices). Falls back to the
+           local mint below when the RPC is unreachable/unapplied. */
+        if (syncUserId) {
+            void serveViaServer();
+            return true;
+        }
+        return serveNextLocal();
+    }
+    async function serveViaServer() {
+        const res = await vsAuthRpc("serve_next_question", {});
+        const status = typeof res?.["status"] === "string" ? res["status"] : null;
+        if (!res || !status) {
+            serveNextLocal();
+            return;
+        }
+        if (status === "quota_exceeded") {
+            renderQuotaReached(current);
+            scrollToQuestion();
+            return;
+        }
+        if (status === "pool_exhausted") {
+            const meta = tierMeta();
+            renderUnavailable(current, meta.quotaPeriod === "lifetime"
+                ? "Every question in your free trial set is attempted. Upgrade to Learner to continue daily practice."
+                : "Every question in today's set is attempted. New questions are served again tomorrow.");
+            scrollToQuestion();
+            return;
+        }
+        const idx = UUID_TO_INDEX.get(String(res["mcq_id"]));
+        if (idx === undefined) {
+            serveNextLocal();
+            return;
+        }
+        markServed(idx);
+        renderPair(idx);
+        scrollToQuestion();
+    }
+    function serveNextLocal() {
         const meta = tierMeta();
         const served = readServed();
         if (served.pairIndices.length >= meta.quotaTotal) {

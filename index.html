@@ -2132,6 +2132,31 @@ async function vsAuthSelectRows(table, select, order) {
     }
 }
 /**
+ * Call a Postgres RPC (jsonb-returning) with the signed-in session.
+ * Null on any failure/demo — callers fall back to local behaviour.
+ */
+async function vsAuthRpc(name, body) {
+    if (VS_DEMO_MODE)
+        return null;
+    const session = await vsAuthGetSession();
+    if (!session)
+        return null;
+    try {
+        const res = await fetch(`${VS_AUTH_URL}/rest/v1/rpc/${name}`, {
+            method: "POST",
+            headers: vsAuthHeaders(session.access_token),
+            body: JSON.stringify(body),
+        });
+        if (!res.ok)
+            return null;
+        const data = await res.json();
+        return vsAuthIsRecord(data) ? data : null;
+    }
+    catch {
+        return null;
+    }
+}
+/**
  * Sample one random username candidate (nothing stored server-side;
  * refreshing simply re-samples). Returns null on any failure.
  */
