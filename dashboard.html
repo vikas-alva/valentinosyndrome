@@ -6636,6 +6636,11 @@ function initHandlePicker(onChosen) {
        2026-12-26: no way to refresh/change the pick, and no confirmation
        of the assigned username on the password screen). */
     let choseThisSession = false;
+    /* After an explicit dismiss (Skip/×/completion), don't re-open on
+       every Home/Library entry in the same page load (owner feedback
+       2026-12-26: logo click appeared dead because the password step
+       re-popped over Home). It may reappear once on the next load. */
+    let dismissed = false;
     function formatHandle(p) {
         const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
         return `Dr.${cap(p.adjective)}${cap(p.noun)}_${p.number}_${p.storyLabel}`;
@@ -6675,6 +6680,7 @@ function initHandlePicker(onChosen) {
         pwdInput.value = "";
         pwdField.classList.remove("invalid");
         choseThisSession = false;
+        dismissed = true;
         showError("");
     }
     function showUsernameStep() {
@@ -6718,7 +6724,7 @@ function initHandlePicker(onChosen) {
         }
     }
     function maybeShow() {
-        if (!ensured || modal.classList.contains("open"))
+        if (!ensured || dismissed || modal.classList.contains("open"))
             return;
         const needUsername = !ensured.handle;
         if (!needUsername && !needsPassword())
