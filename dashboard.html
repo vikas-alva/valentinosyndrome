@@ -6809,7 +6809,7 @@ function dashLibReadHistory() {
 }
 /* Served-set reader (design phase): the attempt screen's served state
    in sessionStorage. Explorer (lifetime) keeps it across dates; paid
-   tiers key it by UTC date, mirroring readServed() in
+   tiers key it by IST date, mirroring readServed() in
    dashboard-attempt.ts. Production replaces this with served_questions. */
 function dashLibReadServedIndices() {
     try {
@@ -6826,7 +6826,10 @@ function dashLibReadServedIndices() {
         catch {
             tier = null;
         }
-        const today = new Date().toISOString().slice(0, 10);
+        /* IST serving day — must match todayKey() in dashboard-attempt.ts. */
+        const today = new Date().toLocaleDateString("en-CA", {
+            timeZone: "Asia/Kolkata",
+        });
         if (tier !== "Explorer" && r["date"] !== today)
             return [];
         const seen = new Set();
@@ -7372,7 +7375,10 @@ function initHandlePicker(onChosen) {
             const raw = JSON.parse(sessionStorage.getItem("vs.dashboard.served") ?? "null");
             if (raw && typeof raw === "object" && !Array.isArray(raw)) {
                 const r = raw;
-                const today = new Date().toISOString().slice(0, 10);
+                /* IST serving day — must match todayKey() in dashboard-attempt.ts. */
+                const today = new Date().toLocaleDateString("en-CA", {
+                    timeZone: "Asia/Kolkata",
+                });
                 if (Array.isArray(r["pairIndices"]) &&
                     (meta.quotaPeriod === "lifetime" || r["date"] === today)) {
                     servedIndices = [...new Set(r["pairIndices"])].filter((n) => typeof n === "number");
