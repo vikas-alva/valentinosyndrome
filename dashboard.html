@@ -1507,7 +1507,6 @@ ul{margin:0;padding:0;list-style:none;}
           <span class="err">Use at least 6 characters.</span>
         </div>
         <button type="submit" class="btn btn--primary btn--block btn--lg" id="submitBtn">Send magic link</button>
-        <button type="button" class="pwdalt" id="pwdToggle">Use a password instead</button>
         <button type="button" class="pwdalt" id="pwdForgot" hidden>Forgot password?</button>
       </form>
       <div class="or">or</div>
@@ -4258,7 +4257,6 @@ function initDashboardGate(onContinue) {
     const toastMsg = must("toastMsg");
     const pwdField = must("pwdField");
     const pwdInput = must("password");
-    const pwdToggle = must("pwdToggle");
     const pwdForgot = must("pwdForgot");
     const googleBtn = must("googleSignInBtn");
     const orEl = modal.querySelector(".or");
@@ -4290,9 +4288,8 @@ function initDashboardGate(onContinue) {
         googleBtn.hidden = reset;
         if (orEl)
             orEl.hidden = reset;
-        /* Re-login is password-first with no magic-link alternative
-           (owner 2026-12-27); magic links remain the sign-up default. */
-        pwdToggle.hidden = reset || mode === "login";
+        /* No mode toggle (owner 2026-12-27): sign-up is magic-link only
+           (password set in onboarding); re-login is password-first. */
         pwdForgot.hidden = reset || !(pwdMode && mode === "login");
         submitBtn.textContent = reset
             ? "Set new password"
@@ -4523,16 +4520,6 @@ function initDashboardGate(onContinue) {
             continueBtn.hidden = true;
             modalClose.focus();
         })();
-    });
-    pwdToggle.addEventListener("click", () => {
-        pwdMode = !pwdMode;
-        if (!pwdMode) {
-            pwdInput.value = "";
-            pwdField.classList.remove("invalid");
-        }
-        applyModeUI();
-        if (pwdMode)
-            pwdInput.focus();
     });
     pwdForgot.addEventListener("click", () => {
         const val = emailInput.value.trim();

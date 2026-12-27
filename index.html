@@ -1637,7 +1637,6 @@ html.no-staging .qcard.is-revealed{animation:none;}
           <span class="err">Use at least 6 characters.</span>
         </div>
         <button type="submit" class="btn btn--primary btn--block btn--lg" id="submitBtn">Send magic link</button>
-        <button type="button" class="pwdalt" id="pwdToggle">Use a password instead</button>
         <button type="button" class="pwdalt" id="pwdForgot" hidden>Forgot password?</button>
       </form>
       <div class="or">or</div>
@@ -3387,7 +3386,6 @@ function initModal() {
     const toastMsg = must("toastMsg");
     const pwdField = must("pwdField");
     const pwdInput = must("password");
-    const pwdToggle = must("pwdToggle");
     const pwdForgot = must("pwdForgot");
     let timerHandle = null;
     let toastHandle = null;
@@ -3415,10 +3413,9 @@ function initModal() {
                 ? "Sign in with password"
                 : "Create account with password"
             : "Send magic link";
-        pwdToggle.textContent = pwdMode ? "Use a magic link instead" : "Use a password instead";
-        /* Re-login is password-first with no magic-link alternative
-           (owner 2026-12-27); magic links remain the sign-up default. */
-        pwdToggle.hidden = loginMode;
+        /* No mode toggle (owner 2026-12-27): sign-up is magic-link only
+           (password is set in onboarding after the link sign-in); re-login
+           is password-first with no magic-link alternative. */
         pwdForgot.hidden = !(pwdMode && loginMode);
         pwdInput.autocomplete = loginMode ? "current-password" : "new-password";
     }
@@ -3603,16 +3600,6 @@ function initModal() {
             showToast(`Magic link sent to ${val}`);
             startTimer(60);
         })();
-    });
-    pwdToggle.addEventListener("click", () => {
-        pwdMode = !pwdMode;
-        if (!pwdMode) {
-            pwdInput.value = "";
-            pwdField.classList.remove("invalid");
-        }
-        applyModeUI();
-        if (pwdMode)
-            pwdInput.focus();
     });
     /* Forgot password (login + password mode): reset email lands on the
        dashboard, where the recovery session opens the set-new-password
