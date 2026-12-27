@@ -1642,6 +1642,7 @@ html.no-staging .qcard.is-revealed{animation:none;}
       <div class="or">or</div>
       <button class="btn btn--secondary btn--block" type="button" id="googleBtn">Continue with Google</button>
       <p class="legal">By continuing you agree to the <a href="legal.html#terms">Terms</a> and <a href="legal.html#privacy">Privacy Policy</a>.</p>
+      <button type="button" class="pwdalt" id="modalSwitchMode">Already have an account? Log in</button>
     </div>
 
     <div class="sent" id="sentState">
@@ -3387,6 +3388,7 @@ function initModal() {
     const pwdField = must("pwdField");
     const pwdInput = must("password");
     const pwdForgot = must("pwdForgot");
+    const switchModeBtn = must("modalSwitchMode");
     let timerHandle = null;
     let toastHandle = null;
     let lastFocus = null;
@@ -3417,6 +3419,11 @@ function initModal() {
            (password is set in onboarding after the link sign-in); re-login
            is password-first with no magic-link alternative. */
         pwdForgot.hidden = !(pwdMode && loginMode);
+        /* In-card mode switch (owner 2026-12-27): returning users who
+           landed on sign-up reach password login without closing the card. */
+        switchModeBtn.textContent = loginMode
+            ? "New here? Create a free account"
+            : "Already have an account? Log in";
         pwdInput.autocomplete = loginMode ? "current-password" : "new-password";
     }
     function showToast(msg) {
@@ -3600,6 +3607,9 @@ function initModal() {
             showToast(`Magic link sent to ${val}`);
             startTimer(60);
         })();
+    });
+    switchModeBtn.addEventListener("click", () => {
+        openModal(!loginMode);
     });
     /* Forgot password (login + password mode): reset email lands on the
        dashboard, where the recovery session opens the set-new-password
