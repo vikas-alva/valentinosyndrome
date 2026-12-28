@@ -4661,6 +4661,43 @@ const DASH_SERVED_KEY = "vs.dashboard.served";
 /* Shuffled serving queue (owner request 2026-12-26): media and text
    MCQs interleaved evenly so neither kind arrives as one clump. */
 const QUEUE_KEY = "vs.dashboard.queue";
+/* Metrics epoch (owner 2026-12-28): MCQs were rewritten/rebalanced, so
+   all users' metrics reset. On first load after this change, browsers
+   drop cached served/attempt/sync state (server rows wiped separately)
+   instead of re-uploading stale history via harvest. Bump the value to
+   force another global reset. */
+const METRICS_EPOCH_KEY = "vs.metrics.epoch";
+const METRICS_EPOCH = "2026-12-28-reset1";
+function resetStaleMetrics() {
+    try {
+        if (localStorage.getItem(METRICS_EPOCH_KEY) === METRICS_EPOCH)
+            return;
+        for (const k of [
+            DASH_ATTEMPT_KEY,
+            DASH_HISTORY_KEY,
+            DASH_SERVED_KEY,
+            QUEUE_KEY,
+            DASH_WEAK_KEY,
+            DASH_ANSWER_KEY_LEGACY,
+            "vs.dashboard.tier",
+        ]) {
+            try {
+                sessionStorage.removeItem(k);
+            }
+            catch { /* ignore */ }
+        }
+        for (const k of ["vs.sync.queue", "vs.sync.done"]) {
+            try {
+                localStorage.removeItem(k);
+            }
+            catch { /* ignore */ }
+        }
+        localStorage.setItem(METRICS_EPOCH_KEY, METRICS_EPOCH);
+    }
+    catch {
+        /* storage unavailable: local state simply persists */
+    }
+}
 const DASH_WEAK_KEY = "vs.dashboard.weak";
 /* Pre-generalisation pick storage, migrated on first init below. */
 const DASH_ANSWER_KEY_LEGACY = "vs.dashboard.answer";
@@ -4755,6 +4792,7 @@ function isKey(value) {
     return value !== null && KEYS.indexOf(value) !== -1;
 }
 function initDashboardAttempt() {
+    resetStaleMetrics();
     const qhint = must("qhint");
     const qoptions = must("qoptions");
     const questionPanel = must("questionPanel");
