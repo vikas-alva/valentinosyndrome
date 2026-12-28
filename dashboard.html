@@ -768,7 +768,7 @@ ul{margin:0;padding:0;list-style:none;}
 }
 .modal__close:hover{background:var(--bg-section);color:var(--text-primary);}
 .modal__card h3{font-size:24px;margin-bottom:8px;}
-#welcomeHandle{margin:0 0 8px;font-size:16px;font-weight:600;color:var(--crimson);overflow-wrap:anywhere;}
+#welcomeHandle{margin:0 0 8px;font-size:16px;font-weight:600;color:var(--crimson);white-space:nowrap;}
 .modal__card > div > p{font-size:15px;color:var(--text-secondary);margin-bottom:22px;}
 .field{position:relative;margin-bottom:14px;}
 .field label{
@@ -7497,6 +7497,17 @@ function initHandlePicker(onChosen) {
         must("welcomeContinue").hidden = pending === 0;
         modal.classList.add("open");
         document.body.style.overflow = "hidden";
+        /* Shrink-to-fit (owner 2026-12-28): the handle never wraps — if an
+           extremely long username exceeds the card, only its font size
+           reduces (stepwise, floor 10px) until it fits on one line. */
+        if (handle) {
+            let size = 16;
+            handleEl.style.fontSize = "16px";
+            while (handleEl.scrollWidth > handleEl.clientWidth && size > 10) {
+                size -= 0.5;
+                handleEl.style.fontSize = `${size}px`;
+            }
+        }
     }
     function hideWelcomeCard() {
         must("welcomeModal").classList.remove("open");
