@@ -2341,7 +2341,7 @@ const PAIRS = [
         keyFindings: [
             "Long needle-like urea crystals with peach/teal birefringence under polarized light",
             "Crystals cluster in rosettes against a pink ground",
-            "No cellular structures \u2014 a pure crystallised compound preparation",
+            "No cellular structures, a pure crystallised compound preparation",
         ],
         finding: "Polarized-light urea crystals (transparent crystals colourised by polarizing filters)",
         media: { type: "image", src: "media/urea-crystals/urea.jpg" },
@@ -2387,7 +2387,7 @@ const PAIRS = [
         keyFindings: [
             "Plate-like crystals radiating as a flower/star under polarized light",
             "Iridescent blue-violet birefringence across the crystal petals",
-            "No cellular structures \u2014 a pure drug-crystal preparation",
+            "No cellular structures, a pure drug-crystal preparation",
         ],
         finding: "Polarized-light micrograph of aspirin (acetylsalicylic acid) crystals in a flower/star pattern",
         media: { type: "image", src: "media/pharmacology-aspirin/aspirin.jpg" },
@@ -2439,7 +2439,7 @@ const PAIRS = [
             "Acid-resistant siliceous exoskeleton (SiO2) that survives tissue digestion",
             "Species profile must match the suspected drowning-site water",
         ],
-        finding: "Centric diatom (transmission electron micrograph) \u2014 acid-resistant silica frustule",
+        finding: "Centric diatom (transmission electron micrograph), acid-resistant silica frustule",
         media: { type: "image", src: "media/diatom/diatom.jpg" },
         alt: "Transmission electron micrograph of a radially symmetric centric diatom with a blue patterned silica frustule on a white background",
         pos: "50% 50%",
@@ -2502,7 +2502,7 @@ const PAIRS = [
         mediaKind: "clinical_photo",
         keyFindings: [
             "Opened gallbladder containing numerous hard, black, faceted stones",
-            "Stones are small, dark and irregular \u2014 not single large yellow cholesterol stones",
+            "Stones are small, dark and irregular, not single large yellow cholesterol stones",
             "Gallbladder wall is intact around the packed calculi",
         ],
         finding: "Opened gallbladder containing numerous black pigment gallstones",
@@ -2546,7 +2546,7 @@ const PAIRS = [
         mediaKind: "xray",
         keyFindings: [
             "Widened distal radial and ulnar metaphyses with cupping, fraying and splaying",
-            "Rachitic rosary equivalent at the wrist \u2014 unmineralised osteoid at the growth plate",
+            "Rachitic rosary equivalent at the wrist, unmineralised osteoid at the growth plate",
             "Generalised osteopenia of the carpal and metacarpal bones",
         ],
         finding: "Wrist radiograph showing metaphyseal cupping, fraying and splaying of rickets",
@@ -2847,7 +2847,7 @@ function pickFromDeck() {
     /* Eligibility transition (first render after the video-free phase):
        move the not-yet-seen video pairs to the front of the remaining
        deck once, so they surface within a few refreshes. Membership in
-       `seen` \u2014 not deck presence \u2014 is the memory, so a shown video
+       `seen`, not deck presence, is the memory, so a shown video
        is never reinserted within the same cycle. */
     if (renders === HERO_VIDEO_AFTER_RENDERS + 1) {
         const upcoming = deck.filter((i) => !seen.includes(i));
@@ -3163,8 +3163,8 @@ function initHero(openModal) {
         if (!signedIn)
             cta.disabled = false;
         qhint.textContent = signedIn
-            ? "Answer saved \u2014 open your Dashboard to continue."
-            : "Answer saved \u2014 continue to the explanation.";
+            ? "Answer saved, open your Dashboard to continue."
+            : "Answer saved, continue to the explanation.";
         pauseHeroMedia();
     });
     cta.addEventListener("click", () => {
