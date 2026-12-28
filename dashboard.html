@@ -3285,15 +3285,15 @@ const TRIAL_MCQS = [
     /* ---------------- General Medicine (+5) ---------------- */
     {
         id: "trial-gm-01", subjectCode: "GENERAL_MEDICINE", dept: "General Medicine",
-        topic: "Heart Failure", concept: "HFrEF guideline therapy", diff: 2,
+        topic: "Heart Failure", concept: "HFrEF guideline therapy", diff: 3,
         format: "single_best_answer", cognitiveTask: "management",
-        stem: "A 64-year-old man with ischaemic cardiomyopathy has an ejection fraction of 32%, NYHA class III symptoms despite an ACE inhibitor and bisoprolol, and potassium 4.6 mmol/L with eGFR 48. Which addition most reduces mortality in HFrEF?",
+        stem: "A 64-year-old man with ischaemic cardiomyopathy has an ejection fraction of 32% and NYHA class III symptoms despite an ACE inhibitor, bisoprolol, and a recently started SGLT2 inhibitor. Potassium is 4.6 mmol/L, eGFR is 48 mL/min/1.73 m², he has no history of hyperkalaemia or spironolactone intolerance, and he is in sinus rhythm. Which addition most reduces mortality in HFrEF?",
         options: ["Furosemide uptitration", "Spironolactone", "Digoxin", "Verapamil"],
         answer: "B",
         debrief: {
             answer: "B", verdictNote: "Mineralocorticoid receptor antagonists (spironolactone/eplerenone) reduce mortality in HFrEF with EF ≤35% and NYHA III–IV symptoms — on top of ACEi/ARNI and beta-blockade.",
             verdictWrong: "Digoxin reduces hospitalisation, not mortality; diuretics relieve congestion without survival benefit; verapamil is harmful in HFrEF.",
-            reasoning: "Aldosterone blockade prevents adverse remodelling and fibrosis. RALES showed a ~30% mortality reduction with spironolactone in severe HFrEF. Digoxin (DIG trial) is mortality-neutral. Calcium-channel blockers like verapamil have negative inotropy and worsen HFrEF.",
+            reasoning: "Mineralocorticoid receptor antagonists reduce mortality in HFrEF with EF ≤35% and NYHA III–IV symptoms on top of renin–angiotensin blockade, beta-blockade and SGLT2 inhibition; potassium 4.6 and eGFR 48 permit safe initiation with monitoring. Digoxin is mortality-neutral, diuretics do not prolong survival, and verapamil is harmful.",
             ddx: [
                 { key: "B", label: "Spironolactone", tier: "correct", reasoning: "MRA on top of ACEi + beta-blocker reduces mortality in EF ≤35%, NYHA III–IV." },
                 { key: "C", label: "Digoxin", tier: "secondary", reasoning: "Reduces HF hospitalisation but not mortality (DIG trial).", trapType: "anchoring", temptation: "Digoxin feels like a 'heart failure drug' so it is picked without the mortality evidence." },
@@ -3305,15 +3305,15 @@ const TRIAL_MCQS = [
     },
     {
         id: "trial-gm-02", subjectCode: "GENERAL_MEDICINE", dept: "General Medicine",
-        topic: "Stroke", concept: "Acute ischaemic stroke thrombolysis window", diff: 2,
+        topic: "Stroke", concept: "Acute ischaemic stroke thrombolysis window", diff: 3,
         format: "single_best_answer", cognitiveTask: "management",
-        stem: "A 71-year-old woman arrives 100 minutes after sudden right-sided weakness and expressive aphasia. CT head shows no haemorrhage and no established infarct; blood pressure is 172/94 mmHg, glucose normal, and she takes no anticoagulant. The most appropriate acute treatment is:",
+        stem: "A 71-year-old woman is brought 100 minutes after sudden right-sided weakness and expressive aphasia; last-known-well time is confirmed. CT head shows no haemorrhage and no established infarct. Blood pressure is 172/94 mmHg, glucose is normal, she takes no anticoagulant, and there has been no recent surgery or bleeding. NIHSS is 16. The most appropriate acute treatment is:",
         options: ["Intravenous heparin infusion", "Urgent carotid endarterectomy", "Dual antiplatelet therapy alone and observation", "Intravenous thrombolysis (alteplase/tenecteplase) after BP control"],
         answer: "D",
         debrief: {
             answer: "D", verdictNote: "Within 4.5 hours, with haemorrhage excluded and BP <185/110, IV thrombolysis is the reperfusion treatment of choice for disabling ischaemic stroke.",
             verdictWrong: "Endarterectomy is secondary prevention days later; antiplatelets alone forgo reperfusion; heparin does not lyse thrombus and adds bleeding risk.",
-            reasoning: "Time is brain: every minute costs neurons. Eligibility needs onset <4.5h, disabling deficit, no haemorrhage on CT, BP controlled below 185/110, and no anticoagulant use. Thrombolysis improves functional outcome despite symptomatic haemorrhage risk (~6%). Large-vessel occlusion additionally needs thrombectomy evaluation.",
+            reasoning: "Within 4.5 hours, with haemorrhage excluded on CT, a disabling deficit, glucose normal and no anticoagulant use, IV thrombolysis is indicated once BP is lowered below 185/110 mmHg. Endarterectomy is delayed secondary prevention, heparin does not lyse thrombus, and antiplatelets alone forgo reperfusion.",
             ddx: [
                 { key: "D", label: "Intravenous thrombolysis (alteplase/tenecteplase) after BP control", tier: "correct", reasoning: "Within window, haemorrhage excluded, BP above threshold must be lowered first — then lyse." },
                 { key: "B", label: "Urgent carotid endarterectomy", tier: "fatal", reasoning: "Surgery in the hyperacute phase is harmful; endarterectomy is delayed secondary prevention for symptomatic stenosis.", trapType: "premature_closure", temptation: "A blocked artery found on imaging triggers a surgical reflex in the wrong time window." },
@@ -3325,15 +3325,15 @@ const TRIAL_MCQS = [
     },
     {
         id: "trial-gm-03", subjectCode: "GENERAL_MEDICINE", dept: "General Medicine",
-        topic: "Hypertension", concept: "Resistant hypertension workup", diff: 2,
+        topic: "Hypertension", concept: "Resistant hypertension workup", diff: 3,
         format: "single_best_answer", cognitiveTask: "investigation_choice",
-        stem: "A 52-year-old man remains hypertensive (168/102 mmHg) despite adherent therapy with amlodipine, losartan and chlorthalidone at full doses. Potassium is 3.4 mmol/L. Which investigation most directly targets a common secondary cause suggested by his hypokalaemia?",
+        stem: "A 52-year-old man remains hypertensive (168/102 mmHg) despite adherent therapy with amlodipine, losartan, and chlorthalidone at full doses. Potassium is 3.4 mmol/L despite an oral potassium supplement, and testing is planned after correcting potassium and accounting for diuretic and ARB effects on renin. Which investigation most directly targets a common secondary cause suggested by his hypokalaemia?",
         options: ["Sleep study", "Plasma aldosterone–renin ratio", "Urinary metanephrines", "Renal ultrasound with Doppler"],
         answer: "B",
         debrief: {
             answer: "B", verdictNote: "Resistant hypertension with spontaneous hypokalaemia is primary aldosteronism until proven otherwise — screen with the aldosterone–renin ratio before adding a fourth agent.",
             verdictWrong: "Sleep apnoea is common but not suggested by hypokalaemia; metanephrines screen for phaeochromocytoma (paroxysmal symptoms); renal Doppler targets renovascular disease.",
-            reasoning: "Primary aldosteronism is present in a substantial minority of resistant hypertension and causes sodium retention with potassium wasting. An elevated aldosterone with suppressed renin (high ARR) is the screening test, confirming subtype imaging follows. OSA screening matters too, but the electrolyte clue points aldosterone-first.",
+            reasoning: "Resistant hypertension with spontaneous hypokalaemia despite supplementation points to primary aldosteronism; the aldosterone–renin ratio is the screening test (interpreted after potassium correction and considering interfering drugs). Sleep study, metanephrines, and renal Doppler target other secondary causes not suggested by the electrolyte pattern.",
             ddx: [
                 { key: "B", label: "Plasma aldosterone–renin ratio", tier: "correct", reasoning: "Resistant hypertension + hypokalaemia = screen for primary aldosteronism first." },
                 { key: "A", label: "Sleep study", tier: "secondary", reasoning: "OSA is a common resistant-hypertension contributor but explains no hypokalaemia.", trapType: "anchoring", temptation: "OSA is the most taught resistant-hypertension cause, so it is picked without using the potassium." },
@@ -3392,15 +3392,15 @@ const TRIAL_MCQS = [
     /* ---------------- General Surgery (+4) ---------------- */
     {
         id: "trial-gs-01", subjectCode: "GENERAL_SURGERY", dept: "General Surgery",
-        topic: "Trauma", concept: "FAST examination in trauma", diff: 1,
+        topic: "Trauma", concept: "FAST examination in trauma", diff: 2,
         format: "single_best_answer", cognitiveTask: "investigation_choice",
-        stem: "A 26-year-old man arrives haemodynamically unstable after a road traffic accident, with abdominal distension and a positive FAST examination showing free fluid in Morison's pouch. The next step is:",
+        stem: "A 26-year-old man arrives haemodynamically unstable after a road traffic accident. His airway is secured, a pelvic binder is applied, tranexamic acid is given, and blood transfusion is started. Examination shows abdominal distension, and FAST examination remains positive for free fluid in Morison's pouch with BP 76/44 mmHg. The next step is:",
         options: ["CT abdomen with contrast", "Serial examination for 24 hours", "Diagnostic laparoscopy", "Immediate exploratory laparotomy"],
         answer: "D",
         debrief: {
             answer: "D", verdictNote: "An unstable trauma patient with a positive FAST has bleeding that needs the operating theatre, not the scanner \\u2014 laparotomy is the resuscitation.",
             verdictWrong: "CT requires a stable patient who can lie flat safely; laparoscopy undervalues injury assessment in instability; observation forfeits the golden hour.",
-            reasoning: "FAST detects free intraperitoneal fluid (blood until proven otherwise) at the bedside. Haemodynamic instability plus positive FAST = immediate laparotomy for haemorrhage control. Stable patients go to CT to grade solid-organ injury for non-operative management.",
+            reasoning: "An unstable trauma patient with a positive FAST has intraperitoneal haemorrhage requiring immediate exploratory laparotomy for source control. CT is unsafe in instability, laparoscopy under-assesses injury, and observation forfeits the window for haemorrhage control.",
             ddx: [
                 { key: "D", label: "Immediate exploratory laparotomy", tier: "correct", reasoning: "Unstable + FAST-positive = operative haemorrhage control without delay." },
                 { key: "A", label: "CT abdomen with contrast", tier: "fatal", reasoning: "Scanning an unstable patient risks arrest in the scanner and delays source control.", trapType: "premature_closure", temptation: "CT feels like the complete-assessment default from elective practice." },
@@ -3412,15 +3412,15 @@ const TRIAL_MCQS = [
     },
     {
         id: "trial-gs-02", subjectCode: "GENERAL_SURGERY", dept: "General Surgery",
-        topic: "Shock", concept: "Haemorrhagic shock classes", diff: 2,
+        topic: "Shock", concept: "Haemorrhagic shock classes", diff: 3,
         format: "single_best_answer", cognitiveTask: "interpretation",
-        stem: "A 70 kg adult after blunt trauma has pulse 128/min, BP 86/54 mmHg, respiratory rate 26/min, anxiety and confusion, with urine output 10 mL in the last hour. Estimated blood loss is about 1.6 litres. This is haemorrhagic shock class:",
+        stem: "A 70 kg adult after blunt trauma has pulse 128/min, BP 86/54 mmHg, respiratory rate 26/min, anxiety and confusion, and urine output of 10 mL in the last hour. Venous lactate is 4.2 mmol/L with a base deficit of −6. Estimated blood loss is about 1.6 litres. This is haemorrhagic shock class:",
         options: ["Class II", "Class III", "Class IV", "Class I"],
         answer: "B",
         debrief: {
             answer: "B", verdictNote: "Tachycardia >120, hypotension, tachypnoea, confusion and oliguria with ~1500 mL loss (30\u201340% volume) is Class III haemorrhage — transfusion territory, not just crystalloid.",
             verdictWrong: "Class I/II preserve BP (II max pulse ~120, systolic maintained); Class IV (>40%, >2000 mL) adds negligible urine output and profound depression.",
-            reasoning: "ATLS classes by volume lost: I <15% (minimal signs), II 15\u201330% (tachycardic, BP maintained, anxious), III 30\u201340% (hypotensive, confused, oliguric \\u2014 blood required), IV >40% (negligible urine, lethargic). 1.6 L in a 70 kg adult (~5 L volume) is ~32% \\u2014 squarely Class III.",
+            reasoning: "Pulse >120, hypotension, confusion, oliguria, raised lactate/base deficit and ~30–40% volume loss (≈1.6 L in a 70 kg adult) define Class III haemorrhage requiring blood transfusion. Class II maintains systolic BP; Class IV exceeds 40% loss with negligible urine output.",
             ddx: [
                 { key: "D", label: "Class I", tier: "fatal", reasoning: "Class I has minimal vital-sign change; a pulse of 128 with hypotension and confusion excludes it.", trapType: "premature_closure", temptation: "Shock classes are guessed by vibe instead of ATLS thresholds." },
                 { key: "A", label: "Class II", tier: "secondary", reasoning: "Class II is tachycardic but maintains systolic BP and mentation \\u2014 this patient is hypotensive and confused.", trapType: "anchoring", temptation: "Class II is the familiar 'compensated' category and gets picked despite frank hypotension." },
@@ -3432,9 +3432,9 @@ const TRIAL_MCQS = [
     },
     {
         id: "trial-gs-03", subjectCode: "GENERAL_SURGERY", dept: "General Surgery",
-        topic: "Burns", concept: "Burns resuscitation (Parkland)", diff: 2,
+        topic: "Burns", concept: "Burns resuscitation (Parkland)", diff: 3,
         format: "single_best_answer", cognitiveTask: "calculation", calculationKind: "score",
-        stem: "A 70 kg adult has burns covering 30% total body surface area. Using the Parkland formula, the calculated crystalloid requirement for the first 24 hours (starting from time of burn) is:",
+        stem: "A 70 kg adult arrives three hours after sustaining mixed partial- and full-thickness burns covering 30% total body surface area, having received no fluids en route. There is no inhalation injury. Using the Parkland formula, the calculated crystalloid requirement for the first 24 hours starting from the time of burn is:",
         options: ["12.6 litres", "2.1 litres", "4.2 litres", "8.4 litres"],
         answer: "D",
         derivedParameters: [
@@ -3445,7 +3445,7 @@ const TRIAL_MCQS = [
         debrief: {
             answer: "D", verdictNote: "Parkland: 4 mL lactated Ringer's \u00d7 weight (kg) \u00d7 %TBSA = 4 \u00d7 70 \u00d7 30 = 8400 mL in 24 hours, half (4.2 L) in the first 8 hours from the time of burn.",
             verdictWrong: "2.1 L uses the 2 mL variant with halving error; 4.2 L is only the first-8-hours portion; 12.6 L double-counts the formula.",
-            reasoning: "Parkland resuscitation = 4 mL/kg/%TBSA crystalloid in 24 h (some centres use 3 mL; the stem's 4 mL standard applies). Half is given in the first 8 hours measured from the burn, not from arrival. Titrate thereafter to urine output 0.5 mL/kg/h in adults \\u2014 the formula starts, physiology guides.",
+            reasoning: "Parkland: 4 mL × 70 kg × 30% = 8,400 mL over 24 hours from the time of burn (half in the first 8 hours; the pre-arrival delay counts against the first half). Inhalation injury would increase needs but is absent here.",
             ddx: [
                 { key: "B", label: "2.1 litres", tier: "secondary", reasoning: "Quarter of the calculated volume \\u2014 typically from mixing the 2 vs 4 mL variants with halving.", trapType: "anchoring", temptation: "Modified Brooke/Karamanlidis variants blur the coefficient." },
                 { key: "C", label: "4.2 litres", tier: "secondary", reasoning: "That is the first-8-hours half, a classic half-formula trap.", trapType: "near_miss_anatomy", temptation: "A correct intermediate number is offered as the 24-hour answer." },
@@ -3457,15 +3457,15 @@ const TRIAL_MCQS = [
     },
     {
         id: "trial-gs-04", subjectCode: "GENERAL_SURGERY", dept: "General Surgery",
-        topic: "Preoperative and Postoperative Care", concept: "Postoperative oliguria", diff: 2,
+        topic: "Preoperative and Postoperative Care", concept: "Postoperative oliguria", diff: 3,
         format: "single_best_answer", cognitiveTask: "management",
-        stem: "Six hours after major abdominal surgery, a 66-year-old man has passed 15 mL urine in the last 3 hours. He is warm, BP 118/72, pulse 96, JVP not raised, mucous membranes dry, drain losses minimal. The most likely cause and first action are:",
+        stem: "Six hours after major abdominal surgery, a 66-year-old man has passed 15 mL of urine in the last three hours. He is warm peripherally with BP 118/72, pulse 96, flat neck veins, and dry mucous membranes. Drain losses are minimal, the bladder is not palpable, and he has recently started an NSAID for analgesia. The most likely cause and first action are:",
         options: ["Urinary obstruction \\u2014 immediate nephrostomy", "Prerenal hypovolaemia \\u2014 give a fluid challenge and reassess", "Acute tubular necrosis \\u2014 start dialysis", "Heart failure \\u2014 stop all fluids"],
         answer: "B",
         debrief: {
             answer: "B", verdictNote: "Early postoperative oliguria with dry mucosa and borderline tachycardia is prerenal until proven otherwise \\u2014 a fluid challenge is both diagnostic and therapeutic.",
             verdictWrong: "ATN follows prolonged ischaemia and will not respond to fluids, but at 6 hours with hypovolaemic signs it is not the first assumption; obstruction needs a bladder scan/catheter check, not nephrostomy; JVP is not raised against failure.",
-            reasoning: "Postoperative oliguria is most often prerenal (third-space losses, poor intake, blood loss) or a blocked catheter \\u2014 check the catheter drains, scan the bladder, and give a fluid bolus with reassessment. ATN declares itself later with muddy brown casts and failure to respond; obstruction shows a palpable bladder. Treat reversible prerenal physiology first.",
+            reasoning: "Dry mucosa, flat JVP, warm peripheries with preserved BP, minimal drain losses, non-palpable bladder and recent NSAID use point to prerenal hypovolaemia with reduced renal perfusion; a fluid challenge and reassessment (with NSAID review) come first. ATN, obstruction, and heart failure do not fit the examination.",
             ddx: [
                 { key: "B", label: "Prerenal hypovolaemia \\u2014 give a fluid challenge and reassess", tier: "correct", reasoning: "Dry mucosa, tachycardia, early timing \\u2014 restore perfusion and watch urine respond." },
                 { key: "C", label: "Acute tubular necrosis \\u2014 start dialysis", tier: "fatal", reasoning: "ATN is established tubular injury after prolonged ischaemia; dialysing a prerenal kidney at 6 hours harms and misses the reversible cause.", trapType: "premature_closure", temptation: "Oliguria equals renal failure equals dialysis \\u2014 skipping the prerenal step." },
@@ -3518,15 +3518,15 @@ const TRIAL_MCQS = [
     },
     {
         id: "trial-path-03", subjectCode: "PATHOLOGY", dept: "Pathology",
-        topic: "Haematology", concept: "Megakaryocytes in myelofibrosis (teardrop cells)", diff: 2,
+        topic: "Haematology", concept: "Megakaryocytes in myelofibrosis (teardrop cells)", diff: 3,
         format: "single_best_answer", cognitiveTask: "interpretation",
-        stem: "A 68-year-old man presents with several months of fatigue, early satiety, and unintentional weight loss. Examination shows a markedly enlarged spleen. His blood picture is leukoerythroblastic, and the peripheral smear shows abundant teardrop-shaped red cells. Bone marrow examination shows hypercellularity with megakaryocyte hyperplasia and reticulin fibrosis. The diagnosis is:",
+        stem: "A 68-year-old man presents with several months of fatigue, early satiety, and unintentional weight loss. Examination shows a markedly enlarged spleen. His blood picture is leukoerythroblastic, and the peripheral smear shows abundant teardrop-shaped red cells. Bone marrow shows hypercellularity with megakaryocyte hyperplasia and reticulin fibrosis; JAK2 V617F is positive and BCR-ABL is negative, with no preceding polycythaemia or thrombocythaemia. The diagnosis is:",
         options: ["Chronic myeloid leukaemia", "Thalassaemia major", "Primary myelofibrosis", "Iron deficiency anaemia"],
         answer: "C",
         debrief: {
             answer: "C", verdictNote: "Teardrop dacrocytes squeezed through fibrotic marrow, megakaryocyte hyperplasia and reticulin fibrosis with splenomegaly is primary myelofibrosis.",
             verdictWrong: "CML shows leukocytosis with basophilia without dacrocytes/fibrosis; iron deficiency gives pencil cells; thalassaemia gives target cells and HbF predominance.",
-            reasoning: "In primary myelofibrosis, clonal megakaryocyte proliferation drives reticulin/collagen fibrosis that strangles the marrow space. Red cells squeezed through fibrotic sinusoids become teardrop cells; haematopoiesis shifts extramedullary (spleen), producing the leukoerythroblastic picture with nucleated reds and immature whites.",
+            reasoning: "Teardrop cells, leukoerythroblastosis, massive splenomegaly, megakaryocyte hyperplasia with reticulin fibrosis, and JAK2 positivity without BCR-ABL define primary myelofibrosis. CML would be BCR-ABL positive without this marrow fibrosis pattern.",
             ddx: [
                 { key: "C", label: "Primary myelofibrosis", tier: "correct", reasoning: "Dacrocytes + megakaryocyte hyperplasia + reticulin fibrosis + splenomegaly = myelofibrosis." },
                 { key: "A", label: "Chronic myeloid leukaemia", tier: "secondary", reasoning: "CML gives marked leukocytosis with basophilia and BCR-ABL; dacrocytes and marrow fibrosis are not its signature.", trapType: "anchoring", temptation: "Splenomegaly plus high counts defaults to CML, the famous myeloproliferative name." },
@@ -3538,15 +3538,15 @@ const TRIAL_MCQS = [
     },
     {
         id: "trial-path-04", subjectCode: "PATHOLOGY", dept: "Pathology",
-        topic: "Neoplasia", concept: "Tumour suppressor genes (VHL/RB1/APC)", diff: 1,
+        topic: "Neoplasia", concept: "Tumour suppressor genes (VHL/RB1/APC)", diff: 3,
         format: "single_best_answer", cognitiveTask: "recall",
-        stem: "A renal tumour shows clear-cell morphology with loss of heterozygosity at chromosome 3p. The tumour suppressor gene most likely lost is:",
+        stem: "A 38-year-old man presents with a clear-cell renal cell carcinoma. His history includes a cerebellar haemangioblastoma resected at age 30 and a phaeochromocytoma treated at age 35. His father died of renal cell carcinoma at 45. Loss of function of which tumour suppressor gene on chromosome 3p underlies this family?",
         options: ["RB1", "WT1", "VHL", "APC"],
         answer: "C",
         debrief: {
-            answer: "C", verdictNote: "VHL loss on 3p25 stabilises HIF, driving VEGF-rich clear-cell RCC — the defining event of sporadic and von Hippel–Lindau-associated clear-cell tumours.",
+            answer: "C", verdictNote: "Clear-cell RCC with cerebellar haemangioblastoma and phaeochromocytoma in a father–son pattern is von Hippel–Lindau disease: germline loss of the VHL tumour suppressor on 3p predisposes to clear-cell RCC, haemangioblastomas, phaeochromocytoma, and renal/pancreatic cysts.",
             verdictWrong: "WT1 loss drives Wilms tumour, RB1 loss retinoblastoma, and APC loss colorectal polyposis/cancer — none produces adult clear-cell renal histology.",
-            reasoning: "Loss of the VHL tumour suppressor prevents HIF degradation; accumulated HIF transcribes VEGF and glycolytic genes, producing the delicate vascular network and glycogen/lipid-clear cytoplasm of clear-cell RCC. WT1 (11p13) \\u2192 Wilms; RB1 (13q14) \\u2192 retinoblastoma; APC (5q21) \\u2192 familial adenomatous polyposis/colorectal cancer.",
+            reasoning: "Clear-cell RCC with cerebellar haemangioblastoma and phaeochromocytoma in a father–son pattern is von Hippel–Lindau disease: germline loss of the VHL tumour suppressor on 3p (with a somatic second hit in tumours) predisposes to clear-cell RCC, CNS/retinal haemangioblastomas, phaeochromocytoma, and renal/pancreatic cysts.",
             ddx: [
                 { key: "C", label: "VHL", tier: "correct", reasoning: "3p VHL loss \\u2192 HIF stabilisation \\u2192 VEGF-driven clear-cell RCC." },
                 { key: "B", label: "WT1", tier: "secondary", reasoning: "WT1 loss drives Wilms tumour, a childhood embryonal renal tumour \\u2014 not adult clear-cell histology.", trapType: "near_miss_anatomy", temptation: "Renal tumour plus tumour-suppressor reflex picks the paediatric renal gene." },
@@ -3559,20 +3559,20 @@ const TRIAL_MCQS = [
     /* ---------------- Community Medicine (+4, incl. 1 calculation primary) ---------------- */
     {
         id: "trial-psm-01-calc", subjectCode: "COMMUNITY_MEDICINE", dept: "Community Medicine",
-        topic: "Epidemiology", concept: "Sensitivity/specificity calculation", diff: 2,
+        topic: "Epidemiology", concept: "Sensitivity/specificity calculation", diff: 3,
         format: "single_best_answer", cognitiveTask: "calculation", calculationKind: "sensitivity_spec_ppv_npv",
         derivedParameters: [
             { parameter: "True positives", formula: null, value: 90, reference_range: null, interpretation: null, clinical_significance: "Sensitivity numerator" },
             { parameter: "False negatives", formula: null, value: 10, reference_range: null, interpretation: null, clinical_significance: "Missed cases" },
             { parameter: "Sensitivity", formula: "TP/(TP+FN)", value: "90%", reference_range: null, interpretation: "90/(90+10)", clinical_significance: "Test detects 90% of diseased" },
         ],
-        stem: "A screening test is applied to 1000 people in a community survey. Of the 100 people who truly have the disease (confirmed by gold standard), the test is positive in 90. Of the 900 without disease, it is correctly negative in 810. The sensitivity of the screening test is:",
+        stem: "A screening test is applied to 1,000 people in a community survey. The test is positive in 180 people overall. Gold-standard assessment shows 100 people truly have the disease, and 90 of those 100 test positive. The sensitivity of the screening test is:",
         options: ["50%", "81%", "90%", "52.6%"],
         answer: "C",
         debrief: {
             answer: "C", verdictNote: "Sensitivity = TP/(TP+FN) = 90/(90+10) = 90% \\u2014 the test catches 90% of people who truly have the disease.",
             verdictWrong: "81% is specificity (810/900); 50% mixes the denominators; 52.6% is the positive predictive value (90/171).",
-            reasoning: "Sensitivity answers 'of the diseased, how many test positive': TP 90 out of 100 diseased = 90%. Specificity uses the non-diseased denominator (810/900 = 90% here coincidentally \\u2014 watch it). PPV = TP/(TP+FP) = 90/(90+90) = 52.6%, prevalence-dependent.",
+            reasoning: "Sensitivity uses only the diseased denominator: true positives (90) divided by all truly diseased (100) = 90%. The 180 total positives include false positives and must not be used as the denominator.",
             ddx: [
                 { key: "C", label: "90%", tier: "correct", reasoning: "TP/(TP+FN) = 90/100 = 90%." },
                 { key: "B", label: "81%", tier: "secondary", reasoning: "810/1000 misreads specificity's denominator; specificity here is 810/900 = 90%, and 81% of the whole cohort is neither.", trapType: "anchoring", temptation: "810 is the biggest number in the stem, so it becomes the answer's numerator." },
@@ -3604,15 +3604,15 @@ const TRIAL_MCQS = [
     },
     {
         id: "trial-psm-03", subjectCode: "COMMUNITY_MEDICINE", dept: "Community Medicine",
-        topic: "Epidemiology", concept: "Incidence vs prevalence", diff: 1,
+        topic: "Epidemiology", concept: "Incidence vs prevalence", diff: 2,
         format: "single_best_answer", cognitiveTask: "recall",
-        stem: "In a town of 100,000 people, 2,000 have diabetes today. Over the next year, 300 new cases are diagnosed. The incidence rate over that year is:",
+        stem: "In a town of 100,000 people, 2,000 already have diabetes at the start of the year. Over the following year, with little migration or mortality, 300 new cases are diagnosed. The incidence rate over that year, per population at risk, is:",
         options: ["0.3%", "300 per 100,000 per year", "300 per 98,000 at risk per year", "2,300 per 100,000"],
         answer: "C",
         debrief: {
             answer: "C", verdictNote: "Incidence = new cases / population at risk = 300/(100,000\\u22122,000 existing cases) per year \\u2014 the existing 2,000 are not at risk of becoming new cases.",
             verdictWrong: "300/100,000 ignores the at-risk denominator; 2,300 is prevalence-plus-incidence (a count, not a rate); 0.3% uses the wrong denominator.",
-            reasoning: "Incidence counts new events arising in the population at risk during a defined period. Prevalent cases are removed from the denominator because they cannot become incident. Prevalence (2,000/100,000 = 2%) answers 'how much disease exists'; incidence answers 'how fast is it occurring'.",
+            reasoning: "Incidence uses new cases over the at-risk population: 300 new cases among 98,000 people without diabetes at the start of the year = 300 per 98,000 at risk per year. Prevalence (2,000) must be excluded from the denominator.",
             ddx: [
                 { key: "B", label: "300 per 100,000 per year", tier: "secondary", reasoning: "Uses total population instead of at-risk population \\u2014 overstates the denominator.", trapType: "near_miss_anatomy", temptation: "Head-count denominators are used reflexively for every rate." },
                 { key: "D", label: "2,300 per 100,000", tier: "fatal", reasoning: "Adds prevalent + incident cases \\u2014 a meaningless hybrid quantity.", trapType: "premature_closure", temptation: "All cases ever seen are summed into one 'rate'." },
@@ -3691,15 +3691,15 @@ const TRIAL_MCQS = [
     },
     {
         id: "trial-pharm-03", subjectCode: "PHARMACOLOGY", dept: "Pharmacology",
-        topic: "ANS Pharmacology", concept: "Adrenaline in anaphylaxis (IM route)", diff: 1,
+        topic: "ANS Pharmacology", concept: "Adrenaline in anaphylaxis (IM route)", diff: 2,
         format: "single_best_answer", cognitiveTask: "management",
-        stem: "Ten minutes after IV antibiotic infusion, a patient develops urticaria, wheeze, tongue swelling and BP 78/46 mmHg. After stopping the infusion and calling for help, the first drug treatment is:",
+        stem: "Ten minutes after an IV antibiotic infusion, a patient develops urticaria, wheeze, tongue swelling, and BP 78/46 mmHg. The infusion is stopped, high-flow oxygen is given, and help is called, but blood pressure remains low. The first drug treatment is:",
         options: ["Oral cetirizine", "Intramuscular adrenaline into the anterolateral thigh", "Intravenous hydrocortisone", "Nebulised salbutamol"],
         answer: "B",
         debrief: {
             answer: "B", verdictNote: "In anaphylaxis, IM adrenaline (1 mg/mL, anterolateral thigh) is the first and life-saving treatment \\u2014 antihistamines and steroids are adjuncts that never substitute.",
             verdictWrong: "Steroids/antihistamines act too slowly for airway and shock; salbutamol treats bronchospasm only \\u2014 none reverses distributive shock and angioedema like adrenaline.",
-            reasoning: "Adrenaline's alpha-1 vasoconstriction reverses distributive shock and mucosal oedema, beta-1 supports cardiac output, and beta-2 bronchodilates \\u2014 simultaneously treating every lethal limb. IM thigh administration is fast and safe; repeat every 5\\u201315 minutes as needed. Antihistamines/steroids may prevent biphasic trimming later but delaying adrenaline increases mortality.",
+            reasoning: "Anaphylaxis with airway, breathing, and circulation compromise is treated first with intramuscular adrenaline into the anterolateral thigh, repeated as needed. Antihistamines, steroids, and bronchodilators are adjuncts and must not delay adrenaline.",
             ddx: [
                 { key: "B", label: "Intramuscular adrenaline into the anterolateral thigh", tier: "correct", reasoning: "First-line, life-saving, treats shock + airway + bronchospasm at once." },
                 { key: "C", label: "Intravenous hydrocortisone", tier: "fatal", reasoning: "Steroids take hours and do not reverse acute shock \\u2014 as first treatment they waste the golden minutes.", trapType: "premature_closure", temptation: "Steroids feel like the serious hospital treatment, so they leapfrog adrenaline." },
@@ -3752,15 +3752,15 @@ const TRIAL_MCQS = [
     },
     {
         id: "trial-micro-03", subjectCode: "MICROBIOLOGY", dept: "Microbiology",
-        topic: "Skin Soft Tissue and MSK Infections", concept: "Toxin-mediated disease (TSS)", diff: 2,
+        topic: "Skin Soft Tissue and MSK Infections", concept: "Toxin-mediated disease (TSS)", diff: 3,
         format: "single_best_answer", cognitiveTask: "mechanism",
-        stem: "A 24-year-old woman presents with fever 39.8\\u00b0C, diffuse sunburn-like rash, hypotension, vomiting and confusion two days after starting menstruation with a tampon in situ. Blood cultures are sterile. The syndrome is best explained by a bacterial exotoxin acting as a:",
+        stem: "A 24-year-old woman presents with fever of 39.8°C, a diffuse sunburn-like rash, hypotension, vomiting, and confusion two days after starting menstruation with a tampon in situ. Blood cultures are sterile, no skin or soft-tissue focus is found, and she later develops desquamation of the palms and soles. The syndrome is best explained by a bacterial exotoxin acting as a:",
         options: ["Exfoliative toxin cleaving desmoglein", "Enterotoxin increasing intestinal chloride secretion", "Superantigen binding MHC class II and T-cell receptor directly", "Neurotoxin blocking acetylcholine release"],
         answer: "C",
         debrief: {
             answer: "C", verdictNote: "Staphylococcal TSST-1 is a superantigen: it bridges MHC-II and TCR V\\u03b2 outside the antigen groove, activating up to 20% of T cells and detonating cytokine storm \\u2014 sterile cultures, multisystem collapse.",
             verdictWrong: "Botulinum blocks acetylcholine (flaccid paralysis); cholera toxin drives chloride secretion (rice-water diarrhoea); exfoliative toxin cleaves desmoglein (scalded skin) \\u2014 none causes this TSS picture.",
-            reasoning: "Superantigens (TSST-1, streptococcal pyrogenic exotoxins) bypass normal antigen presentation, cross-linking MHC-II to specific TCR V\\u03b2 families and releasing massive IL-1, TNF and IFN-\\u03b3. The result is fever, diffuse erythroderma, hypotension and multiorgan involvement (GI, CNS, mucosal, renal, hepatic, haematologic) \\u2014 toxic shock syndrome, classically menstrual (tampon) or wound-associated.",
+            reasoning: "Menstrual toxic shock syndrome from Staphylococcus aureus TSST-1: a superantigen cross-linking MHC class II and the T-cell receptor, causing massive cytokine release, rash, hypotension and later desquamation with sterile blood cultures. It is not a neurotoxin, enterotoxin, or exfoliative toxin.",
             ddx: [
                 { key: "C", label: "Superantigen binding MHC class II and T-cell receptor directly", tier: "correct", reasoning: "TSST-1 cross-links MHC-II\\u2013TCR V\\u03b2, activating up to ~20% of T cells \\u2014 cytokine storm with sterile cultures." },
                 { key: "D", label: "Neurotoxin blocking acetylcholine release", tier: "fatal", reasoning: "Botulinum toxin blocks acetylcholine release causing descending flaccid paralysis \\u2014 no rash, fever or shock of this type.", trapType: "premature_closure", temptation: "Any bacterial toxin stem defaults to the famous neurotoxin mechanism." },
@@ -3793,7 +3793,7 @@ const TRIAL_MCQS = [
     },
     {
         id: "trial-obg-02", subjectCode: "OBSTETRICS_AND_GYNAECOLOGY", dept: "Obstetrics &amp; Gynaecology",
-        topic: "Medical Disorders in Pregnancy", concept: "Preeclampsia severe features", diff: 2,
+        topic: "Medical Disorders in Pregnancy", concept: "Preeclampsia severe features", diff: 3,
         format: "single_best_answer", cognitiveTask: "diagnosis",
         stem: "A 29-year-old primigravida at 34 weeks of gestation, previously normotensive at antenatal visits, presents with headache, epigastric pain, and swelling of the hands and face over two days. Blood pressure is 162/112 mmHg with brisk reflexes and clonus. Investigations show platelets 92,000, raised transaminases, and 3+ proteinuria. This is preeclampsia with:",
         options: ["Chronic hypertension", "Severe features", "Gestational hypertension only", "HELLP mimics excluded diagnosis of molar pregnancy"],
@@ -3801,7 +3801,7 @@ const TRIAL_MCQS = [
         debrief: {
             answer: "B", verdictNote: "BP \\u2265160/110 plus cerebral/visual symptoms, epigastric pain, thrombocytopenia or transaminitis defines preeclampsia with severe features \\u2014 delivery planning and seizure prophylaxis (MgSO4) territory.",
             verdictWrong: "Chronic hypertension predates 20 weeks; gestational hypertension lacks proteinuria/end-organ features; molar disease is a separate placental entity.",
-            reasoning: "Preeclampsia = hypertension after 20 weeks with proteinuria or end-organ dysfunction. Severe features (any): BP \\u2265160/110, platelets <100k, transaminases \\u22652\\u00d7, severe headache/visual disturbance, pulmonary oedema, renal insufficiency. This patient stacks several \\u2014 MgSO4 for seizure prophylaxis, antihypertensives, and planned delivery.",
+            reasoning: "Blood pressure ≥160/110 plus severe features — headache, epigastric pain, hyperreflexia/clonus, thrombocytopenia and raised transaminases — classifies as preeclampsia with severe features, regardless of proteinuria quantification. This is not chronic or gestational hypertension alone.",
             ddx: [
                 { key: "B", label: "Severe features", tier: "correct", reasoning: "Severe-range BP + cerebral symptoms + low platelets + raised LFTs = severe preeclampsia by any criterion." },
                 { key: "A", label: "Chronic hypertension", tier: "secondary", reasoning: "Chronic hypertension predates pregnancy/20 weeks \\u2014 a 34-week primigravida with new proteinuria and symptoms is not chronic disease alone.", trapType: "anchoring", temptation: "Any high BP in pregnancy defaults to chronic hypertension recall." },
@@ -3813,15 +3813,15 @@ const TRIAL_MCQS = [
     },
     {
         id: "trial-obg-03", subjectCode: "OBSTETRICS_AND_GYNAECOLOGY", dept: "Obstetrics &amp; Gynaecology",
-        topic: "Contraception", concept: "Emergency contraception window", diff: 1,
+        topic: "Contraception", concept: "Emergency contraception window", diff: 2,
         format: "single_best_answer", cognitiveTask: "recall",
-        stem: "A 19-year-old woman requests emergency contraception 72 hours after unprotected intercourse. She has regular cycles and no contraindications. The most effective oral option at this time is:",
+        stem: "A 19-year-old woman requests emergency contraception 72 hours after unprotected intercourse. She has regular cycles, no contraindications, takes no enzyme-inducing drugs, and specifically asks for an oral pill. The most effective oral option at this time is:",
         options: ["Levonorgestrel 1.5 mg single dose", "Mifepristone 600 mg", "Copper IUD is never an option", "Combined oral contraceptive Yuzpe method"],
         answer: "A",
         debrief: {
             answer: "A", verdictNote: "Levonorgestrel 1.5 mg single-dose is effective up to 72 hours (labelled window); the copper IUD is actually the MOST effective emergency method up to 5 days \\u2014 option D's absolutism makes it wrong.",
             verdictWrong: "Yuzpe is less effective with more nausea; mifepristone 600 mg is a medical-abortion dose/regimen, not the EC standard; copper IUD is highly effective within 5 days, so 'never' is false.",
-            reasoning: "Levonorgestrel delays ovulation; efficacy falls with delay across 72 hours (ulipristal extends to 120 hours where available). Yuzpe (combined pills) works but causes more vomiting and lower efficacy. The copper device prevents fertilisation/implantation with >99% efficacy when placed (within 5 days of unprotected sex or ovulation) \\u2014 the statement denying it is the falsehood the question hunts.",
+            reasoning: "Within 72 hours, levonorgestrel 1.5 mg single dose is the most effective oral emergency contraceptive (efficacy falls with delay and enzyme inducers; the Yuzpe method is less effective with more nausea, and mifepristone dosing here is not standard oral emergency contraception).",
             ddx: [
                 { key: "A", label: "Levonorgestrel 1.5 mg single dose", tier: "correct", reasoning: "Standard oral EC within 72 hours; single-dose simplicity and efficacy." },
                 { key: "D", label: "Combined oral contraceptive Yuzpe method", tier: "secondary", reasoning: "Effective but inferior tolerability/efficacy to levonorgestrel \\u2014 the older fallback.", trapType: "anchoring", temptation: "The named 'Yuzpe method' feels like the textbook answer despite being superseded." },
@@ -3834,15 +3834,15 @@ const TRIAL_MCQS = [
     /* ---------------- Anatomy (+3) ---------------- */
     {
         id: "trial-anat-01", subjectCode: "ANATOMY", dept: "Anatomy",
-        topic: "Upper Limb", concept: "Brachial plexus posterior cord branch", diff: 2,
+        topic: "Upper Limb", concept: "Brachial plexus posterior cord branch", diff: 3,
         format: "single_best_answer", cognitiveTask: "recall",
-        stem: "During axillary lymph node clearance, the surgeon identifies a nerve arising behind the pectoralis minor, winding around the surgical neck of the humerus with the posterior circumflex humeral vessels. This nerve is a branch of the:",
+        stem: "During axillary lymph node clearance, the surgeon identifies a nerve arising behind the pectoralis minor and winding around the surgical neck of the humerus together with the posterior circumflex humeral vessels. Nearby, the thoracodorsal and subscapular nerves are also seen arising from the same structure. This nerve is a branch of the:",
         options: ["Roots of the brachial plexus in the neck", "Medial cord of brachial plexus", "Posterior cord of brachial plexus", "Lateral cord of brachial plexus"],
         answer: "C",
         debrief: {
             answer: "C", verdictNote: "The axillary nerve (with posterior circumflex humeral vessels around the surgical neck) is the terminal branch of the posterior cord \\u2014 deltoid supply, tested via regimental-badge sensory loss.",
             verdictWrong: "Lateral cord gives musculocutaneous and lateral root of median; medial cord gives ulnar and medial root of median; roots are in the neck, far from the axillary course described.",
-            reasoning: "Cords are named by their relation to pectoralis minor: posterior cord \\u2192 axillary + radial nerves; lateral cord \\u2192 musculocutaneous + lateral root of median; medial cord \\u2192 ulnar + medial root of median. The nerve that winds around the surgical neck with posterior circumflex humeral artery is the axillary nerve \\u2014 posterior cord, every time.",
+            reasoning: "The axillary nerve (with posterior circumflex humeral vessels around the surgical neck) plus thoracodorsal and subscapular nerves all arise from the posterior cord of the brachial plexus behind pectoralis minor.",
             ddx: [
                 { key: "C", label: "Posterior cord of brachial plexus", tier: "correct", reasoning: "Axillary nerve around the surgical neck = posterior cord terminal branch." },
                 { key: "D", label: "Lateral cord of brachial plexus", tier: "secondary", reasoning: "Lateral cord gives musculocutaneous + lateral median root \\u2014 coracobrachialis/biceps territory, not surgical-neck course.", trapType: "anchoring", temptation: "Pectoralis-minor relations blur when cords are memorised as a list." },
@@ -3874,15 +3874,15 @@ const TRIAL_MCQS = [
     },
     {
         id: "trial-anat-03", subjectCode: "ANATOMY", dept: "Anatomy",
-        topic: "Head and Neck", concept: "Parotid duct opening (second molar)", diff: 1,
+        topic: "Head and Neck", concept: "Parotid duct opening (second molar)", diff: 2,
         format: "single_best_answer", cognitiveTask: "recall",
-        stem: "At dental examination, the opening of the parotid (Stensen) duct on the buccal mucosa is seen opposite which upper tooth?",
+        stem: "During repair of a deep cheek laceration, the surgeon is concerned about injury to the parotid duct as it crosses the masseter and pierces the buccinator. Intraorally, the duct opening on the buccal mucosa is seen opposite which upper tooth?",
         options: ["Second molar", "Third molar (wisdom tooth)", "First premolar", "Central incisor"],
         answer: "A",
         debrief: {
             answer: "A", verdictNote: "The parotid duct pierces buccinator and opens on a small papilla opposite the upper second molar \\u2014 the surface landmark tested at every oral examination.",
             verdictWrong: "Premolar/incisor levels belong to other duct openings or landmarks; third molar is too distal \\u2014 the papilla sits at the second molar.",
-            reasoning: "The parotid duct crosses masseter, turns medially, pierces buccinator, and opens opposite the upper second molar. Submandibular duct opens at the sublingual caruncle beside the frenulum (anterior floor of mouth) \\u2014 a different landmark students conflate.",
+            reasoning: "The parotid (Stensen) duct opens on the buccal mucosa opposite the upper second molar, having crossed the masseter and pierced the buccinator — the landmark to protect in cheek trauma and surgery.",
             ddx: [
                 { key: "A", label: "Second molar", tier: "correct", reasoning: "Parotid papilla sits opposite the upper second molar \\u2014 the classic surface marking." },
                 { key: "C", label: "First premolar", tier: "secondary", reasoning: "Too anterior; premolar regions relate to buccal mucosa without a major duct papilla.", trapType: "anchoring", temptation: "Mid-arch tooth numbers blur between duct landmarks." },
@@ -3895,7 +3895,7 @@ const TRIAL_MCQS = [
     /* ---------------- Physiology (+3, incl. 1 calculation rotational) ---------------- */
     {
         id: "trial-phys-01-calc", subjectCode: "PHYSIOLOGY", dept: "Physiology",
-        topic: "Renal Physiology", concept: "Clearance calculation (inulin GFR)", diff: 2,
+        topic: "Renal Physiology", concept: "Clearance calculation (inulin GFR)", diff: 3,
         format: "single_best_answer", cognitiveTask: "calculation", calculationKind: "score",
         derivedParameters: [
             { parameter: "Urine inulin concentration (Ux)", formula: null, value: "125 mg/mL", reference_range: null, interpretation: null, clinical_significance: "Numerator of clearance" },
@@ -3903,13 +3903,13 @@ const TRIAL_MCQS = [
             { parameter: "Plasma inulin (Px)", formula: null, value: "1 mg/mL", reference_range: null, interpretation: null, clinical_significance: "Denominator of clearance" },
             { parameter: "Clearance", formula: "Ux \u00d7 V / Px", value: "125 mL/min", reference_range: "90\u2013120 mL/min typical GFR", interpretation: "Ux\u00d7V=125; /Px(1)=125", clinical_significance: "GFR estimate" },
         ],
-        stem: "In a renal clearance study, urine inulin concentration is 125 mg/mL, urine flow rate is 1 mL/min, and plasma inulin concentration is 1 mg/mL. The inulin clearance (which equals GFR for a freely filtered, neither reabsorbed nor secreted marker) is:",
+        stem: "In a renal clearance study after water loading, urine inulin concentration is 62.5 mg/mL, urine flow rate is 2 mL/min, and plasma inulin concentration is 1 mg/mL. Inulin is freely filtered and neither reabsorbed nor secreted. The inulin clearance, which equals GFR, is:",
         options: ["1.25 mL/min", "25 mL/min", "250 mL/min", "125 mL/min"],
         answer: "D",
         debrief: {
             answer: "D", verdictNote: "Clearance = Ux \u00d7 V / Px = 125 \u00d7 1 / 1 = 125 mL/min \\u2014 the volume of plasma cleared of inulin per minute, i.e. GFR.",
             verdictWrong: "25 mL/min divides by urine flow wrongly; 1.25 drops a power of ten; 250 doubles the flow term without basis.",
-            reasoning: "Clearance (C = U\u00d7V/P) asks: what volume of plasma per minute contains the amount excreted per minute? Inulin is filtered freely and neither reabsorbed, secreted nor metabolised, so its clearance equals GFR. Units discipline (mg/mL \u00d7 mL/min \u00f7 mg/mL = mL/min) is the entire calculation.",
+            reasoning: "Clearance = (urine concentration × flow rate) / plasma concentration = (62.5 × 2) / 1 = 125 mL/min. Increased urine flow is offset by the halved urine concentration, so clearance is unchanged.",
             ddx: [
                 { key: "D", label: "125 mL/min", tier: "correct", reasoning: "125 \u00d7 1 / 1 = 125 mL/min clearance = GFR." },
                 { key: "B", label: "25 mL/min", tier: "secondary", reasoning: "Divides by an invented 5 \\u2014 likely confusing urine flow with a dilution factor.", trapType: "anchoring", temptation: "Numbers in the stem are recombined without the clearance formula." },
@@ -3941,15 +3941,15 @@ const TRIAL_MCQS = [
     },
     {
         id: "trial-phys-03", subjectCode: "PHYSIOLOGY", dept: "Physiology",
-        topic: "Respiratory Physiology", concept: "Oxygen-haemoglobin dissociation curve shifts", diff: 2,
+        topic: "Respiratory Physiology", concept: "Oxygen-haemoglobin dissociation curve shifts", diff: 3,
         format: "single_best_answer", cognitiveTask: "interpretation",
-        stem: "During vigorous exercise, blood passing through working skeletal muscle shows a right-shifted oxygen–haemoglobin dissociation curve compared with resting arterial blood, with increased unloading of oxygen to the exercising tissue. Measurements in the muscle venous blood confirm the local metabolic change. The shift is caused chiefly by increased:",
+        stem: "During vigorous exercise, blood entering working skeletal muscle is normal arterial blood, whereas blood leaving the muscle shows a right-shifted oxygen–haemoglobin dissociation curve with increased oxygen unloading. Venous measurements confirm raised temperature, carbon dioxide, and hydrogen ion concentration in the muscle. The shift is caused chiefly by increased:",
         options: ["Carbon monoxide binding", "2,3-BPG in stored blood", "Haemoglobin concentration", "Temperature, CO2 and H+ in the tissues"],
         answer: "D",
         debrief: {
             answer: "D", verdictNote: "Heat, CO2 (Bohr effect via H+) and acidity stabilise tense haemoglobin, lowering O2 affinity \\u2014 the curve right-shifts exactly where tissues need unloading.",
             verdictWrong: "2,3-BPG rises chronically (altitude/pregnancy) but is not the acute exercise shift; haemoglobin concentration changes capacity, not affinity position; CO poisoning left-shifts and poisons transport.",
-            reasoning: "Right shift = increased P50 (lower affinity): H+ binds haemoglobin (Bohr effect), CO2 forms carbamino compounds, temperature rises with metabolism. Working muscle provides all three simultaneously, facilitating O2 release where demand is highest. Left shifters (alkalosis, hypothermia, CO, fetal Hb) do the reverse.",
+            reasoning: "Local rises in temperature, CO₂ and H⁺ in exercising muscle shift the dissociation curve right (Bohr effect), promoting oxygen unloading where it is most needed. 2,3-BPG changes are slower/systemic and haemoglobin concentration does not shift affinity.",
             ddx: [
                 { key: "D", label: "Temperature, CO2 and H+ in the tissues", tier: "correct", reasoning: "Exercise metabolites stabilise tense state \\u2014 acute right shift precisely at working muscle." },
                 { key: "B", label: "2,3-BPG in stored blood", tier: "secondary", reasoning: "Stored blood actually LOSES 2,3-BPG (left shift post-transfusion); chronic altitude raises it \\u2014 wrong timing and direction for acute exercise.", trapType: "anchoring", temptation: "2,3-BPG is the memorised right-shifter, chosen without the acute/chronic distinction." },
@@ -3982,15 +3982,15 @@ const TRIAL_MCQS = [
     },
     {
         id: "trial-biochem-02", subjectCode: "BIOCHEMISTRY", dept: "Biochemistry",
-        topic: "Carbohydrate Metabolism", concept: "Rate-limiting glycolysis step (PFK-1)", diff: 1,
+        topic: "Carbohydrate Metabolism", concept: "Rate-limiting glycolysis step (PFK-1)", diff: 2,
         format: "single_best_answer", cognitiveTask: "recall",
-        stem: "The rate-limiting, committed step of glycolysis \u2014 the first step unique to the pathway \u2014 is catalysed by:",
+        stem: "In the fed state, fructose-2,6-bisphosphate rises in hepatocytes and strongly activates the committed, rate-limiting step of glycolysis. This step is catalysed by:",
         options: ["Phosphoglycerate mutase", "Pyruvate kinase", "Phosphofructokinase-1 (PFK-1)", "Hexokinase"],
         answer: "C",
         debrief: {
             answer: "C", verdictNote: "PFK-1 converts fructose-6-phosphate to fructose-1,6-bisphosphate \\u2014 the committed, rate-limiting step, activated by fructose-2,6-bisphosphate and AMP, inhibited by ATP and citrate.",
             verdictWrong: "Hexokinase catalyses step 1 but is shared with glycogenesis trapping and is not the committed flux-controlling step; pyruvate kinase acts at the end; mutase is a near-equilibrium isomerisation.",
-            reasoning: "Glycolytic control sits at PFK-1: insulin/feeding signals raise fructose-2,6-bisphosphate (most potent activator), AMP signals energy deficit, while ATP and citrate brake the pathway. Hexokinase step 1 is reversible in effect via glucose-6-phosphate branching \\u2014 commitment happens at PFK-1.",
+            reasoning: "Fructose-2,6-bisphosphate is the dominant allosteric activator of phosphofructokinase-1 (PFK-1), the committed rate-limiting step of glycolysis; hexokinase and pyruvate kinase are regulated differently.",
             ddx: [
                 { key: "C", label: "Phosphofructokinase-1 (PFK-1)", tier: "correct", reasoning: "Committed, rate-limiting step: F6P \\u2192 F1,6BP, governed by F2,6BP/AMP/ATP/citrate." },
                 { key: "D", label: "Hexokinase", tier: "secondary", reasoning: "Step 1 traps glucose, but glucose-6-phosphate branches elsewhere \\u2014 not committed to glycolysis.", trapType: "anchoring", temptation: "First enzyme equals rate-limiting in student logic." },
@@ -4023,15 +4023,15 @@ const TRIAL_MCQS = [
     },
     {
         id: "trial-paeds-02", subjectCode: "PAEDIATRICS", dept: "Paediatrics",
-        topic: "Growth", concept: "Growth chart faltering (weight first)", diff: 2,
+        topic: "Growth", concept: "Growth chart faltering (weight first)", diff: 3,
         format: "single_best_answer", cognitiveTask: "interpretation",
-        stem: "A 14-month-old girl's weight crosses downward across two centile lines over four months, while her length continues to track along her centile and head circumference is preserved. Developmental milestones are normal, and examination shows loss of subcutaneous fat with a wasted appearance. This pattern indicates:",
+        stem: "A 14-month-old girl's weight crosses downward across two centile lines over four months following a prolonged diarrhoeal illness, while her length continues to track along her centile and head circumference is preserved. Developmental milestones are normal, and examination shows loss of subcutaneous fat with a wasted appearance. This pattern indicates:",
         options: ["Chronic stunting from long-standing disease", "Hydrocephalus causing macrocephaly", "Constitutional short stature", "Acute/undernutrition affecting weight before length (wasting pattern)"],
         answer: "D",
         debrief: {
             answer: "D", verdictNote: "Weight falters first in acute undernutrition; length is preserved early and head circumference spared longest \\u2014 weight-for-height falls before height-for-age.",
             verdictWrong: "Stunting is chronic (height-for-age falls); constitutional shortness tracks parallel centiles; hydrocephalus enlarges head circumference, the opposite of sparing.",
-            reasoning: "Nutritional insult sequence: weight dips first (acute), then linear growth slows (chronic stunting), head growth is spared until late \\u2014 brain-sparing. Cross-centile weight fall with preserved length is therefore early/acute undernutrition needing dietary assessment, not a genetic centile.",
+            reasoning: "Weight faltering with preserved length and head circumference over a short period, especially after illness, is acute undernutrition (wasting) affecting weight first. Chronic disease or constitutional smallness does not produce this acute centile crossing with wasting.",
             ddx: [
                 { key: "D", label: "Acute/undernutrition affecting weight before length (wasting pattern)", tier: "correct", reasoning: "Weight centile falls first, length and head circumference preserved \\u2014 acute nutritional faltering." },
                 { key: "A", label: "Chronic stunting from long-standing disease", tier: "secondary", reasoning: "Chronic insult lowers height-for-age (stunting) \\u2014 length would falter too, not stay on centile.", trapType: "anchoring", temptation: "Any growth-chart fall is labelled chronic malnutrition." },
@@ -4044,15 +4044,15 @@ const TRIAL_MCQS = [
     /* ---------------- Singles (+1 each) ---------------- */
     {
         id: "trial-ortho-01", subjectCode: "ORTHOPAEDICS", dept: "Orthopaedics",
-        topic: "Trauma", concept: "Posterior hip dislocation deformity", diff: 2,
+        topic: "Trauma", concept: "Posterior hip dislocation deformity", diff: 3,
         format: "single_best_answer", cognitiveTask: "interpretation",
-        stem: "A 31-year-old man is brought to the emergency department after a road traffic accident in which his flexed knee struck the dashboard. He cannot bear weight on the right leg. Examination shows the right lower limb shortened, adducted, and internally rotated. This is a:",
+        stem: "A 31-year-old man is brought to the emergency department after a road traffic accident in which his flexed knee struck the dashboard. He cannot bear weight on the right leg, which is shortened, adducted, and internally rotated. There is also a foot drop from sciatic nerve stretching. This is a:",
         options: ["Posterior dislocation of the hip", "Central fracture-dislocation of the acetabulum", "Fracture neck of femur", "Anterior dislocation of the hip"],
         answer: "A",
         debrief: {
             answer: "A", verdictNote: "Dashboard injury with the limb shortened, adducted and internally rotated is the classic posterior hip dislocation \\u2014 sciatic nerve (peroneal division) at risk, closed reduction urgently.",
             verdictWrong: "Anterior dislocation abducts and externally rotates; central fracture-dislocation drives the head through the acetabular floor medially; neck fracture shortens and externally rotates too, but without the buttock mass/posterior head.",
-            reasoning: "Axial force through a flexed, adducted knee (dashboard) drives the femoral head posteriorly out of the acetabulum. The limb rests shortened, adducted, internally rotated ('PADIR' deformity is posterior). The sciatic nerve \\u2014 especially its common peroneal division \\u2014 is stretched over the dislocated head; prompt reduction (<6 hours) protects both nerve and femoral-head blood supply (AVN risk).",
+            reasoning: "Dashboard mechanism with a shortened, adducted, internally rotated limb and sciatic nerve involvement is posterior hip dislocation: the flexed, adducted hip drives the femoral head posteriorly. Anterior dislocation shows abduction/external rotation.",
             ddx: [
                 { key: "A", label: "Posterior dislocation of the hip", tier: "correct", reasoning: "Flexed-knee dashboard force + shortened/adducted/internally rotated limb = posterior dislocation." },
                 { key: "D", label: "Anterior dislocation of the hip", tier: "secondary", reasoning: "Anterior dislocation presents abducted and externally rotated \\u2014 the mirror deformity.", trapType: "anchoring", temptation: "Dislocation direction is guessed without assigning the limb posture." },
@@ -4084,15 +4084,15 @@ const TRIAL_MCQS = [
     },
     {
         id: "trial-derm-01", subjectCode: "DERMATOLOGY", dept: "Dermatology",
-        topic: "Vesiculobullous Disorders", concept: "Pemphigus vulgaris (suprabasal split)", diff: 2,
+        topic: "Vesiculobullous Disorders", concept: "Pemphigus vulgaris (suprabasal split)", diff: 3,
         format: "single_best_answer", cognitiveTask: "mechanism",
-        stem: "A 52-year-old man presents with a four-month history of painful flaccid bullae that rupture easily, leaving raw erosions involving the oral mucosa and trunk. Nikolsky sign is positive, and histopathology shows suprabasal acantholysis. The autoantibodies target:",
+        stem: "A 52-year-old man presents with a four-month history of painful flaccid bullae that rupture easily, leaving raw erosions involving the oral mucosa and trunk. Nikolsky sign is positive, histopathology shows suprabasal acantholysis, and direct immunofluorescence shows intercellular IgG deposition. The autoantibodies target:",
         options: ["Desmocollin", "BP180 (BPAG2)", "Type VII collagen", "Desmoglein 3"],
         answer: "D",
         debrief: {
             answer: "D", verdictNote: "Mucosal-dominant flaccid blistering with suprabasal acantholysis ('tombstone' basal cells) is pemphigus vulgaris \\u2014 IgG against desmoglein 3 (with desmoglein 1 in mucocutaneous disease).",
             verdictWrong: "BP180 targets hemidesmosomes in bullous pemphigoid (tense bullae, subepidermal split, elderly, mucosa spared); type VII collagen is epidermolysis bullosa acquisita; desmocollin is rarer atypical pemphigus.",
-            reasoning: "Anti-desmoglein antibodies dissolve keratinocyte adhesion within the epidermis \\u2014 a suprabasal split leaves the basal layer standing like tombstones. Blister roofs are flimsy (flaccid bullae), rupture easily, and Nikolsky sign is positive. Mucosal dominance tracks desmoglein 3 expression.",
+            reasoning: "Mucosal-predominant flaccid bullae with Nikolsky positivity, suprabasal acantholysis and intercellular IgG on direct immunofluorescence is pemphigus vulgaris; the target antigen is desmoglein 3 (with desmoglein 1 in mucocutaneous disease).",
             ddx: [
                 { key: "D", label: "Desmoglein 3", tier: "correct", reasoning: "Suprabasal acantholysis + mucosal flaccid bullae = anti-desmoglein 3 pemphigus vulgaris." },
                 { key: "B", label: "BP180 (BPAG2)", tier: "secondary", reasoning: "BP180 drives bullous pemphigoid \\u2014 tense bullae, subepidermal split, elderly with sparing of mucosa and negative Nikolsky.", trapType: "anchoring", temptation: "Blistering disease defaults to the commonest (pemphigoid) antibody." },
@@ -4124,15 +4124,15 @@ const TRIAL_MCQS = [
     },
     {
         id: "trial-ophth-01", subjectCode: "OPHTHALMOLOGY", dept: "Ophthalmology",
-        topic: "Glaucoma", concept: "Acute angle-closure crisis", diff: 2,
+        topic: "Glaucoma", concept: "Acute angle-closure crisis", diff: 3,
         format: "single_best_answer", cognitiveTask: "diagnosis",
-        stem: "A 67-year-old hypermetropic woman presents at midnight, shortly after sitting in dim light at the theatre, with a painful red left eye, blurred vision with haloes around lights, and nausea. The pupil is mid-dilated and unreactive to light, and the cornea is hazy. The most likely diagnosis is:",
+        stem: "A 67-year-old hypermetropic woman presents at midnight, shortly after sitting in dim light at the theatre, with a painful red left eye, blurred vision with haloes around lights, and nausea. The pupil is mid-dilated and unreactive to light, the cornea is hazy, and the anterior chamber is shallow. Intraocular pressure is 52 mmHg. The most likely diagnosis is:",
         options: ["Anterior uveitis", "Acute angle-closure glaucoma", "Acute conjunctivitis", "Endophthalmitis"],
         answer: "B",
         debrief: {
             answer: "B", verdictNote: "Painful red eye + haloes + mid-dilated fixed pupil + hazy cornea in a hypermetrope is an acute angle-closure crisis \\u2014 IOP spikes as the iris blocks the trabecular meshwork.",
             verdictWrong: "Conjunctivitis itches with discharge and a reacting pupil; uveitis gives a small pupil with posterior synechiae and ciliary injection; endophthalmitis follows surgery/trauma with vitreous haze.",
-            reasoning: "Shallow anterior chambers (hypermetropes, older lenses) predispose to pupillary block: iris-lens contact seals aqueous flow, peripheral iris balloons forward (iris bomb\\u00e9), and the angle closes. Pressure soars \\u2014 corneal oedema (haloes), ciliary pain with nausea, and a mid-dilated pupil paralysed by ischaemia. Emergency IOP lowering plus laser peripheral iridotomy is definitive.",
+            reasoning: "Hypermetropia with a shallow anterior chamber predisposes to pupillary block that worsens in dim light: acute angle-closure glaucoma with corneal oedema (haloes), a mid-dilated unreactive pupil, and markedly raised intraocular pressure (52 mmHg).",
             ddx: [
                 { key: "B", label: "Acute angle-closure glaucoma", tier: "correct", reasoning: "Haloes + fixed mid-dilated pupil + hazy cornea + pain in a hypermetrope = angle-closure crisis." },
                 { key: "C", label: "Acute conjunctivitis", tier: "secondary", reasoning: "Conjunctivitis itches and discharges with a mobile pupil and clear cornea \\u2014 no visual haloes or pressure signs.", trapType: "anchoring", temptation: "Red eye defaults to conjunctivitis, the commonest red-eye label." },
