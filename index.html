@@ -982,8 +982,10 @@ html.no-staging .qcard.is-revealed{animation:none;}
     </div>
 
     <div class="nav__actions">
-      <a href="#" class="btn btn--secondary" data-signup data-login>Log in</a>
-      <a href="#top" class="btn btn--primary" data-signup>Start Free</a>
+      <a href="#" class="btn btn--secondary" id="navLoginBtn" data-signup data-login>Log in</a>
+      <a href="dashboard.html" class="btn btn--primary" id="navDashboardBtn" style="display:none">Dashboard</a>
+      <a href="#top" class="btn btn--primary" id="navStartBtn" data-signup>Start Free</a>
+      <button type="button" class="btn btn--secondary" id="navLogoutBtn" style="display:none">Logout</button>
       <button class="nav__toggle" id="navtoggle" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
@@ -3155,8 +3157,14 @@ function initHero(openModal) {
            sign-up even when the student goes via Log in/Google instead of
            the hero CTA. */
         writeLocalJSON(ANSWER_KEY, t.value);
-        cta.disabled = false;
-        qhint.textContent = "Answer saved \u2014 continue to the explanation.";
+        /* Signed-in visitors: the explanation gate stays disabled (owner
+           2026-12-28) — they continue via the nav Dashboard button. */
+        const signedIn = document.documentElement.dataset.signedIn === "1";
+        if (!signedIn)
+            cta.disabled = false;
+        qhint.textContent = signedIn
+            ? "Answer saved \u2014 open your Dashboard to continue."
+            : "Answer saved \u2014 continue to the explanation.";
         pauseHeroMedia();
     });
     cta.addEventListener("click", () => {
@@ -3392,6 +3400,10 @@ function initModal() {
     const pwdInput = must("password");
     const pwdForgot = must("pwdForgot");
     const switchModeBtn = must("modalSwitchMode");
+    const navLoginBtn = must("navLoginBtn");
+    const navStartBtn = must("navStartBtn");
+    const navDashboardBtn = must("navDashboardBtn");
+    const navLogoutBtn = must("navLogoutBtn");
     let timerHandle = null;
     let toastHandle = null;
     let lastFocus = null;
@@ -3492,6 +3504,34 @@ function initModal() {
         }
         if (lastFocus)
             lastFocus.focus();
+    }
+    /* Session-aware nav (owner 2026-12-28): a signed-in visitor landing
+       home from the dashboard sees Dashboard + Logout instead of
+       Log in / Start Free, and the hero gate stays disabled. */
+    function applySignedInNav(signedIn) {
+        document.documentElement.dataset.signedIn = signedIn ? "1" : "";
+        navLoginBtn.style.display = signedIn ? "none" : "";
+        navStartBtn.style.display = signedIn ? "none" : "";
+        navDashboardBtn.style.display = signedIn ? "" : "none";
+        navLogoutBtn.style.display = signedIn ? "" : "none";
+        if (signedIn) {
+            const cta = document.getElementById("seeExplanation");
+            if (cta)
+                cta.disabled = true;
+        }
+    }
+    navLogoutBtn.addEventListener("click", () => {
+        void (async () => {
+            await vsAuthSignOut();
+            applySignedInNav(false);
+        })();
+    });
+    if (!VS_DEMO_MODE) {
+        void (async () => {
+            const session = await vsAuthGetSession().catch(() => null);
+            if (session)
+                applySignedInNav(true);
+        })();
     }
     document.querySelectorAll("[data-signup]").forEach((el) => {
         el.addEventListener("click", (e) => {
