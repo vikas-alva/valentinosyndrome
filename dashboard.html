@@ -2210,7 +2210,7 @@ const PAIRS = [
         pos: "50% 50%",
         credit: "jgmarcelino (Flickr/Wikimedia Commons)", licence: "CC BY 2.0",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Connectome.jpg",
-        stem: "A 26-year-old software engineer is evaluated for drug-resistant focal epilepsy, and the neurosurgical team requests diffusion tensor imaging to map white-matter pathways before a possible temporal lobe resection. The tractography reconstruction shown here colours each reconstructed fibre by the principal direction in which water molecules diffuse along it: red-dominant bundles sweep left-to-right across the midline, blue-dominant bundles dive superiorly and inferiorly through the brainstem, and the great green-dominant bundles arch front-to-back within each cerebral hemisphere. Fibres appearing predominantly green in this reconstruction are oriented predominantly in which direction?",
+        stem: "A 26-year-old software engineer is evaluated for drug-resistant focal epilepsy, and diffusion tensor tractography is requested for presurgical mapping. In the reconstruction shown, fibre colour encodes the principal direction of diffusion. Fibres appearing predominantly green are oriented predominantly in which direction?",
         options: ["Superior-inferior (craniocaudal)", "Oblique, without a principal axis", "Anteroposterior", "Left-right (mediolateral)"],
     },
     {
@@ -2234,7 +2234,7 @@ const PAIRS = [
         credit: "Wikimedia Commons / Flickr (owner-confirmed free for commercial use)",
         licence: "Free for commercial use (Wikimedia/Flickr — owner-confirmed 2026-12-26)",
         sourceUrl: "https://commons.wikimedia.org/",
-        stem: "During a physiology practical, a healthy 21-year-old volunteer is auscultated while the cardiac cycle is animated on screen. Watch closely as the atria finish emptying, the ventricles begin to contract, and the cusps of the mitral and tricuspid valves swing shut while the chordae tendineae snap taut and the papillary muscles take up tension. At that exact instant the first heart sound (S1) booms through the stethoscope, just before the carotid upstroke. This first heart sound is produced primarily by:",
+        stem: "A healthy 21-year-old volunteer is shown during a cardiac-cycle animation in a physiology practical. At the moment the first heart sound is heard, which event is occurring?",
         options: ["Rapid filling of the ventricles during diastole", "Contraction of the papillary muscles alone", "Closure of the atrioventricular (mitral and tricuspid) valves", "Closure of the aortic and pulmonary valves"],
     },
     {
@@ -2264,7 +2264,7 @@ const PAIRS = [
            Replaces the Pap test fixture (kept in media/test-pap-clue-cells/).
            Canonical: ~/mcq-bank/worked-examples/hela-multiphoton-pathology-001/mcq.json.
            Licence: owner-confirmed free for commercial use (Wikimedia/Flickr). */
-        dept: "Pathology", subjectCode: "PATHOLOGY", topic: "Cell Injury and Adaptation", diff: 2,
+        dept: "Pathology", subjectCode: "PATHOLOGY", topic: "Cell Injury and Adaptation", diff: 1,
         concept: "Fluorescence microscopy and immortal cell lines",
         cognitiveTask: "interpretation", supportedCompetencies: ["Recognition", "Mechanism"],
         mediaKind: "clinical_photo",
@@ -2280,7 +2280,7 @@ const PAIRS = [
         credit: "Wikimedia Commons / Flickr (owner-confirmed free for commercial use)",
         licence: "Free for commercial use (Wikimedia/Flickr — owner-confirmed 2026-12-26)",
         sourceUrl: "https://commons.wikimedia.org/",
-        stem: "A cell-biology laboratory is imaging a long-established human cell line derived from a cervical carcinoma biopsy, using a multiphoton laser-scanning microscope. In this field the cytoskeleton has been immunofluorescently labelled for tubulin and glows magenta throughout the cytoplasm of every cell, while a DNA-selective cyan fluorophore lights up exactly one large rounded structure in each cell \u2014 occasionally two side by side in cells caught in the act of dividing. The magenta meshwork surrounding each cell is immunostained tubulin. The cyan structures are located in the:",
+        stem: "A multiphoton fluorescence micrograph shows cultured cells derived from a cervical carcinoma. Magenta staining marks tubulin throughout the cytoplasm, and prominent cyan structures are visible. The cyan structures are located in the:",
         options: ["Mitochondria", "Lysosomes", "Nucleus", "Golgi apparatus"],
     },
     {
@@ -2325,7 +2325,7 @@ const PAIRS = [
         credit: "Flickr/Wikimedia (owner-confirmed free for commercial use)",
         licence: "Free for commercial use (Wikimedia/Flickr — owner-confirmed 2026-12-26)",
         sourceUrl: "https://commons.wikimedia.org/",
-        stem: "A 34-year-old woman with poorly controlled asthma presents with recurrent episodes of cough productive of thick, rubbery mucus plugs. She has had two admissions in the past year for wheeze that responds sluggishly to bronchodilators and corticosteroids. Chest imaging shows central bronchiectasis with finger-in-glove mucoid impactions. Bronchoscopy retrieves a tenacious mucus plug; microscopy shows fungal hyphae embedded in eosinophil-rich mucin studded with Charcot\u2013Leyden crystals. Aspergillus precipitins and galactomannan are negative, while total serum IgE is markedly elevated. The most likely organism is:",
+        stem: "A 34-year-old woman with poorly controlled asthma has recurrent episodes of cough productive of thick mucus plugs and repeated admissions for wheeze. Imaging shows central bronchiectasis with finger-in-glove mucoid impactions, and bronchial mucus microscopy is shown. Aspergillus precipitins and galactomannan are negative, while total IgE is markedly elevated. The most likely organism is:",
         options: [
             "Bipolaris species",
             "Candida albicans",
@@ -2336,7 +2336,7 @@ const PAIRS = [
     {
         /* Real-media pair (2026-12-26): centric diatom TEM.
            Canonical: ~/mcq-bank/worked-examples/centric-diatom-forensic-001/mcq.json */
-        dept: "Forensic Medicine", subjectCode: "FORENSIC_MEDICINE", topic: "Forensic Pathology", diff: 2,
+        dept: "Forensic Medicine", subjectCode: "FORENSIC_MEDICINE", topic: "Forensic Pathology", diff: 1,
         concept: "Diatom test in drowning",
         cognitiveTask: "interpretation", supportedCompetencies: ["Recognition", "Clinical reasoning"],
         mediaKind: "clinical_photo",
@@ -2352,7 +2352,7 @@ const PAIRS = [
         credit: "Kevin Mackenzie, University of Aberdeen (Wellcome Collection)",
         licence: "CC BY 4.0",
         sourceUrl: "https://wellcomecollection.org/works/m8eqr54n",
-        stem: "A body is recovered from a canal after being seen to fall from a bridge. External examination shows no injuries, and the lungs are overinflated with froth at the mouth and nostrils. At autopsy, tissue from a closed cavity \u2014 the femur bone marrow \u2014 is acid-digested, and microscopy reveals abundant intact frustules of the radially symmetric algae shown in the image, with a species profile matching a control sample from the canal water. This finding most strongly supports:",
+        stem: "A body is recovered from a canal and has no external injuries. Femur bone marrow is acid-digested and examined microscopically; the organism shown is recovered. This finding most strongly supports:",
         options: ["Lightning strike with arborescent skin markings", "Decomposition artefact unrelated to the cause of death", "Post-mortem submersion of the body in water", "Antemortem drowning (the victim breathed water in before death)"],
     },
     {
@@ -2374,7 +2374,7 @@ const PAIRS = [
         credit: "Leandro Lemgruber, University of Glasgow (Wellcome Collection)",
         licence: "CC BY 4.0",
         sourceUrl: "https://wellcomecollection.org/works/bx9pv7cj",
-        stem: "A field entomology team dissects Anopheles mosquitoes caught resting indoors in a malaria-endemic district and examines midgut contents by scanning electron microscopy. The image shows two purple, elongated, motile structures \u2014 fertilised zygotes that have just formed in the mosquito stomach after a blood meal containing gametocytes. These ookinetes will now burrow through the midgut wall and, at the next stage of sporogony, develop into:",
+        stem: "Anopheles mosquitoes from a malaria-endemic district are dissected after a blood meal, and structures on the mosquito midgut are examined by scanning electron microscopy. At the next stage of sporogony, these structures develop into:",
         options: ["Sporozoites inside the salivary glands", "Oocysts on the outer wall of the midgut", "Gametocytes circulating in human blood", "Merozoites invading hepatocytes"],
     },
     {
@@ -2418,7 +2418,7 @@ const PAIRS = [
         credit: "Emmanuelm (Wikimedia Commons)",
         licence: "CC BY 3.0",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Gallstones.jpg",
-        stem: "A 29-year-old woman with sickle cell disease presents with recurrent right-upper-quadrant pain radiating to the right shoulder, precipitated by fatty meals. Ultrasonography shows multiple small echogenic foci with posterior shadowing packed inside the gallbladder. At cholecystectomy the opened gallbladder contains the numerous hard, black, faceted stones shown in the image. These are most likely:",
+        stem: "A 29-year-old woman has recurrent right-upper-quadrant pain radiating to the right shoulder after fatty meals. Ultrasonography shows multiple echogenic foci with posterior shadowing in the gallbladder. At cholecystectomy, the opened gallbladder is shown. The stones are most likely:",
         options: ["Black pigment stones", "Brown pigment stones", "Mixed stones from gallbladder infection", "Cholesterol stones"],
     },
     {
@@ -2440,7 +2440,7 @@ const PAIRS = [
         credit: "Manuel Medina (Flickr)",
         licence: "Public domain",
         sourceUrl: "https://www.flickr.com/photos/97815254@N06/9181725786/",
-        stem: "A 27-year-old woman attends for routine cervical screening on day 21 of her menstrual cycle. She is entirely asymptomatic, has no abnormal discharge, and her cervix looks normal on speculum examination. The laboratory reports a cellular smear dominated by large glycogen-rich intermediate squamous cells in folded sheets, many ruptured and lysed, floating in a background crowded with lactobacilli. No koilocytic halos, no clue-cell coating and no fungal pseudohyphae are seen. This finding is:",
+        stem: "A 27-year-old woman attends routine cervical screening on day 21 of her menstrual cycle. She is asymptomatic, has no abnormal discharge, and cervical examination is normal. The Pap smear is shown. This finding is:",
         options: ["Physiological (normal luteal-phase cytolysis)", "Bacterial vaginosis with clue cells", "Candida infection with pseudohyphae", "CIN 1 / koilocytic change"],
     },
     {
@@ -2462,7 +2462,7 @@ const PAIRS = [
         credit: "Dr Frank Gaillard/Radiopaedia (Wikimedia Commons)",
         licence: "CC BY-SA 3.0",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:RicketsXray.jpg",
-        stem: "An 18-month-old toddler who has been exclusively breastfed without vitamin D supplementation is brought for bowing of the legs and swelling of both wrists. He sits late, has frontal bossing, and a rachitic rosary at the costochondral junctions. The wrist radiograph is shown. Serum calcium is low-normal, phosphate is low, alkaline phosphatase is markedly raised, and parathyroid hormone is elevated. The most likely diagnosis is:",
+        stem: "An 18-month-old toddler is brought with bowing of the legs and swelling of both wrists. Frontal bossing and costochondral swelling are present, and the wrist radiograph is shown. Serum calcium is low-normal, phosphate is low, alkaline phosphatase is markedly raised, and parathyroid hormone is elevated. The most likely diagnosis is:",
         options: ["Achondroplasia", "X-linked hypophosphataemic rickets", "Scurvy", "Vitamin D deficiency rickets"],
     },
     {
@@ -2484,7 +2484,7 @@ const PAIRS = [
         credit: "Hamad Madi et al., Annals of Thoracic Surgery (Directive Publications), 2026",
         licence: "CC BY (Creative Commons Attribution)",
         sourceUrl: "https://doi.org/10.52338/aots.2026.5747",
-        stem: "A 68-year-old man with type 2 diabetes and hypertension wakes up two hours ago with sudden, complete, painless loss of vision in his left eye. He describes it as a curtain of grey with no flashes, floaters or pain, and there has been no preceding transient episode. Visual acuity is counting fingers with a relative afferent pupillary defect, and the dilated fundus photograph is shown. What is the diagnosis?",
+        stem: "A 68-year-old man with type 2 diabetes and hypertension wakes with sudden, complete, painless loss of vision in his left eye. Visual acuity is counting fingers, and a relative afferent pupillary defect is present. The dilated fundus photograph is shown. What is the diagnosis?",
         options: ["Central retinal vein occlusion", "Central retinal artery occlusion", "Rhegmatogenous retinal detachment", "Vitreous haemorrhage"],
     },
     {
@@ -2506,7 +2506,7 @@ const PAIRS = [
         credit: "Michael Hawke MD (Wikimedia Commons)",
         licence: "CC BY 4.0",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Attic_Cholesteatoma.jpg",
-        stem: "A 38-year-old man presents with years of foul-smelling, blood-stained right ear discharge and progressive conductive hearing loss. Otoscopy shows a small perforation in the attic (pars flaccida) of the tympanic membrane with granulation tissue and whitish keratin debris, as shown in the image. The pars tensa is intact. This attic defect carries a high risk of:",
+        stem: "A 38-year-old man presents with years of foul-smelling, blood-stained right ear discharge and progressive conductive hearing loss. Otoscopy is shown and the pars tensa is intact. This attic defect carries a high risk of:",
         options: ["Glomus tympanicum arising from the promontory", "Otitis externa confined to the canal skin", "Acquired cholesteatoma with scutum and incus erosion", "Benign central perforation healing spontaneously"],
     },
     {
@@ -2572,7 +2572,7 @@ const PAIRS = [
         credit: "Wikimedia Commons",
         licence: "CC BY-SA",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Madura_foot.jpg",
-        stem: "A 52-year-old agricultural worker from Tamil Nadu, who habitually walks barefoot, presents with a slowly enlarging, painless swelling of the foot over 8 years. Examination shows massive tumefaction with multiple discharging sinus tracts, and the discharge contains firm black granules. There is no fever and lymphadenopathy is absent. The grain colour and chronic indolent course most strongly indicate:",
+        stem: "A 52-year-old agricultural worker who habitually walks barefoot presents with a slowly enlarging, painless swelling of the foot over 8 years, with multiple discharging sinus tracts. The lesion is shown. The grain colour and chronic indolent course most strongly indicate:",
         options: ["Cutaneous tuberculosis due to Mycobacterium tuberculosis", "Eumycetoma due to Madurella mycetomatis", "Sporotrichosis due to Sporothrix schenckii", "Actinomycetoma due to Nocardia species"],
     },
     {
@@ -2603,7 +2603,7 @@ const PAIRS = [
     {
         /* Real-media pair (2026-12-26): rotating helical 3D DSA loop.
            Canonical record: ~/mcq-bank/worked-examples/helical-3d-dsa-radiology-001/mcq.json */
-        dept: "Radiology", subjectCode: "RADIOLOGY", topic: "Radiological Investigations", diff: 2,
+        dept: "Radiology", subjectCode: "RADIOLOGY", topic: "Radiological Investigations", diff: 1,
         concept: "Digital subtraction angiography principle",
         cognitiveTask: "interpretation", supportedCompetencies: ["Mechanism", "Recognition"],
         mediaKind: "video",
@@ -2620,7 +2620,7 @@ const PAIRS = [
         credit: "He et al., Radiological Society of North America (Radiology 2026)",
         licence: "CC BY 4.0",
         sourceUrl: "https://doi.org/10.1148/radiol.260398",
-        stem: "In the neurointerventional suite, a patient with bilateral carotid disease undergoes a single-injection helical three-dimensional angiogram covering the aortic arch to the vertex. The rotating maximum-intensity-projection reconstruction flows continuously on screen, arteries blazing white against black \u2014 yet the dense petrous temporal bone and skull base that encase the carotid siphon have completely vanished, even though every vessel segment passes straight through bone. The principal reason for this absence of bone is that digital subtraction angiography:",
+        stem: "A patient with bilateral carotid disease undergoes helical three-dimensional digital subtraction angiography from the aortic arch to the vertex. The rotating reconstruction is shown. The principal reason the dense skull base is absent from the image is that digital subtraction angiography:",
         options: [
             "Uses ultrasound instead of X-rays to image the vessels",
             "Subtracts a pre-contrast mask image from post-contrast images, removing structures unchanged between them",
@@ -3530,9 +3530,9 @@ const TRIAL_MCQS = [
     },
     {
         id: "trial-path-04", subjectCode: "PATHOLOGY", dept: "Pathology",
-        topic: "Neoplasia", concept: "Tumour suppressor genes (VHL/RB1/APC)", diff: 2,
+        topic: "Neoplasia", concept: "Tumour suppressor genes (VHL/RB1/APC)", diff: 1,
         format: "single_best_answer", cognitiveTask: "recall",
-        stem: "Clear-cell renal cell carcinoma characteristically shows loss of which tumour suppressor gene on chromosome 3p?",
+        stem: "A renal tumour shows clear-cell morphology with loss of heterozygosity at chromosome 3p. The tumour suppressor gene most likely lost is:",
         options: ["RB1", "WT1", "VHL", "APC"],
         answer: "C",
         debrief: {
@@ -3637,7 +3637,7 @@ const TRIAL_MCQS = [
     /* ---------------- Pharmacology (+3, incl. 1 matching primary) ---------------- */
     {
         id: "trial-pharm-01-matching", subjectCode: "PHARMACOLOGY", dept: "Pharmacology",
-        topic: "ANS Pharmacology", concept: "Autonomic drugs matching", diff: 2,
+        topic: "ANS Pharmacology", concept: "Autonomic drugs matching", diff: 1,
         format: "matching", cognitiveTask: "matching",
         matchingPairs: [
             { left: "Pilocarpine", right: "Direct muscarinic agonist \\u2014 miosis, salivation", answer: "A" },
@@ -3663,9 +3663,9 @@ const TRIAL_MCQS = [
     },
     {
         id: "trial-pharm-02", subjectCode: "PHARMACOLOGY", dept: "Pharmacology",
-        topic: "Antimicrobials", concept: "Beta-lactam resistance (MRSA/PBP2a)", diff: 2,
+        topic: "Antimicrobials", concept: "Beta-lactam resistance (MRSA/PBP2a)", diff: 1,
         format: "single_best_answer", cognitiveTask: "mechanism",
-        stem: "A hospital-acquired Staphylococcus aureus bacteraemia isolate is resistant to oxacillin and all other conventional beta-lactams. Resistance is mediated by acquisition of the mecA gene encoding:",
+        stem: "A hospital-acquired Staphylococcus aureus bloodstream isolate is resistant to oxacillin and other conventional beta-lactams. This resistance is mediated principally by:",
         options: ["A beta-lactamase that hydrolyses the beta-lactam ring", "A modified ribosomal target site", "An altered penicillin-binding protein (PBP2a) with low beta-lactam affinity", "An efflux pump that expels antibiotics from the cell"],
         answer: "C",
         debrief: {
@@ -3846,9 +3846,9 @@ const TRIAL_MCQS = [
     },
     {
         id: "trial-anat-02", subjectCode: "ANATOMY", dept: "Anatomy",
-        topic: "Thorax", concept: "Diaphragm openings (T8/T10/T12)", diff: 2,
+        topic: "Thorax", concept: "Diaphragm openings (T8/T10/T12)", diff: 1,
         format: "single_best_answer", cognitiveTask: "recall",
-        stem: "A mnemonic for the three major diaphragmatic openings by vertebral level is '8-10-12': IVC at T8, oesophagus at T10, aorta at T12. The opening that transmits the inferior vena cava is formed by fusion of which diaphragmatic parts?",
+        stem: "The opening transmitting the inferior vena cava is formed by fusion of which diaphragmatic parts?",
         options: ["Costal margin", "Central tendon", "Left crus", "Right crus"],
         answer: "B",
         debrief: {
@@ -3913,9 +3913,9 @@ const TRIAL_MCQS = [
     },
     {
         id: "trial-phys-02", subjectCode: "PHYSIOLOGY", dept: "Physiology",
-        topic: "Neurophysiology", concept: "Resting membrane potential (K+ leak)", diff: 2,
+        topic: "Neurophysiology", concept: "Resting membrane potential (K+ leak)", diff: 1,
         format: "single_best_answer", cognitiveTask: "mechanism",
-        stem: "Intracellular recording from a resting neuron shows \\u221270 mV. The dominant ionic conductance responsible for maintaining this potential is leakage of:",
+        stem: "At a resting membrane potential of −70 mV, the dominant ionic conductance maintaining the potential is leakage of:",
         options: ["Chloride ions", "Sodium ions", "Calcium ions", "Potassium ions"],
         answer: "D",
         debrief: {
@@ -3954,9 +3954,9 @@ const TRIAL_MCQS = [
     /* ---------------- Biochemistry (+2) ---------------- */
     {
         id: "trial-biochem-01", subjectCode: "BIOCHEMISTRY", dept: "Biochemistry",
-        topic: "Enzymes", concept: "Competitive inhibition kinetics", diff: 2,
+        topic: "Enzymes", concept: "Competitive inhibition kinetics", diff: 1,
         format: "single_best_answer", cognitiveTask: "mechanism",
-        stem: "In an enzyme kinetics experiment, adding a competitive inhibitor to a substrate-saturated assay produces which change in the Lineweaver\u2013Burk plot?",
+        stem: "When a competitive inhibitor is added to an enzyme assay, how do Km and Vmax change?",
         options: ["Km increases, Vmax unchanged", "Km decreases, Vmax decreases", "Both Km and Vmax unchanged", "Vmax increases, Km unchanged"],
         answer: "A",
         debrief: {
@@ -4038,7 +4038,7 @@ const TRIAL_MCQS = [
         id: "trial-ortho-01", subjectCode: "ORTHOPAEDICS", dept: "Orthopaedics",
         topic: "Trauma", concept: "Posterior hip dislocation deformity", diff: 2,
         format: "single_best_answer", cognitiveTask: "interpretation",
-        stem: "A 31-year-old man is brought in after a road traffic accident in which his flexed knee struck the dashboard. The right lower limb is shortened, adducted and internally rotated, and the femoral head is palpable in the buttock. This is a:",
+        stem: "A 31-year-old man is brought in after a road traffic accident in which his flexed knee struck the dashboard. The right lower limb is shortened, adducted and internally rotated. This is a:",
         options: ["Posterior dislocation of the hip", "Central fracture-dislocation of the acetabulum", "Fracture neck of femur", "Anterior dislocation of the hip"],
         answer: "A",
         debrief: {
@@ -4078,7 +4078,7 @@ const TRIAL_MCQS = [
         id: "trial-derm-01", subjectCode: "DERMATOLOGY", dept: "Dermatology",
         topic: "Vesiculobullous Disorders", concept: "Pemphigus vulgaris (suprabasal split)", diff: 2,
         format: "single_best_answer", cognitiveTask: "mechanism",
-        stem: "A 52-year-old man presents with painful flaccid bullae and erosions involving the oral mucosa and trunk. Nikolsky sign is positive. Histopathology shows suprabasal acantholysis with a 'tombstone' basal layer. The autoantibodies target:",
+        stem: "A 52-year-old man presents with painful flaccid bullae and erosions involving the oral mucosa and trunk. Nikolsky sign is positive, and histopathology shows suprabasal acantholysis. The autoantibodies target:",
         options: ["Desmocollin", "BP180 (BPAG2)", "Type VII collagen", "Desmoglein 3"],
         answer: "D",
         debrief: {
@@ -4096,9 +4096,9 @@ const TRIAL_MCQS = [
     },
     {
         id: "trial-psych-01", subjectCode: "PSYCHIATRY", dept: "Psychiatry",
-        topic: "Depression", concept: "Melancholic depression features", diff: 2,
+        topic: "Depression", concept: "Melancholic depression features", diff: 1,
         format: "single_best_answer", cognitiveTask: "interpretation",
-        stem: "A 58-year-old woman with severe depression shows marked anhedonia unresponsive even to usually pleasurable events, early-morning waking at 3 a.m., diurnal variation with worsening in the morning, psychomotor retardation, and significant weight loss. This symptom cluster is most characteristic of:",
+        stem: "A severely depressed patient has profound anhedonia, early-morning waking, diurnal variation, psychomotor retardation, and weight loss. This presentation is most characteristic of:",
         options: ["Bipolar II hypomania", "Melancholic depression", "Persistent depressive disorder (dysthymia)", "Adjustment disorder"],
         answer: "B",
         debrief: {
@@ -4118,7 +4118,7 @@ const TRIAL_MCQS = [
         id: "trial-ophth-01", subjectCode: "OPHTHALMOLOGY", dept: "Ophthalmology",
         topic: "Glaucoma", concept: "Acute angle-closure crisis", diff: 2,
         format: "single_best_answer", cognitiveTask: "diagnosis",
-        stem: "A 67-year-old hypermetropic woman presents at midnight with a painful red eye, blurred vision with haloes around lights, nausea, and a mid-dilated pupil unreactive to light. The cornea is hazy. The most likely diagnosis is:",
+        stem: "A 67-year-old hypermetropic woman presents at midnight with a painful red eye, blurred vision with haloes around lights, and a mid-dilated pupil unreactive to light. The cornea is hazy. The most likely diagnosis is:",
         options: ["Anterior uveitis", "Acute angle-closure glaucoma", "Acute conjunctivitis", "Endophthalmitis"],
         answer: "B",
         debrief: {
