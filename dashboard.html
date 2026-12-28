@@ -5937,6 +5937,13 @@ function initDashboardAttempt() {
            replay, the boot flow lands on the dashboard home instead. */
         if (readAttemptHistory()[pairIdx])
             return false;
+        /* Single-pending guard (owner 2026-12-28): if any served-but-
+           unattempted MCQ already exists, the bait must not become a
+           second pending. The boot flow lands home and Continue
+           Practice resumes the existing pending instead. */
+        const histNow = readAttemptHistory();
+        if (readServed().pairIndices.some((i) => !(i in histNow)))
+            return false;
         const served = markServed(pairIdx);
         served.baitIndex = pairIdx;
         writeJSON(DASH_SERVED_KEY, served);
@@ -7021,7 +7028,17 @@ function initDashboardLibrary(onPractice) {
             return true;
         });
         const history = dashLibReadHistory();
-        must("libCards").innerHTML = list
+        /* Single-pending visibility (owner 2026-12-28): only the oldest
+           served-but-unattempted MCQ (FIFO) renders as the one
+           Continue Practice card; any other pending records stay hidden
+           until it is attempted, then the next surfaces. Attempted cards
+           (Review) always render. */
+        const activePendingIdx = servedIndices.find((i) => !history[i]);
+        const visibleList = list.filter((item) => {
+            const idx = pairs.indexOf(item);
+            return !!history[idx] || idx === activePendingIdx;
+        });
+        must("libCards").innerHTML = visibleList
             .map((item) => {
             const idx = pairs.indexOf(item);
             /* Only real confirmed history sets card state. Served but
@@ -7071,9 +7088,9 @@ function initDashboardLibrary(onPractice) {
                 `<p class="minicard__stem">${item.stem}</p>${foot}${practice}</article>`);
         })
             .join("");
-        must("libEmpty").hidden = list.length > 0;
+        must("libEmpty").hidden = visibleList.length > 0;
         must("libCount").textContent =
-            `Showing ${list.length} of ${servedIndices.length} served questions`;
+            `Showing ${visibleList.length} of ${servedIndices.length} served questions`;
     }
     function renderWeak() {
         const rows = DASH_HOME_DATA.weak.slice().sort((a, b) => a.pct - b.pct).slice(0, 3);
