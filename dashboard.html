@@ -2421,7 +2421,7 @@ const PAIRS = [
         licence: "CC BY 3.0",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Gallstones.jpg",
         stem: "A 29-year-old woman has recurrent right-upper-quadrant pain radiating to the right shoulder after fatty meals. Ultrasonography shows multiple echogenic foci with posterior shadowing in the gallbladder. At cholecystectomy, the opened gallbladder is shown. The stones are most likely:",
-        options: ["Black pigment stones", "Brown pigment stones", "Mixed stones from gallbladder infection", "Cholesterol stones"],
+        options: ["Black pigment stones", "Brown pigment stones", "Mixed stones", "Cholesterol stones"],
     },
     {
         /* Real-media pair (2026-12-26): enhanced luteal-phase Pap smear.
@@ -3095,7 +3095,7 @@ const DASH_EXPLANATIONS = {
             { key: "A", label: "Black pigment stones", tier: "correct", reasoning: "Haemolysis-derived calcium bilirubinate: small, hard, black, faceted and numerous in a sterile gallbladder." },
             { key: "D", label: "Cholesterol stones", tier: "secondary", reasoning: "Usually larger yellow-tan stones from supersaturated bile (obesity, pregnancy, rapid weight loss), wrong colour and wrong host here.", trapType: "anchoring", temptation: "Cholesterol stones are the default 'gallstone' most students picture." },
             { key: "B", label: "Brown pigment stones", tier: "secondary", reasoning: "Brown stones are soft and earthy, forming in infected stagnant bile via bacterial beta-glucuronidase, ducts/cholangitis, not this sterile packed gallbladder.", trapType: "near_miss_anatomy", temptation: "Both are 'pigment stones', so the black/brown sub-distinction gets skipped." },
-            { key: "C", label: "Mixed stones from gallbladder infection", tier: "fatal", reasoning: "Primary gallbladder infection does not manufacture faceted black bilirubinate stones; infection follows brown-pigment stasis, not precedes black stones.", trapType: "premature_closure", temptation: "Stones plus pain is closed as 'infected gallbladder' without asking what the stones are made of." },
+            { key: "C", label: "Mixed stones", tier: "secondary", reasoning: "Mixed cholesterol-pigment-calcium carbonate stones are typically yellow-tan, layered and form in a normally emptying gallbladder. They do not produce a packed, sterile gallbladder of small, hard, black faceted calculi; infection favours brown pigment stones in stagnant bile, not black pigment.", trapType: "premature_closure", temptation: "Stones plus pain gets closed as an infected gallbladder without asking what the stones are made of." },
         ],
         source: "Source to verify: standard surgery references: gallstone types, black pigment (haemolysis), brown pigment (stasis/bacterial deconjugation), cholesterol (supersaturation).",
     },
