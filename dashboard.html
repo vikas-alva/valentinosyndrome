@@ -768,6 +768,7 @@ ul{margin:0;padding:0;list-style:none;}
 }
 .modal__close:hover{background:var(--bg-section);color:var(--text-primary);}
 .modal__card h3{font-size:24px;margin-bottom:8px;}
+#welcomeHandle{margin:0 0 8px;font-size:16px;font-weight:600;color:var(--crimson);overflow-wrap:anywhere;}
 .modal__card > div > p{font-size:15px;color:var(--text-secondary);margin-bottom:22px;}
 .field{position:relative;margin-bottom:14px;}
 .field label{
@@ -1561,6 +1562,7 @@ ul{margin:0;padding:0;list-style:none;}
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
     <h3 id="welcomeTitle">Welcome back</h3>
+    <p id="welcomeHandle" style="display:none"></p>
     <p id="welcomeText">Pick up where you left off.</p>
     <div class="handleactions">
       <button class="btn btn--secondary" type="button" id="welcomeDismiss">Not now</button>
@@ -7483,9 +7485,10 @@ function initHandlePicker(onChosen) {
     }
     function showWelcomeCard(handle) {
         const modal = must("welcomeModal");
-        must("welcomeTitle").textContent = handle
-            ? `Welcome back, ${handle}`
-            : "Welcome back";
+        must("welcomeTitle").textContent = "Welcome back";
+        const handleEl = must("welcomeHandle");
+        handleEl.textContent = handle ?? "";
+        handleEl.style.display = handle ? "" : "none";
         const pending = pendingServingCount();
         must("welcomeText").textContent =
             pending > 0
