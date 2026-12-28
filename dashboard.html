@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Dashboard — Valentino Syndrome</title>
+<title>Dashboard | Valentino Syndrome</title>
 <meta name="description" content="Valentino Syndrome dashboard: preparation overview, question library, and practice attempt." />
 <meta name="robots" content="noindex" />
 <!--
-  DASHBOARD — phase 1: the question-attempt screen only.
+  DASHBOARD, phase 1: the question-attempt screen only.
   Structure proposal (handover §8.2): one sibling file like legal.html /
-  company.html, tokens copied verbatim, no router — future screens
+  company.html, tokens copied verbatim, no router, future screens
   (Library, Progress) become further view sections in this file, toggled
   by TypeScript. The explanation reveals in place below the attempt card
   so the media, stem and picked answer stay in context.
@@ -22,7 +22,7 @@
 
 <style>
 /* ============================================================
-   TOKENS — identical to index.html / legal.html.
+   TOKENS, identical to index.html / legal.html.
    Keep in sync by hand. (No .dark block: dead code on the
    landing page, deliberately not carried over.)
    ============================================================ */
@@ -99,13 +99,13 @@ ul{margin:0;padding:0;list-style:none;}
 }
 .lead{font-size:18px;color:var(--text-secondary);line-height:1.7;}
 
-/* Continuous dot texture over the uniform ground — same data URI as landing. */
+/* Continuous dot texture over the uniform ground, same data URI as landing. */
 .dashmain,.footer{
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><circle cx='1.2' cy='1.2' r='1.2' fill='%231C1917' fill-opacity='0.055'/></svg>");
 }
 
 /* ============================================================
-   LOGO / NAV / BUTTONS — mirrored from the landing page
+   LOGO / NAV / BUTTONS, mirrored from the landing page
    ============================================================ */
 .logo{position:relative;display:block;width:199.47px;height:56.19px;}
 .logo img{position:absolute;left:-.35px;top:2.65px;width:194.74px;height:auto;}
@@ -221,7 +221,7 @@ ul{margin:0;padding:0;list-style:none;}
 @media (prefers-reduced-motion: reduce){.expl.is-revealing{animation:none;}}
 
 /* ============================================================
-   EXPLANATION — Anatomy panels (apanel / atable), copied.
+   EXPLANATION, Anatomy panels (apanel / atable), copied.
    Tier text is plain colour-coded type: no badge boxes.
    ============================================================ */
 .expl{padding:32px 0 8px;scroll-margin-top:calc(var(--nav-h) + 16px);}
@@ -260,7 +260,7 @@ ul{margin:0;padding:0;list-style:none;}
 .apanel__source{font-size:12.5px;line-height:1.55;color:var(--text-muted);border-top:1px solid var(--divider);padding-top:12px;}
 .apanel__source b{color:var(--text-secondary);font-weight:600;}
 
-/* PLAIN ATTEMPT — Method question panel (no media plate, no tucked
+/* PLAIN ATTEMPT, Method question panel (no media plate, no tucked
    card). Tapping an option only selects it; Confirm locks the set and
    reveals the tier label beside every option; the correct row takes
    the accent selection state, a wrong pick takes the error state. */
@@ -346,10 +346,10 @@ ul{margin:0;padding:0;list-style:none;}
 }
 
 /* ============================================================
-   DASHBOARD HOME — post-login surface. Every element below is
+   DASHBOARD HOME, post-login surface. Every element below is
    a landing-page component reused (apanel, chip, seg, weak
    bars, atable, badge, btn); layout is stacked sections in
-   the page flow, left-aligned — no admin-template chrome.
+   the page flow, left-aligned, no admin-template chrome.
    ============================================================ */
 .btn--ghost{background:transparent;color:var(--text-secondary);padding-left:12px;padding-right:12px;}
 .btn--ghost:hover{color:var(--text-primary);}
@@ -390,7 +390,7 @@ ul{margin:0;padding:0;list-style:none;}
 .tiledetail:focus{outline:none;}
 @media (max-width:980px){ #dashWeak{grid-template-columns:minmax(0,1fr);} }
 
-/* Weak-topic bars — Library mock rows, reused. */
+/* Weak-topic bars, Library mock rows, reused. */
 .weak__row{margin-bottom:14px;}
 .weak__lab{display:flex;justify-content:space-between;font-size:13px;color:var(--text-secondary);margin-bottom:6px;}
 .weak__lab b{font-weight:600;color:var(--text-primary);}
@@ -421,7 +421,7 @@ ul{margin:0;padding:0;list-style:none;}
 .revrow__due{font-size:12.5px;font-weight:600;color:var(--text-secondary);white-space:nowrap;}
 .revrow__btn{min-height:44px;padding:8px 18px;}
 
-/* Tier lock panel — inset surface, brand eyebrow, pricing link. */
+/* Tier lock panel, inset surface, brand eyebrow, pricing link. */
 .lockpanel{
   background:var(--bg-section);border:1px solid var(--divider);border-radius:var(--radius-lg);
   padding:20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;
@@ -433,12 +433,12 @@ ul{margin:0;padding:0;list-style:none;}
 .traj{width:100%;height:auto;display:block;}
 .backlink{padding-top:18px;}
 
-/* TOPPER LAYER — advanced analytics. Same tokens and panels;
+/* TOPPER LAYER, advanced analytics. Same tokens and panels;
    variety comes from the data forms (gauge, heatmap cells,
    quadrant scatter, calendar grid, column chart), drawn
-   natively in SVG/CSS — no chart library. */
+   natively in SVG/CSS, no chart library. */
 /* Readiness progress: crimson fill with a white end-dot ringed in
-   crimson — the same marker as the trajectory graph points. */
+   crimson, the same marker as the trajectory graph points. */
 .readyrow{display:flex;align-items:center;gap:18px;}
 .readyamt{font-family:var(--font-display);font-size:42px;font-weight:600;letter-spacing:-.02em;line-height:1;color:var(--crimson);white-space:nowrap;}
 .readyamt span{font-size:15px;color:var(--text-muted);letter-spacing:0;}
@@ -540,7 +540,7 @@ ul{margin:0;padding:0;list-style:none;}
   .navlink-logout{display:block;padding:13px 0;font-size:16px;border-bottom:1px solid var(--divider);color:var(--text-secondary);text-align:left;background:none;border-left:0;border-right:0;border-top:0;cursor:pointer;font-family:inherit;}
 }
 
-/* BOARD — the Overview section is a 12-column infographic grid that
+/* BOARD, the Overview section is a 12-column infographic grid that
    fits the first viewport at desktop: KPI strip, readiness /
    trajectory / consistency row, then compact summary tiles.
    Detail panels remain below as drill-down sections. */
@@ -604,7 +604,7 @@ ul{margin:0;padding:0;list-style:none;}
   .dashsec__head h3{font-size:20px;}
 }
 
-/* ALIGNMENT SYSTEM (home surface) — one anatomy everywhere:
+/* ALIGNMENT SYSTEM (home surface), one anatomy everywhere:
    uniform panel padding, fixed head and description zones,
    fixed bar geometry (label column, value column, row height),
    distributed rows in detail pairs, fixed table columns and
@@ -647,7 +647,7 @@ ul{margin:0;padding:0;list-style:none;}
 #dashOverview .bars{flex:1;display:flex;flex-direction:column;}
 #dashOverview .cbar{flex:1;}
 
-/* LIBRARY VIEW — home page Library mock elements, reused:
+/* LIBRARY VIEW, home page Library mock elements, reused:
    pill search, filter chips, segmented control, mini cards
    with attempt state. */
 .libapp{background:var(--bg-surface);border:1px solid var(--divider);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);overflow:hidden;margin-top:8px;}
@@ -716,7 +716,7 @@ ul{margin:0;padding:0;list-style:none;}
   .fchip{min-height:44px;display:inline-flex;align-items:center;}
 }
 
-/* CARD BUTTONS — no pills inside cards (they add noise). Word
+/* CARD BUTTONS, no pills inside cards (they add noise). Word
    buttons in cards are plain underlined text: crimson for
    secondary actions, accent for the primary action in the card.
    The only pill left on the dashboard is Logout in the nav
@@ -732,13 +732,13 @@ ul{margin:0;padding:0;list-style:none;}
 .apanel .btn--secondary:hover,.minicard .btn--secondary:hover,.qcard .btn--secondary:hover,.lockpanel .btn--secondary:hover{background:none;box-shadow:none;color:var(--crimson);opacity:.85;}
 .tilebtn{text-decoration:underline;text-underline-offset:3px;}
 /* Question footer: Confirm / Explanation / Next share one brand colour
-   (owner decision 2026-12-23 — no primary/secondary split in this row). */
+   (owner decision 2026-12-23, no primary/secondary split in this row). */
 .apanel .qfoot .btn--primary,.apanel .qfoot .btn--secondary{color:var(--crimson);}
 .apanel .qfoot .btn--primary:hover,.apanel .qfoot .btn--secondary:hover{background:none;color:var(--crimson);opacity:.85;}
 .apanel .qfoot .btn--primary:disabled{color:var(--text-muted);opacity:1;}
 
 /* ============================================================
-   FOOTER — slim product footer (not the marketing footer)
+   FOOTER, slim product footer (not the marketing footer)
    ============================================================ */
 .footer{border-top:1px solid var(--divider);padding:36px 0 32px;margin-top:56px;}
 .dashfoot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
@@ -748,7 +748,7 @@ ul{margin:0;padding:0;list-style:none;}
 .footer__note{margin-top:28px;padding-top:20px;border-top:1px solid var(--divider);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);}
 
 /* ============================================================
-   MODAL + TOAST — landing modal, gate-spec adjustments:
+   MODAL + TOAST, landing modal, gate-spec adjustments:
    44px close target, 16px email input (no iOS zoom).
    ============================================================ */
 .modal{
@@ -819,7 +819,7 @@ ul{margin:0;padding:0;list-style:none;}
 .toast.show{opacity:1;transform:translateY(0);}
 
 /* ============================================================
-   RESPONSIVE — same breakpoints as the landing page:
+   RESPONSIVE, same breakpoints as the landing page:
    ≤959 hero stacks (plate, static caption, card, no overlap);
    ≤760 nav collapses, section token 40px.
    ============================================================ */
@@ -862,7 +862,7 @@ ul{margin:0;padding:0;list-style:none;}
 <body>
 
 <!-- ==========================================================
-     NAV — mirrors legal.html / company.html chrome; section
+     NAV, mirrors legal.html / company.html chrome; section
      links return to the landing page until dashboard views
      exist. Actions open the sign-up gate.
      ========================================================== -->
@@ -894,7 +894,7 @@ ul{margin:0;padding:0;list-style:none;}
 <main class="dashmain">
 
 <!-- ==========================================================
-     DASHBOARD HOME — post-login landing surface. Sections
+     DASHBOARD HOME, post-login landing surface. Sections
      render from a JSON-shaped payload (dashboard-home-data.ts);
      in the product that payload comes from Supabase, media
      from Cloudflare storage. Tier preview below is a
@@ -908,7 +908,7 @@ ul{margin:0;padding:0;list-style:none;}
           <p class="eyebrow">Dashboard: <span id="planEyebrow">Topper</span></p>
           <p class="planline">Current plan: <b id="planQuota">300/day</b></p>
         </div>
-        <button type="button" class="dashhandle" id="navHandle" title="Your Valentino Syndrome username — click to change" hidden></button>
+        <button type="button" class="dashhandle" id="navHandle" title="Your Valentino Syndrome username. Click to change it" hidden></button>
       </div>
       <div class="todaystrip">
         <p class="todaystrip__line" id="todayLine">Pick up where you left off.</p>
@@ -1231,7 +1231,7 @@ ul{margin:0;padding:0;list-style:none;}
               </div>
               <div class="planform__row"><span class="planform__lab">Exam date <span style="text-transform:none;font-weight:400;">(optional)</span></span>
                 <input type="date" id="planExamDate" class="planform__input" aria-label="Exam date">
-                <p class="weak__note">Used for pacing only — never as a score prediction.</p>
+                <p class="weak__note">Used for pacing only, never as a score prediction.</p>
               </div>
               <button type="button" class="btn btn--secondary" id="planSave">Save my plan</button>
             </div>
@@ -1315,7 +1315,7 @@ ul{margin:0;padding:0;list-style:none;}
   </div>
 </section>
 
-<!-- LIBRARY — search and browse the question bank, in the home page
+<!-- LIBRARY, search and browse the question bank, in the home page
      Library mock's format: search bar, subject chips, difficulty
      segment, live count, attempt-state mini cards. -->
 <section id="viewLibrary" aria-label="Library" hidden>
@@ -1365,7 +1365,7 @@ ul{margin:0;padding:0;list-style:none;}
 <div id="viewAttempt" hidden>
 
 <!-- ==========================================================
-     ATTEMPT — plain Method panels: question panel on top,
+     ATTEMPT, plain Method panels: question panel on top,
      explanation panel below, revealed on Confirm. No media
      plate, no CTA gate: tapping an option only selects it, Confirm
      locks the set, shows CORRECT/SECONDARY/FATAL beside every
@@ -1484,7 +1484,7 @@ ul{margin:0;padding:0;list-style:none;}
 </footer>
 
 <!-- ==========================================================
-     SIGN-UP GATE — contextual title set by the caller; the
+     SIGN-UP GATE, contextual title set by the caller; the
      picked answer is shown in the context line and preserved.
      ========================================================== -->
 <div class="modal" id="signupModal" role="dialog" aria-modal="true" aria-labelledby="signupTitle">
@@ -1536,7 +1536,7 @@ ul{margin:0;padding:0;list-style:none;}
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
     <h3 id="handleTitle">Choose your username</h3>
-    <p id="handleIntro">This is your Valentino Syndrome username, generated from your number story. Tap Refresh for a new one — names you don&rsquo;t pick are never saved.</p>
+    <p id="handleIntro">This is your Valentino Syndrome username, generated from your number story. Tap Refresh for a new one. Names you don&rsquo;t pick are never saved.</p>
     <div id="handleUserSection">
       <div class="handlecandidate" id="handleCandidate">Generating&hellip;</div>
     </div>
@@ -1544,7 +1544,7 @@ ul{margin:0;padding:0;list-style:none;}
       <label for="handlePassword">Set a password</label>
       <input type="password" id="handlePassword" placeholder="At least 6 characters" autocomplete="new-password">
       <span class="err">Use at least 6 characters.</span>
-      <p class="handlenote">Email accounts use this password (or a magic link) to sign in. Google accounts sign in with Google — no password needed.</p>
+      <p class="handlenote">Email accounts use this password (or a magic link) to sign in. Google accounts sign in with Google. No password needed.</p>
     </div>
     <div class="handleactions">
       <button class="btn btn--secondary" type="button" id="handleRefresh">Refresh</button>
@@ -1552,7 +1552,7 @@ ul{margin:0;padding:0;list-style:none;}
     </div>
     <p class="handleerr" id="handleError" hidden></p>
     <button type="button" class="pwdalt" id="handleBack" hidden>Back to username</button>
-    <button type="button" class="pwdalt" id="handleCancel" hidden>Cancel &mdash; keep my current username</button>
+    <button type="button" class="pwdalt" id="handleCancel" hidden>Keep my current username</button>
   </div>
 </div>
 
@@ -1565,7 +1565,7 @@ ul{margin:0;padding:0;list-style:none;}
     <p id="welcomeHandle" style="display:none"></p>
     <p id="welcomeText">Pick up where you left off.</p>
     <div class="handleactions">
-      <button class="btn btn--secondary" type="button" id="welcomeDismiss">Not now</button>
+      <button class="btn btn--secondary" type="button" id="welcomeDismiss">Dashboard</button>
       <button class="btn btn--primary" type="button" id="welcomeContinue" hidden>Continue Practice</button>
     </div>
   </div>
@@ -1615,7 +1615,7 @@ function mustOne(selector) {
  */
 /* Demo mode for the static GitHub Pages test publish (scripts/
    publish-test.mjs flips this to true in the published copies only):
-   auth calls become local simulations — no network, no account. */
+   auth calls become local simulations, no network, no account. */
 const VS_DEMO_MODE = false;
 const VS_AUTH_URL = "https://ddenquordpfqqaegxssc.supabase.co";
 const VS_AUTH_PUBLISHABLE_KEY = "sb_publishable_vhInHu2vQjez_Vt7FKyg7g_ukfqfycj";
@@ -1711,7 +1711,7 @@ async function vsAuthTokenRequest(grantType, body) {
 }
 /**
  * Send a magic-link email using the implicit return flow: the link
- * lands on redirectTo exactly as given (no extra query parameters —
+ * lands on redirectTo exactly as given (no extra query parameters,
  * PKCE challenge parameters on it broke Supabase's redirect allow-list
  * matching in dev, falling back to the Site URL) with the session
  * tokens in the URL fragment, which vsAuthCompleteReturn() consumes.
@@ -2020,7 +2020,7 @@ async function vsAuthInsertRows(table, rows, opts) {
 /**
  * Select rows from a public table via PostgREST with the signed-in
  * session (RLS scopes to the user's own rows). Null on any failure or
- * in demo mode — callers fall back to local state.
+ * in demo mode, callers fall back to local state.
  */
 async function vsAuthSelectRows(table, select, order) {
     if (VS_DEMO_MODE)
@@ -2046,7 +2046,7 @@ async function vsAuthSelectRows(table, select, order) {
 }
 /**
  * Call a Postgres RPC (jsonb-returning) with the signed-in session.
- * Null on any failure/demo — callers fall back to local behaviour.
+ * Null on any failure/demo, callers fall back to local behaviour.
  */
 async function vsAuthRpc(name, body) {
     if (VS_DEMO_MODE)
@@ -2158,7 +2158,7 @@ async function vsAuthSignOut() {
 /**
  * Hero: one random media + MCQ pair (of 19, one per department).
  * Only the selected pair's media is ever requested, so a visit costs one
- * still or one short low-bitrate loop — never nineteen. Text for all pairs
+ * still or one short low-bitrate loop, never nineteen. Text for all pairs
  * ships in this file and costs nothing.
  *
  * To attach real art to a pair, set `media` (and optionally `poster`,
@@ -2169,7 +2169,7 @@ async function vsAuthSignOut() {
  *   pos: "50% 38%", credit: "Dr X", licence: "CC BY 4.0",
  *   sourceUrl: "https://…"
  * `pos` sets object-position. `credit`/`licence`/`sourceUrl` are audit
- * fields carried in the payload for the Legal licences register — they are
+ * fields carried in the payload for the Legal licences register, they are
  * never rendered on the image itself (owner decision 2026-12-23).
  */
 const SUBJECTS = [
@@ -2234,7 +2234,7 @@ const PAIRS = [
         alt: "Animated four-chamber view of the human heart contracting through the cardiac cycle on a black background",
         pos: "50% 50%",
         credit: "Wikimedia Commons / Flickr (owner-confirmed free for commercial use)",
-        licence: "Free for commercial use (Wikimedia/Flickr — owner-confirmed 2026-12-26)",
+        licence: "Free for commercial use (Wikimedia/Flickr, owner-confirmed 2026-12-26)",
         sourceUrl: "https://commons.wikimedia.org/",
         stem: "A healthy 21-year-old volunteer with no murmur or cardiovascular disease is examined during a physiology practical while a cardiac-cycle animation is displayed. The animation is synchronised with the recorded heart sounds and the carotid pulse tracing. She has a regular pulse, and heart sounds are heard clearly at the apex. At the moment corresponding to the first heart sound, which event is occurring?",
         options: ["Rapid filling of the ventricles during diastole", "Contraction of the papillary muscles alone", "Closure of the atrioventricular (mitral and tricuspid) valves", "Closure of the aortic and pulmonary valves"],
@@ -2271,7 +2271,7 @@ const PAIRS = [
         cognitiveTask: "interpretation", supportedCompetencies: ["Recognition", "Mechanism"],
         mediaKind: "clinical_photo",
         keyFindings: [
-            "One or two large cyan DNA-dense structures per cell — the nuclei",
+            "One or two large cyan DNA-dense structures per cell, the nuclei",
             "Magenta microtubule meshwork fills the cytoplasm around each nucleus",
             "Cells are densely packed, flattened and irregularly shaped in culture",
         ],
@@ -2280,7 +2280,7 @@ const PAIRS = [
         alt: "Multiphoton fluorescence micrograph of HeLa cells with magenta microtubule cytoskeletons and cyan nuclei on a black background",
         pos: "50% 50%",
         credit: "Wikimedia Commons / Flickr (owner-confirmed free for commercial use)",
-        licence: "Free for commercial use (Wikimedia/Flickr — owner-confirmed 2026-12-26)",
+        licence: "Free for commercial use (Wikimedia/Flickr, owner-confirmed 2026-12-26)",
         sourceUrl: "https://commons.wikimedia.org/",
         stem: "A cell line established from a cervical carcinoma biopsy obtained in 1951 has since been propagated continuously in laboratories worldwide. It retains malignant cytology, grows without contact inhibition, and has been passaged hundreds of times without entering senescence or a proliferative crisis. A fluorescence micrograph of the cultured cells is shown. Unlike normal somatic cells, which have a finite replicative lifespan, these cells show no such limit. Their indefinite proliferation is principally due to:",
         options: ["Reactivation of telomerase maintaining telomere length", "Permanent dependence on exogenous growth factors for survival", "Reversible cellular quiescence with metabolic suppression", "Loss of cyclin-dependent kinase activity"],
@@ -2325,7 +2325,7 @@ const PAIRS = [
         alt: "Bronchial mucus showing fungal hyphae within mucoid impaction associated with Bipolaris species",
         pos: "50% 42%",
         credit: "Flickr/Wikimedia (owner-confirmed free for commercial use)",
-        licence: "Free for commercial use (Wikimedia/Flickr — owner-confirmed 2026-12-26)",
+        licence: "Free for commercial use (Wikimedia/Flickr, owner-confirmed 2026-12-26)",
         sourceUrl: "https://commons.wikimedia.org/",
         stem: "A 34-year-old woman with poorly controlled asthma has recurrent episodes of cough productive of thick mucus plugs and repeated admissions for wheeze. Imaging shows central bronchiectasis with finger-in-glove mucoid impactions, and bronchial mucus microscopy is shown. Aspergillus precipitins and galactomannan are negative, while total IgE is markedly elevated. The most likely organism is:",
         options: [
@@ -2476,7 +2476,7 @@ const PAIRS = [
         mediaKind: "fundus",
         keyFindings: [
             "Pale, oedematous retina from inner-retinal ischaemia",
-            "Cherry-red spot at the macula — the fovea keeps its choroidal colour while surrounding retina infarcts",
+            "Cherry-red spot at the macula, the fovea keeps its choroidal colour while surrounding retina infarcts",
             "Attenuated, thread-like retinal arterioles",
         ],
         finding: "Pale retina with cherry-red spot at the macula (left eye fundus)",
@@ -2552,7 +2552,7 @@ const PAIRS = [
         credit: "NINDS/NIH (Wikimedia Commons)",
         licence: "Public domain",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Pet_scan_of_a_normal_brain.jpg",
-        stem: "A 34-year-old man with chronic schizophrenia is dominated by negative symptoms — avolition, flat affect, poverty of speech, and social withdrawal — with relatively infrequent hallucinations. He has been stable on antipsychotic medication for a year and has no focal neurological signs. As part of a research protocol, cerebral FDG-PET is performed and compared with this normal axial slice, which shows symmetric cortical uptake. In schizophrenia, FDG-PET characteristically demonstrates hypometabolism in which region?",
+        stem: "A 34-year-old man with chronic schizophrenia is dominated by negative symptoms, avolition, flat affect, poverty of speech, and social withdrawal, with relatively infrequent hallucinations. He has been stable on antipsychotic medication for a year and has no focal neurological signs. As part of a research protocol, cerebral FDG-PET is performed and compared with this normal axial slice, which shows symmetric cortical uptake. In schizophrenia, FDG-PET characteristically demonstrates hypometabolism in which region?",
         options: ["Brainstem", "Cerebellum", "Occipital cortex", "Frontal cortex"],
     },
     {
@@ -2674,7 +2674,7 @@ function writeJSON(key, value) {
 }
 /* Bait handoff keys live in localStorage, not sessionStorage: a magic
    link typically opens in a new tab, and sessionStorage does not carry
-   across tabs — the preserved hero pick must survive that hop. */
+   across tabs, the preserved hero pick must survive that hop. */
 function readLocalJSON(key, fallback) {
     try {
         const raw = localStorage.getItem(key);
@@ -2716,7 +2716,7 @@ function shuffled(n) {
  * A shuffled deck lives in sessionStorage: a refresh shows a different pair,
  * and nothing repeats until all 19 have been seen. `?pair=<n>` overrides it,
  * which is how each pair gets reviewed as real assets arrive. The in-page
- * shuffle button calls pickNextPair() — the same deck step without forcing
+ * shuffle button calls pickNextPair(), the same deck step without forcing
  * the `?pair=` override that testing URLs carry.
  */
 function pickFromDeck() {
@@ -2858,7 +2858,7 @@ function initChrome() {
 
 /* ---- dashboard-data.js ---- */
 /**
- * Dashboard attempt screen — explanation data for sample questions,
+ * Dashboard attempt screen, explanation data for sample questions,
  * keyed by department. The question stem/options themselves come from
  * hero-data.ts (getPair by dept); this file adds only what the hero pair
  * model does not carry: the correct answer and the debrief.
@@ -2875,7 +2875,7 @@ function initChrome() {
  * deep dive lives in the vault pathophysiology instead.
  *
  * Tier vocabulary (same as the landing-page Method section): plain
- * colour-coded text, no badge boxes — CORRECT in --success, FATAL in
+ * colour-coded text, no badge boxes, CORRECT in --success, FATAL in
  * --error, SECONDARY in --text-secondary.
  */
 const DASH_EXPLANATIONS = {
@@ -3101,8 +3101,8 @@ const DASH_EXPLANATIONS = {
     },
     "Obstetrics &amp; Gynaecology": {
         answer: "A",
-        verdictNote: "A lactobacillus-dominant smear with glycogenated intermediate cells and cytolysis in an asymptomatic woman is physiology: oestrogenised epithelium sheds glycogen-rich cells, lactobacilli ferment glycogen to lactic acid, and intermediate cells undergo cytolysis — producing normal leukorrhea.",
-        verdictWrong: "Bacterial vaginosis shows clue cells with loss of lactobacilli; Candida shows pseudohyphae with pruritus; Trichomonas shows motile flagellates with inflammation — none match this smear or the asymptomatic presentation.",
+        verdictNote: "A lactobacillus-dominant smear with glycogenated intermediate cells and cytolysis in an asymptomatic woman is physiology: oestrogenised epithelium sheds glycogen-rich cells, lactobacilli ferment glycogen to lactic acid, and intermediate cells undergo cytolysis, producing normal leukorrhea.",
+        verdictWrong: "Bacterial vaginosis shows clue cells with loss of lactobacilli; Candida shows pseudohyphae with pruritus; Trichomonas shows motile flagellates with inflammation, none match this smear or the asymptomatic presentation.",
         reasoning: "Under oestrogen, vaginal epithelium accumulates glycogen. Lactobacilli metabolise it to lactic acid, maintaining pH below 4.5. In the luteal phase, progesterone effect increases intermediate-cell shedding and cytolysis, experienced as physiological white discharge. The smear shows exactly this lactobacillus-dominant pattern without clue cells, pseudohyphae, trichomonads, or inflammation.",
         realityCheckCorrect: "You treated discharge with a normal flora pattern as physiology rather than reflexively diagnosing infection.",
         realityCheckIncorrect: "Discharge alone does not equal infection; the flora pattern and absent inflammation identify physiological leukorrhea, not vaginosis, candiasis, or trichomoniasis.",
@@ -3115,13 +3115,13 @@ const DASH_EXPLANATIONS = {
         vault: {
             pathophysiology: "Oestrogen drives glycogen accumulation in vaginal epithelium; shed glycogenated cells feed lactobacilli, whose lactic acid maintains an acidic barrier against pathogens. Progesterone in the luteal phase promotes intermediate-cell maturation and cytolysis, increasing physiological discharge without inflammation.",
             protocol: "For discharge: inspect for inflammation, measure vaginal pH, perform saline/KOH wet mount and whiff test; reserve NAAT/culture for symptomatic or atypical presentations; treat only proven infection.",
-            rankDiscriminator: "Infection and physiology both cause discharge; the discriminator is flora pattern plus inflammation — lactobacillus dominance without clue cells, hyphae or trichomonads favours physiology.",
+            rankDiscriminator: "Infection and physiology both cause discharge; the discriminator is flora pattern plus inflammation, lactobacillus dominance without clue cells, hyphae or trichomonads favours physiology.",
         },
         ddx: [
             { key: "A", label: "Physiological discharge from oestrogenised, glycogen-rich epithelium with lactobacillus dominance", tier: "correct", reasoning: "Lactobacilli with glycogenated intermediate cells and cytolysis, without inflammation, is the normal luteal-phase pattern producing physiological leukorrhea.", trapType: null, temptation: null },
             { key: "B", label: "Vulvovaginal candidiasis with pseudohyphae", tier: "secondary", reasoning: "Candida causes pruritus with pseudohyphae on microscopy; this patient is asymptomatic without itch.", trapType: "premature_closure", temptation: "White discharge is equated with thrush without microscopy." },
-            { key: "C", label: "Trichomoniasis with motile flagellated organisms", tier: "fatal", reasoning: "Trichomonas causes frothy discharge with inflammation and motile organisms/punctate cervix — absent here.", trapType: "near_miss_anatomy", temptation: "STI discharge is assumed despite a normal examination and flora." },
-            { key: "D", label: "Bacterial vaginosis with clue-cell coating of epithelial cells", tier: "secondary", reasoning: "BV replaces lactobacilli with anaerobes, coats cells as clue cells and raises pH — the opposite flora pattern.", trapType: "anchoring", temptation: "Any discharge is reflexly labelled bacterial vaginosis." },
+            { key: "C", label: "Trichomoniasis with motile flagellated organisms", tier: "fatal", reasoning: "Trichomonas causes frothy discharge with inflammation and motile organisms/punctate cervix, absent here.", trapType: "near_miss_anatomy", temptation: "STI discharge is assumed despite a normal examination and flora." },
+            { key: "D", label: "Bacterial vaginosis with clue-cell coating of epithelial cells", tier: "secondary", reasoning: "BV replaces lactobacilli with anaerobes, coats cells as clue cells and raises pH, the opposite flora pattern.", trapType: "anchoring", temptation: "Any discharge is reflexly labelled bacterial vaginosis." },
         ],
         source: "Source to verify: standard obstetrics and gynaecology references: physiological vaginal discharge, lactobacillus flora and luteal cytolysis on Pap smear.",
     },
@@ -3218,9 +3218,9 @@ const DASH_EXPLANATIONS = {
         answer: "D",
         verdictNote: "FDG-PET studies in schizophrenia characteristically show decreased frontal-lobe glucose metabolism (hypofrontality) relative to the normal scan shown, correlating with negative and cognitive symptoms.",
         verdictWrong: "Occipital, cerebellar, or brainstem hypometabolism is not the classic schizophrenia pattern; frontal hypometabolism is the replicated finding.",
-        reasoning: "FDG uptake tracks regional synaptic glucose use. Compared with controls, schizophrenia — particularly with prominent negative symptoms — shows reduced dorsolateral prefrontal metabolism at rest (hypofrontality). The normal slice shows symmetric high cortical uptake, against which frontal reduction is judged.",
+        reasoning: "FDG uptake tracks regional synaptic glucose use. Compared with controls, schizophrenia, particularly with prominent negative symptoms, shows reduced dorsolateral prefrontal metabolism at rest (hypofrontality). The normal slice shows symmetric high cortical uptake, against which frontal reduction is judged.",
         realityCheckCorrect: "You anchored the imaging correlate to the prefrontal deficits of schizophrenia rather than naming the brightest structure on a normal scan.",
-        realityCheckIncorrect: "This question is not about normal PET anatomy; it asks which region is hypometabolic in schizophrenia — frontal cortex.",
+        realityCheckIncorrect: "This question is not about normal PET anatomy; it asks which region is hypometabolic in schizophrenia, frontal cortex.",
         advantage: "Hypofrontality links imaging chiefly to negative/cognitive symptoms rather than hallucinations or delusions, informing symptom-domain models of psychosis.",
         pearls: [
             { label: "Absolute Rule", text: "Schizophrenia FDG-PET: frontal hypometabolism (hypofrontality) versus normal comparator scans." },
@@ -3261,14 +3261,14 @@ const DASH_EXPLANATIONS = {
     },
     Anaesthesiology: {
         answer: "C",
-        verdictNote: "Bilateral recurrent laryngeal nerve injury leaves both cords paramedian; the glottic airway is critically narrowed, causing inspiratory stridor and acute obstruction requiring immediate airway control — unlike unilateral injury, which mainly causes hoarseness.",
+        verdictNote: "Bilateral recurrent laryngeal nerve injury leaves both cords paramedian; the glottic airway is critically narrowed, causing inspiratory stridor and acute obstruction requiring immediate airway control, unlike unilateral injury, which mainly causes hoarseness.",
         verdictWrong: "Observation, antibiotics, or delayed speech therapy do not relieve a mechanical glottic obstruction; delay risks complete airway loss.",
         reasoning: "Recurrent laryngeal nerves supply all intrinsic laryngeal muscles except cricothyroid. Bilateral injury (classically thyroid surgery) paralyses abduction; unopposed cricothyroid action adducts the cords to a paramedian position, narrowing the glottis. The normal stroboscopy movement shown is exactly what is lost. Securing the airway by reintubation or tracheostomy precedes definitive ENT management.",
         realityCheckCorrect: "You distinguished stridor after thyroid surgery (bilateral palsy, airway emergency) from simple post-operative hoarseness (unilateral).",
         realityCheckIncorrect: "Hoarseness is common to both uni- and bilateral injury; stridor signals bilateral paramedian cords and a threatened airway, not infection to observe or treat with antibiotics.",
         advantage: "The same anatomy governs anaesthetic triage after thyroid and anterior neck surgery: voice change alone suggests unilateral injury, while stridor mandates immediate airway action.",
         pearls: [
-            { label: "Absolute Rule", text: "Post-thyroidectomy stridor = bilateral cord palsy until proven otherwise — secure the airway first." },
+            { label: "Absolute Rule", text: "Post-thyroidectomy stridor = bilateral cord palsy until proven otherwise, secure the airway first." },
             { label: "Clinical Sign", text: "Unilateral recurrent laryngeal injury: hoarse voice with a patent airway; bilateral: stridor." },
         ],
         shortExplanation: "Bilateral vocal cord immobility narrows the glottis and causes acute airway obstruction, requiring immediate airway establishment.",
@@ -3293,7 +3293,7 @@ const TRIAL_MCQS = [
         options: ["Furosemide uptitration", "Spironolactone", "Digoxin", "Verapamil"],
         answer: "B",
         debrief: {
-            answer: "B", verdictNote: "Mineralocorticoid receptor antagonists (spironolactone/eplerenone) reduce mortality in HFrEF with EF ≤35% and NYHA III–IV symptoms — on top of ACEi/ARNI and beta-blockade.",
+            answer: "B", verdictNote: "Mineralocorticoid receptor antagonists (spironolactone/eplerenone) reduce mortality in HFrEF with EF ≤35% and NYHA III–IV symptoms, on top of ACEi/ARNI and beta-blockade.",
             verdictWrong: "Digoxin reduces hospitalisation, not mortality; diuretics relieve congestion without survival benefit; verapamil is harmful in HFrEF.",
             reasoning: "Mineralocorticoid receptor antagonists reduce mortality in HFrEF with EF ≤35% and NYHA III–IV symptoms on top of renin–angiotensin blockade, beta-blockade and SGLT2 inhibition; potassium 4.6 and eGFR 48 permit safe initiation with monitoring. Digoxin is mortality-neutral, diuretics do not prolong survival, and verapamil is harmful.",
             ddx: [
@@ -3317,7 +3317,7 @@ const TRIAL_MCQS = [
             verdictWrong: "Endarterectomy is secondary prevention days later; antiplatelets alone forgo reperfusion; heparin does not lyse thrombus and adds bleeding risk.",
             reasoning: "Within 4.5 hours, with haemorrhage excluded on CT, a disabling deficit, glucose normal and no anticoagulant use, IV thrombolysis is indicated once BP is lowered below 185/110 mmHg. Endarterectomy is delayed secondary prevention, heparin does not lyse thrombus, and antiplatelets alone forgo reperfusion.",
             ddx: [
-                { key: "D", label: "Intravenous thrombolysis (alteplase/tenecteplase) after BP control", tier: "correct", reasoning: "Within window, haemorrhage excluded, BP above threshold must be lowered first — then lyse." },
+                { key: "D", label: "Intravenous thrombolysis (alteplase/tenecteplase) after BP control", tier: "correct", reasoning: "Within window, haemorrhage excluded, BP above threshold must be lowered first, then lyse." },
                 { key: "B", label: "Urgent carotid endarterectomy", tier: "fatal", reasoning: "Surgery in the hyperacute phase is harmful; endarterectomy is delayed secondary prevention for symptomatic stenosis.", trapType: "premature_closure", temptation: "A blocked artery found on imaging triggers a surgical reflex in the wrong time window." },
                 { key: "C", label: "Dual antiplatelet therapy alone and observation", tier: "secondary", reasoning: "DAPT suits minor stroke/TIA pathways; a disabling deficit at 100 minutes demands reperfusion assessment, not observation.", trapType: "anchoring", temptation: "Minor-stroke DAPT protocols are overgeneralised to disabling stroke." },
                 { key: "A", label: "Intravenous heparin infusion", tier: "secondary", reasoning: "Anticoagulation does not dissolve established thrombus and increases haemorrhagic transformation risk acutely.", trapType: "near_miss_anatomy", temptation: "'Clot therefore heparin' reasoning ignores that thrombolysis, not anticoagulation, reopens the artery." },
@@ -3333,7 +3333,7 @@ const TRIAL_MCQS = [
         options: ["Sleep study", "Plasma aldosterone–renin ratio", "Urinary metanephrines", "Renal ultrasound with Doppler"],
         answer: "B",
         debrief: {
-            answer: "B", verdictNote: "Resistant hypertension with spontaneous hypokalaemia is primary aldosteronism until proven otherwise — screen with the aldosterone–renin ratio before adding a fourth agent.",
+            answer: "B", verdictNote: "Resistant hypertension with spontaneous hypokalaemia is primary aldosteronism until proven otherwise, screen with the aldosterone–renin ratio before adding a fourth agent.",
             verdictWrong: "Sleep apnoea is common but not suggested by hypokalaemia; metanephrines screen for phaeochromocytoma (paroxysmal symptoms); renal Doppler targets renovascular disease.",
             reasoning: "Resistant hypertension with spontaneous hypokalaemia despite supplementation points to primary aldosteronism; the aldosterone–renin ratio is the screening test (interpreted after potassium correction and considering interfering drugs). Sleep study, metanephrines, and renal Doppler target other secondary causes not suggested by the electrolyte pattern.",
             ddx: [
@@ -3420,7 +3420,7 @@ const TRIAL_MCQS = [
         options: ["Class II", "Class III", "Class IV", "Class I"],
         answer: "B",
         debrief: {
-            answer: "B", verdictNote: "Tachycardia >120, hypotension, tachypnoea, confusion and oliguria with ~1500 mL loss (30\u201340% volume) is Class III haemorrhage — transfusion territory, not just crystalloid.",
+            answer: "B", verdictNote: "Tachycardia >120, hypotension, tachypnoea, confusion and oliguria with ~1500 mL loss (30\u201340% volume) is Class III haemorrhage, transfusion territory, not just crystalloid.",
             verdictWrong: "Class I/II preserve BP (II max pulse ~120, systolic maintained); Class IV (>40%, >2000 mL) adds negligible urine output and profound depression.",
             reasoning: "Pulse >120, hypotension, confusion, oliguria, raised lactate/base deficit and ~30–40% volume loss (≈1.6 L in a 70 kg adult) define Class III haemorrhage requiring blood transfusion. Class II maintains systolic BP; Class IV exceeds 40% loss with negligible urine output.",
             ddx: [
@@ -3547,7 +3547,7 @@ const TRIAL_MCQS = [
         answer: "C",
         debrief: {
             answer: "C", verdictNote: "Clear-cell RCC with cerebellar haemangioblastoma and phaeochromocytoma in a father–son pattern is von Hippel–Lindau disease: germline loss of the VHL tumour suppressor on 3p predisposes to clear-cell RCC, haemangioblastomas, phaeochromocytoma, and renal/pancreatic cysts.",
-            verdictWrong: "WT1 loss drives Wilms tumour, RB1 loss retinoblastoma, and APC loss colorectal polyposis/cancer — none produces adult clear-cell renal histology.",
+            verdictWrong: "WT1 loss drives Wilms tumour, RB1 loss retinoblastoma, and APC loss colorectal polyposis/cancer, none produces adult clear-cell renal histology.",
             reasoning: "Clear-cell RCC with cerebellar haemangioblastoma and phaeochromocytoma in a father–son pattern is von Hippel–Lindau disease: germline loss of the VHL tumour suppressor on 3p (with a somatic second hit in tumours) predisposes to clear-cell RCC, CNS/retinal haemangioblastomas, phaeochromocytoma, and renal/pancreatic cysts.",
             ddx: [
                 { key: "C", label: "VHL", tier: "correct", reasoning: "3p VHL loss \\u2192 HIF stabilisation \\u2192 VEGF-driven clear-cell RCC." },
@@ -3803,7 +3803,7 @@ const TRIAL_MCQS = [
         debrief: {
             answer: "B", verdictNote: "BP \\u2265160/110 plus cerebral/visual symptoms, epigastric pain, thrombocytopenia or transaminitis defines preeclampsia with severe features \\u2014 delivery planning and seizure prophylaxis (MgSO4) territory.",
             verdictWrong: "Chronic hypertension predates 20 weeks; gestational hypertension lacks proteinuria/end-organ features; molar disease is a separate placental entity.",
-            reasoning: "Blood pressure ≥160/110 plus severe features — headache, epigastric pain, hyperreflexia/clonus, thrombocytopenia and raised transaminases — classifies as preeclampsia with severe features, regardless of proteinuria quantification. This is not chronic or gestational hypertension alone.",
+            reasoning: "Blood pressure ≥160/110 plus severe features, headache, epigastric pain, hyperreflexia/clonus, thrombocytopenia and raised transaminases, classifies as preeclampsia with severe features, regardless of proteinuria quantification. This is not chronic or gestational hypertension alone.",
             ddx: [
                 { key: "B", label: "Severe features", tier: "correct", reasoning: "Severe-range BP + cerebral symptoms + low platelets + raised LFTs = severe preeclampsia by any criterion." },
                 { key: "A", label: "Chronic hypertension", tier: "secondary", reasoning: "Chronic hypertension predates pregnancy/20 weeks \\u2014 a 34-week primigravida with new proteinuria and symptoms is not chronic disease alone.", trapType: "anchoring", temptation: "Any high BP in pregnancy defaults to chronic hypertension recall." },
@@ -3884,7 +3884,7 @@ const TRIAL_MCQS = [
         debrief: {
             answer: "A", verdictNote: "The parotid duct pierces buccinator and opens on a small papilla opposite the upper second molar \\u2014 the surface landmark tested at every oral examination.",
             verdictWrong: "Premolar/incisor levels belong to other duct openings or landmarks; third molar is too distal \\u2014 the papilla sits at the second molar.",
-            reasoning: "The parotid (Stensen) duct opens on the buccal mucosa opposite the upper second molar, having crossed the masseter and pierced the buccinator — the landmark to protect in cheek trauma and surgery.",
+            reasoning: "The parotid (Stensen) duct opens on the buccal mucosa opposite the upper second molar, having crossed the masseter and pierced the buccinator, the landmark to protect in cheek trauma and surgery.",
             ddx: [
                 { key: "A", label: "Second molar", tier: "correct", reasoning: "Parotid papilla sits opposite the upper second molar \\u2014 the classic surface marking." },
                 { key: "C", label: "First premolar", tier: "secondary", reasoning: "Too anterior; premolar regions relate to buccal mucosa without a major duct papilla.", trapType: "anchoring", temptation: "Mid-arch tooth numbers blur between duct landmarks." },
@@ -4171,7 +4171,7 @@ function trialToPair(t) {
    seeded as stubs in Supabase public.mcqs and published to R2 q/v1).
    Order: 19 hero pairs (hero-data PAIRS order) + 41 trial MCQs
    (TRIAL_MCQS order). Generated 2026-12-27 from
-   ~/mcq-bank/worked-examples — regenerate from those mcq.json id fields
+   ~/mcq-bank/worked-examples, regenerate from those mcq.json id fields
    if the pool order ever changes; keep in lockstep with
    scripts/publish-mcqs.mjs HERO_DECK_FOLDERS. */
 const PAIR_MCQ_IDS = [
@@ -4241,7 +4241,7 @@ const PAIR_MCQ_IDS = [
 
 
 /**
- * Dashboard sign-up gate — adapted from the landing-page modal (modal.ts) for
+ * Dashboard sign-up gate, adapted from the landing-page modal (modal.ts) for
  * the attempt screen, with the §5.5 requirements the landing modal does not
  * meet: a real Tab focus trap, focus return to the invoker, a contextual
  * title/context line set by the caller, and a sent state after the
@@ -4594,7 +4594,7 @@ function initDashboardGate(onContinue) {
  * an option only selects it (freely changeable); pressing Confirm
  * locks the set, reveals CORRECT/SECONDARY/FATAL plain-text
  * beside every option (correct row success-green tinted, a wrong pick
- * error-tinted), and swaps the footer to Explanation + Next — the
+ * error-tinted), and swaps the footer to Explanation + Next, the
  * debrief below (verdict,
  * inline Next / Mark as Weak actions, Reality Check (where data
  * carries it), Differential Diagnosis (all four rows), Advantage,
@@ -4606,9 +4606,9 @@ function initDashboardGate(onContinue) {
  * is pre-signup bait. After sign-up the student lands on that same
  * question with their pick preserved (takeBait, via the hero's
  * vs.hero.last / vs.hero.answer keys), shown already revealed, and
- * only then enters normal practice: every entry point — Continue
+ * only then enters normal practice: every entry point, Continue
  * Practice, Start today's review, Review rows, a Library card's
- * Practice — serves the next question from the student's served set
+ * Practice, serves the next question from the student's served set
  * within the plan allowance (serveNext / servePair). Serve-next
  * never re-serves an actually-taken bait question, anything already
  * served this period, or anything already attempted; serving progress
@@ -4640,13 +4640,13 @@ function initDashboardGate(onContinue) {
  * 2026-12-23: no separate Save/bookmark button on this screen).
  *
  * Timer: starts when a question is served/rendered (the post-sign-up
- * bait replay included — its preserved pick shows pre-selected but
+ * bait replay included, its preserved pick shows pre-selected but
  * unrevealed, and Confirm locks it, or another tap changes it first),
  * pauses while the tab is hidden, freezes on confirm, and turns
  * --error red
  * past 60 seconds (the one-minute expectation). The frozen duration
  * is stored with the attempt state as the answering-time metric;
- * production records it per attempt in `attempts` (batched sync —
+ * production records it per attempt in `attempts` (batched sync,
  * see CONTENT.md). The ticking
  * display is aria-hidden; the final time joins the result line.
  */
@@ -4654,7 +4654,7 @@ function initDashboardGate(onContinue) {
    hero-data.ts already declares ANSWER_KEY for the landing hero. */
 const DASH_ATTEMPT_KEY = "vs.dashboard.attempt";
 /* Per-question confirmed-attempt history (design phase): once a pair is
-   confirmed in practice it locks forever in this browser session state —
+   confirmed in practice it locks forever in this browser session state,
    revisits render revealed, fresh serving skips it. Production home is
    the attempts table; revision (new MCQs on the concept) and mock are
    the only fresh-presentation contexts, with isolated analytics. */
@@ -4726,7 +4726,7 @@ function getAnyPair(index) {
 }
 function getAnyExplanation(index) {
     /* Bundled answers/DDX keys are physically aligned with the shuffled
-       R2 options (regenerated 2026-12-27) — no runtime remap needed. */
+       R2 options (regenerated 2026-12-27), no runtime remap needed. */
     return index < PAIR_COUNT
         ? DASH_EXPLANATIONS[getPair(index).dept]
         : TRIAL_MCQS[index - PAIR_COUNT].debrief;
@@ -4916,7 +4916,7 @@ function initDashboardAttempt() {
         return DASH_TIER_META[plan] ?? DASH_TIER_META.Topper;
     }
     function todayKey() {
-        /* IST serving day — matches serve_next_question()'s day boundary
+        /* IST serving day, matches serve_next_question()'s day boundary
            (en-CA renders YYYY-MM-DD). */
         return new Date().toLocaleDateString("en-CA", {
             timeZone: "Asia/Kolkata",
@@ -5045,7 +5045,7 @@ function initDashboardAttempt() {
     /* Attempt/served sync (2026-12-27): confirmed attempts and fresh
        serves queue in localStorage, then flush to Supabase
        attempts/served_questions once signed in (setSyncUser). Rows carry
-       no user_id while queued — it is injected at flush from the ensured
+       no user_id while queued, it is injected at flush from the ensured
        app user (RLS requires user_id = current_app_user_id()). Payload
        fields stay within deployed schema (engagement columns from
        00000025 are not sent until that migration is applied). */
@@ -5266,7 +5266,7 @@ function initDashboardAttempt() {
             `<span class="diff">${dots}</span> ${DIFF_LABEL[pair.diff]}`;
         must("qstem").textContent = pair.stem;
         /* Template media (mcq-template.json §E): a framed figure between
-           stem and options in the practice view only — the frozen homepage
+           stem and options in the practice view only, the frozen homepage
            hero keeps its own plate. Contained media, never cropped; alt
            text from the pair. Lab derived_parameters render as caption
            lines under the stem whether or not media is present. */
@@ -5316,7 +5316,7 @@ function initDashboardAttempt() {
             finding.innerHTML = derived
                 .map((d) => `<b>${d.parameter}</b>: ${d.value}` +
                 (d.reference_range ? ` (ref ${d.reference_range})` : "") +
-                (d.interpretation ? ` — ${d.interpretation}` : ""))
+                (d.interpretation ? ` · ${d.interpretation}` : ""))
                 .join("<br>");
         }
         else {
@@ -5376,7 +5376,7 @@ function initDashboardAttempt() {
                 btn.classList.add("is-picked");
                 btn.setAttribute("aria-pressed", "true");
             }
-            qhint.textContent = `You picked ${letter} on the homepage — press Confirm to reveal, or tap another option.`;
+            qhint.textContent = `You picked ${letter} on the homepage. Press Confirm to reveal, or tap another option to change your mind.`;
             startTimer(opts.keepTimerMs ?? 0);
         }
         else {
@@ -5631,7 +5631,7 @@ function initDashboardAttempt() {
         });
         writeAttemptState({ letter: key, revealed: false, seconds: null });
         confirmBtn.disabled = false;
-        qhint.textContent = `Selected ${key} — press Confirm to reveal, or tap another option.`;
+        qhint.textContent = `Selected ${key}. Press Confirm to reveal, or tap another option to change your mind.`;
     });
     confirmBtn.addEventListener("click", () => {
         if (!selectedLetter || revealedCurrent)
@@ -5737,7 +5737,7 @@ function initDashboardAttempt() {
             return false;
         /* Single-pending rule (owner 2026-12-27): resume the oldest
            served-but-unattempted question first (FIFO); mint a fresh serve
-           only when none is pending — so only one Continue Practice entry
+           only when none is pending, so only one Continue Practice entry
            can exist in Library at a time. */
         const pending = readServed().pairIndices.filter((i) => eligible.indexOf(i) !== -1 && !(i in readAttemptHistory()));
         if (pending.length) {
@@ -5804,7 +5804,7 @@ function initDashboardAttempt() {
         /* Never the landing/bait question: exclude only a bait pair that
            was actually taken at sign-up in this served state. (The old
            heroShownPair fallback blocked the most-recently-shown hero pair
-           forever in tabs where no bait was taken — the 19th sample question
+           forever in tabs where no bait was taken, the 19th sample question
            could then never be served at all.) Plus everything already
            served this period and everything already attempted. */
         const baitPair = served.baitIndex;
@@ -5832,7 +5832,7 @@ function initDashboardAttempt() {
             (withinMix.length ? withinMix[0] : candidates[0]);
         markServed(pick);
         /* Heads-up before the well runs dry: if this serve leaves no fresh
-           candidate, say so now — exhaustion must never arrive silently. */
+           candidate, say so now, exhaustion must never arrive silently. */
         const afterServed = readServed();
         const afterAttempted = readAttemptHistory();
         const remaining = eligible.filter((i) => afterServed.pairIndices.indexOf(i) === -1 &&
@@ -5863,7 +5863,7 @@ function initDashboardAttempt() {
             return true;
         }
         /* Already confirmed earlier: Library revisit opens the locked
-           revealed record — no fresh attempt, no quota/served change.
+           revealed record, no fresh attempt, no quota/served change.
            (Revision/mock fresh contexts arrive with targeted serving.) */
         if (readAttemptHistory()[index]) {
             renderPair(index);
@@ -5934,7 +5934,7 @@ function initDashboardAttempt() {
         if (eligible.indexOf(pairIdx) === -1)
             return false;
         /* Already attempted (local history or DB-merged state): never
-           replay — the boot flow lands on the dashboard home instead. */
+           replay, the boot flow lands on the dashboard home instead. */
         if (readAttemptHistory()[pairIdx])
             return false;
         const served = markServed(pairIdx);
@@ -5984,12 +5984,12 @@ function initDashboardAttempt() {
 
 /* ---- dashboard-home-data.js ---- */
 /**
- * Dashboard home — illustrative payload shaped like the future dynamic
+ * Dashboard home, illustrative payload shaped like the future dynamic
  * source: MCQ JSON + media from Cloudflare R2 (published from the Supabase
  * `mcqs` authoring record), student/attempt records from Supabase.
  * In the product this object is replaced by the fetched JSON; every figure
  * on the home screen is derived from attempt records (`attempts` is the
- * source of truth — see CONTENT.md → Supabase schema).
+ * source of truth, see CONTENT.md → Supabase schema).
  * Numbers here are one coherent sample student, for design review only.
  */
 /** Revised pricing tiers (landing page Pricing, approved 2026-12-16). */
@@ -6169,8 +6169,8 @@ const DASH_HOME_DATA = {
 
 /**
  * Dashboard home (post-login landing surface). Renders every section from
- * one JSON-shaped payload — the same shape the Supabase response will
- * take — so swapping the data source later touches only this module.
+ * one JSON-shaped payload, the same shape the Supabase response will
+ * take, so swapping the data source later touches only this module.
  * Tier preview drives the finalized-tier gating: sections unlock at the
  * same tiers the landing pricing promises (topic-wise accuracy and
  * weak-area identification at Aspirant; subtopic depth, improvement
@@ -6325,7 +6325,7 @@ function initDashboardHome(onPractice) {
     }
     function renderTopper() {
         const d = data;
-        /* Readiness index — compact band: score + crimson track with a
+        /* Readiness index, compact band: score + crimson track with a
            white end-dot (like the trajectory points), components below. */
         const weakestComp = d.readiness.components.reduce((a, c) => c.pct < a.pct ? c : a);
         /* Score is computed from the stated weights, never stored, so the
@@ -6347,13 +6347,13 @@ function initDashboardHome(onPractice) {
                 `<p class="readymethod">Indicative index, not a score prediction. Weighted accuracy 40%, coverage 25%, mock trend 20%, revision 15%. Based on ${d.readiness.firstAttempts.toLocaleString()} first attempts.</p>`;
         revealBars(must("readyBars"));
         /* Low-sample guard: below 20 first attempts the readiness index is
-           not meaningful — show the starter state instead of a score. This
+           not meaningful, show the starter state instead of a score. This
            branch activates automatically on live payloads (sample: 1180). */
         if (d.readiness.firstAttempts < 20) {
             must("readyBody").innerHTML =
-                `<p class="apanel__text" style="margin-bottom:0;">Your readiness index unlocks after 20 first attempts. Answer a few questions and this tile starts tracking your real trajectory — no score is estimated before then.</p>`;
+                `<p class="apanel__text" style="margin-bottom:0;">Your readiness index unlocks after 20 first attempts. Answer a few questions and this tile starts tracking your real trajectory. No score is estimated before then.</p>`;
         }
-        /* Consistency calendar — Kite-style: month labels on top, weekday
+        /* Consistency calendar, Kite-style: month labels on top, weekday
            letters at the side, each day selectable with a readout line.
            Dates run Mon 28 Sep 2026 (12 weeks) to today; future cells of
            the final week render empty. Per-day attempts/accuracy are
@@ -6554,7 +6554,7 @@ function initDashboardHome(onPractice) {
             .join("");
         must("studyPlanTotal").textContent =
             `${d.studyPlan.length} concepts · ~${totalMins} min today`;
-        /* Revision due — next 7 days as a mini bar chart, today in crimson. */
+        /* Revision due, next 7 days as a mini bar chart, today in crimson. */
         const dueMax = Math.max(...d.dueStrip.map((c) => c.count));
         must("dueStrip").innerHTML = d.dueStrip
             .map((c, i) => `<div class="duecol${i === 0 ? " is-today" : ""}">` +
@@ -6564,7 +6564,7 @@ function initDashboardHome(onPractice) {
             .join("");
     }
     /* Board summary tiles (first viewport): compact forms of the detail
-       panels below — same data, one-line bars, no prose. */
+       panels below, same data, one-line bars, no prose. */
     function renderBoardWeak(current) {
         const isTopper = current === "Topper";
         const rows = data.weak
@@ -6870,17 +6870,17 @@ function initDashboardHome(onPractice) {
 
 
 /**
- * Dashboard Library view — the landing page's Library app mock rebuilt
+ * Dashboard Library view, the landing page's Library app mock rebuilt
  * as a product screen: pill search, subject chips, difficulty segment,
  * live count and miniature cards with attempt state. Cards come ONLY
- * from the served set (MCQs actually revealed to this user — the
+ * from the served set (MCQs actually revealed to this user, the
  * served-state the attempt screen records; production authority is the
  * served_questions table), never the full 19-pair sample set by
  * default, so "Not attempted" can only mean served-but-unanswered.
  * Attempt state comes ONLY from the real confirmed-attempt history
  * written by the attempt screen (vs.dashboard.attempts, sessionStorage
  * in this phase). There is deliberately NO sample fallback: a served
- * but unattempted card shows a bare "Not attempted" — never a pick
+ * but unattempted card shows a bare "Not attempted", never a pick
  * highlight and never the correct answer, which is revealed only on
  * Confirm in the attempt view. Cards re-render on every Library open
  * (refresh() from dashboard.ts).
@@ -6939,7 +6939,7 @@ function dashLibReadServedIndices() {
         catch {
             tier = null;
         }
-        /* IST serving day — must match todayKey() in dashboard-attempt.ts. */
+        /* IST serving day, must match todayKey() in dashboard-attempt.ts. */
         const today = new Date().toLocaleDateString("en-CA", {
             timeZone: "Asia/Kolkata",
         });
@@ -7174,11 +7174,11 @@ function initHandlePicker(onChosen) {
     let passwordDone = false;
     let mode = "onboard";
     /* Onboarding runs as two sequential steps (username, then password
-       when required) — never both on screen at once (owner feedback
+       when required), never both on screen at once (owner feedback
        2026-12-26: the stacked layout read as "choose a 6-character
        username", which is the password rule, not a username rule). */
     let step = "username";
-    /* True once a username was chosen in this onboarding session —
+    /* True once a username was chosen in this onboarding session,
        enables Back-to-username from the password step (owner feedback
        2026-12-26: no way to refresh/change the pick, and no confirmation
        of the assigned username on the password screen). */
@@ -7213,7 +7213,7 @@ function initHandlePicker(onChosen) {
             showError("");
         }
         else {
-            candidateEl.textContent = "—";
+            candidateEl.textContent = "…";
             showError("Could not generate a username right now. Tap Refresh to try again.");
         }
     }
@@ -7236,22 +7236,22 @@ function initHandlePicker(onChosen) {
             mode === "change" ? "Change your username" : "Choose your username";
         introEl.textContent =
             mode === "change"
-                ? "Pick a new one — your current username is freed as soon as you choose."
-                : "This is your Valentino Syndrome username, generated from your number story. Tap Refresh for a new one — names you don't pick are never saved.";
+                ? "Pick a new one. Your current username is freed as soon as you choose."
+                : "This is your Valentino Syndrome username, generated from your number story. Tap Refresh for a new one. Names you don't pick are never saved.";
         userSection.hidden = false;
         pwdField.hidden = true;
         refreshBtn.hidden = false;
         backBtn.hidden = true;
         cancelBtn.hidden = mode !== "change";
-        cancelBtn.textContent = "Cancel — keep my current username";
+        cancelBtn.textContent = "Keep my current username";
         useBtn.textContent = mode === "change" ? "Use this username" : "Continue";
     }
     function showPasswordStep() {
         step = "password";
         titleEl.textContent = "Set a password";
         introEl.textContent = ensured?.handle
-            ? `Your username is ${ensured.handle}. Now set a password so you can log in with your email anytime — or keep using magic links. Google accounts never need one.`
-            : "Now set a password so you can log in with your email anytime — or keep using magic links. Google accounts never need one.";
+            ? `Your username is ${ensured.handle}. Now set a password so you can log in with your email anytime, or keep using magic links. Google accounts never need one.`
+            : "Now set a password so you can log in with your email anytime, or keep using magic links. Google accounts never need one.";
         userSection.hidden = true;
         pwdField.hidden = false;
         refreshBtn.hidden = true;
@@ -7323,7 +7323,7 @@ function initHandlePicker(onChosen) {
                 close();
                 return;
             }
-            /* Username step: the name is generated for the user — they only
+            /* Username step: the name is generated for the user, they only
                accept it or refresh. No typing, no length rule applies here. */
             if (!candidate) {
                 showError("Tap Refresh to generate a username first.");
@@ -7333,7 +7333,7 @@ function initHandlePicker(onChosen) {
             const handle = await vsAuthChooseHandle(candidate);
             useBtn.disabled = false;
             if (!handle) {
-                showError("That username was just taken — tap Refresh for a new one.");
+                showError("That username was just taken. Tap Refresh for a new one.");
                 return;
             }
             if (ensured)
@@ -7422,7 +7422,7 @@ function initHandlePicker(onChosen) {
     const openGate = initDashboardGate(() => undefined);
     const attempt = initDashboardAttempt();
     /* Unified practice entry (binding flow, AGENTS.md): every in-dashboard
-       entry point serves a question into the attempt view — next from the
+       entry point serves a question into the attempt view, next from the
        served set within today's quota, or a Library card's specific pair.
        The home board's contextual buttons (Start today's review, Review,
        Start) funnel here with no argument and serve next. */
@@ -7438,7 +7438,7 @@ function initHandlePicker(onChosen) {
     libraryApi = initDashboardLibrary(servePairAndShow);
     /* Auth boot (phase 1, login only): complete a magic-link return,
        restore the stored session, provision/resolve the app user and
-       apply its real tier, then post-sign-up bait continuity — if the
+       apply its real tier, then post-sign-up bait continuity, if the
        landing hero handoff is waiting, the student lands straight on
        that same question instead of the home board. No session: the
        gate opens (the bait attempt remains visible beneath it). */
@@ -7492,12 +7492,12 @@ function initHandlePicker(onChosen) {
         const pending = pendingServingCount();
         must("welcomeText").textContent =
             pending > 0
-                ? "You have a question waiting — Continue Practice picks up right where you left off."
+                ? "Good news: a question is waiting for you. Hit Continue Practice and pick up right where you left off."
                 : "Pick up where you left off.";
         must("welcomeContinue").hidden = pending === 0;
         modal.classList.add("open");
         document.body.style.overflow = "hidden";
-        /* Shrink-to-fit (owner 2026-12-28): the handle never wraps — if an
+        /* Shrink-to-fit (owner 2026-12-28): the handle never wraps, if an
            extremely long username exceeds the card, only its font size
            reduces (stepwise, floor 10px) until it fits on one line. */
         if (handle) {
@@ -7525,11 +7525,11 @@ function initHandlePicker(onChosen) {
     });
     /* Username picker: onboarding (missing handle and/or password for
        non-Google accounts) runs on the home/library surfaces only, never
-       over the attempt view — the bait question finishes first. */
+       over the attempt view, the bait question finishes first. */
     const handlePicker = initHandlePicker((handle) => renderHandle(handle));
     /* Today's Practice strip (dashhead): live served progress from the
        design-phase served/history state (production: served_questions
-       counts). Unlocked on every tier — practice entry must never sit
+       counts). Unlocked on every tier, practice entry must never sit
        behind the Aspirant-gated Revision tile. */
     function updateTodayStrip() {
         const el = document.getElementById("todayLine");
@@ -7550,7 +7550,7 @@ function initHandlePicker(onChosen) {
             const raw = JSON.parse(sessionStorage.getItem("vs.dashboard.served") ?? "null");
             if (raw && typeof raw === "object" && !Array.isArray(raw)) {
                 const r = raw;
-                /* IST serving day — must match todayKey() in dashboard-attempt.ts. */
+                /* IST serving day, must match todayKey() in dashboard-attempt.ts. */
                 const today = new Date().toLocaleDateString("en-CA", {
                     timeZone: "Asia/Kolkata",
                 });
@@ -7637,8 +7637,8 @@ function initHandlePicker(onChosen) {
         updateTodayStrip();
         /* Bait replay is for genuine first-time arrivals only (owner
            2026-12-28): a fresh login with no prior practice state. Returning
-           users — stored-session navigation, Dashboard nav click, repeat
-           logins with history — always land on the home board; any stale
+           users, stored-session navigation, Dashboard nav click, repeat
+           logins with history, always land on the home board; any stale
            hero handoff is dropped instead of thrown into an attempt. */
         const canBait = freshLogin && !attempt.hasPriorPractice();
         if (canBait && attempt.takeBait()) {
@@ -7684,7 +7684,7 @@ function initHandlePicker(onChosen) {
     });
     /* Desktop pill and the mobile-menu entry share one sign-out path
        (at ≤760px the pill is hidden, so the menu entry is the only
-       reachable Logout — agreed 2026-12-25). */
+       reachable Logout, agreed 2026-12-25). */
     async function doLogout() {
         await vsAuthSignOut();
         try {
