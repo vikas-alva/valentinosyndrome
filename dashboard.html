@@ -5893,6 +5893,26 @@ function initDashboardAttempt() {
             keepTimerMs: state.revealed ? undefined : elapsedMs(),
         });
     }
+    function clearBaitHandoff() {
+        removeLocalKey(ANSWER_KEY);
+        removeLocalKey(LAST_KEY);
+    }
+    function hasPriorPractice() {
+        try {
+            const attempts = readJSON(DASH_HISTORY_KEY, null);
+            if (attempts &&
+                typeof attempts === "object" &&
+                !Array.isArray(attempts) &&
+                Object.keys(attempts).length > 0) {
+                return true;
+            }
+            const servedRaw = readJSON(DASH_SERVED_KEY, null);
+            return !!servedRaw && servedRaw.pairIndices.length > 0;
+        }
+        catch {
+            return false;
+        }
+    }
     function takeBait() {
         const pairIdx = readLocalJSON(LAST_KEY, null);
         const letter = readLocalJSON(ANSWER_KEY, null);
@@ -5957,7 +5977,7 @@ function initDashboardAttempt() {
     window.addEventListener("online", () => void flushSyncQueue());
     harvestLegacySync();
     void loadR2Pool();
-    return { serveNext, servePair, showCurrent, takeBait, setSyncUser, loadServerState };
+    return { serveNext, servePair, showCurrent, takeBait, setSyncUser, loadServerState, clearBaitHandoff, hasPriorPractice };
 }
 
 /* ---- dashboard-home-data.js ---- */
@@ -7601,10 +7621,17 @@ function initHandlePicker(onChosen) {
            per-plan gating is switched on for launch. */
         homeApi.applyTier("Topper");
         updateTodayStrip();
-        if (attempt.takeBait()) {
+        /* Bait replay is for genuine first-time arrivals only (owner
+           2026-12-28): a fresh login with no prior practice state. Returning
+           users — stored-session navigation, Dashboard nav click, repeat
+           logins with history — always land on the home board; any stale
+           hero handoff is dropped instead of thrown into an attempt. */
+        const canBait = freshLogin && !attempt.hasPriorPractice();
+        if (canBait && attempt.takeBait()) {
             showAttempt();
         }
         else {
+            attempt.clearBaitHandoff();
             handlePicker.maybeShow();
             if (freshLogin && ensured)
                 showWelcomeCard(ensured.handle);
