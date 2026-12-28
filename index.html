@@ -2353,8 +2353,8 @@ const PAIRS = [
            Replaces the Pap test fixture (kept in media/test-pap-clue-cells/).
            Canonical: ~/mcq-bank/worked-examples/hela-multiphoton-pathology-001/mcq.json.
            Licence: owner-confirmed free for commercial use (Wikimedia/Flickr). */
-        dept: "Pathology", subjectCode: "PATHOLOGY", topic: "Cell Injury and Adaptation", diff: 1,
-        concept: "Fluorescence microscopy and immortal cell lines",
+        dept: "Pathology", subjectCode: "PATHOLOGY", topic: "Cell Injury and Adaptation", diff: 2,
+        concept: "Cellular immortalisation and telomerase",
         cognitiveTask: "interpretation", supportedCompetencies: ["Recognition", "Mechanism"],
         mediaKind: "clinical_photo",
         keyFindings: [
@@ -2362,15 +2362,15 @@ const PAIRS = [
             "Magenta microtubule meshwork fills the cytoplasm around each nucleus",
             "Cells are densely packed, flattened and irregularly shaped in culture",
         ],
-        finding: "HeLa cells: cyan DNA-dense nuclei within magenta microtubule cytoskeletons",
+        finding: "HeLa cells in continuous culture (multiphoton fluorescence micrograph)",
         media: { type: "image", src: "media/pathology-hela/hela.jpg" },
         alt: "Multiphoton fluorescence micrograph of HeLa cells with magenta microtubule cytoskeletons and cyan nuclei on a black background",
         pos: "50% 50%",
         credit: "Wikimedia Commons / Flickr (owner-confirmed free for commercial use)",
         licence: "Free for commercial use (Wikimedia/Flickr — owner-confirmed 2026-12-26)",
         sourceUrl: "https://commons.wikimedia.org/",
-        stem: "A multiphoton fluorescence micrograph shows cultured cells derived from a cervical carcinoma. Magenta staining marks tubulin throughout the cytoplasm, and prominent cyan structures are visible. The cyan structures are located in the:",
-        options: ["Mitochondria", "Lysosomes", "Nucleus", "Golgi apparatus"],
+        stem: "Cultured cells derived from a cervical carcinoma have proliferated continuously in vitro for decades. This indefinite proliferation is principally due to:",
+        options: ["Reactivation of telomerase maintaining telomere length", "Permanent dependence on exogenous growth factors for survival", "Reversible cellular quiescence with metabolic suppression", "Loss of cyclin-dependent kinase activity"],
     },
     {
         /* Real-media pair (2026-12-26): polarized-light aspirin 'flower'.
@@ -2514,7 +2514,7 @@ const PAIRS = [
         /* Real-media pair (2026-12-26): enhanced luteal-phase Pap smear.
            Canonical: ~/mcq-bank/worked-examples/obg-pap-luteal-smear-001/mcq.json */
         dept: "Obstetrics &amp; Gynaecology", subjectCode: "OBSTETRICS_AND_GYNAECOLOGY", topic: "Vaginal Discharge", diff: 2,
-        concept: "Pap smear physiological cytology",
+        concept: "Physiological leukorrhea and lactobacillus flora",
         cognitiveTask: "interpretation", supportedCompetencies: ["Recognition", "Clinical reasoning"],
         mediaKind: "clinical_photo",
         keyFindings: [
@@ -2522,15 +2522,15 @@ const PAIRS = [
             "Abundant lactobacilli (D\u00f6derlein bacilli) in the background",
             "Cytolysis of intermediate cells; no koilocytes, no clue-cell coating, no pseudohyphae",
         ],
-        finding: "Luteal-phase Pap smear: glycogenated intermediate cells, abundant lactobacilli (D\u00f6derlein cytolysis), folded sheets",
+        finding: "Luteal-phase Pap smear with lactobacillus-dominant flora",
         media: { type: "image", src: "media/obg-pap/pap.jpg" },
         alt: "Papanicolaou-stained cervical smear in the luteal phase showing glycogenated intermediate squamous cells with abundant lactobacilli and cytolysis",
         pos: "50% 50%",
         credit: "Manuel Medina (Flickr)",
         licence: "Public domain",
         sourceUrl: "https://www.flickr.com/photos/97815254@N06/9181725786/",
-        stem: "A 27-year-old woman attends routine cervical screening on day 21 of her menstrual cycle. She is asymptomatic, has no abnormal discharge, and cervical examination is normal. The Pap smear is shown. This finding is:",
-        options: ["Physiological (normal luteal-phase cytolysis)", "Bacterial vaginosis with clue cells", "Candida infection with pseudohyphae", "CIN 1 / koilocytic change"],
+        stem: "A 27-year-old woman reports a white, non-itchy vaginal discharge without odour. Pelvic examination shows no vulvovaginal inflammation. The cervical smear is shown. The most likely explanation for the discharge is:",
+        options: ["Physiological discharge from oestrogenised, glycogen-rich epithelium with lactobacillus dominance", "Vulvovaginal candidiasis with pseudohyphae", "Trichomoniasis with motile flagellated organisms", "Bacterial vaginosis with clue-cell coating of epithelial cells"],
     },
     {
         /* Real-media pair (2026-12-26): wrist radiograph in rickets.
@@ -2623,8 +2623,8 @@ const PAIRS = [
     {
         /* Real-media pair (2026-12-26): FDG-PET normal brain.
            Canonical: ~/mcq-bank/worked-examples/pet-brain-psychiatry-001/mcq.json */
-        dept: "Psychiatry", subjectCode: "PSYCHIATRY", topic: "Neuroimaging", diff: 1,
-        concept: "FDG-PET cerebral glucose metabolism",
+        dept: "Psychiatry", subjectCode: "PSYCHIATRY", topic: "Psychotic Disorders", diff: 2,
+        concept: "FDG-PET hypofrontality in schizophrenia",
         cognitiveTask: "interpretation", supportedCompetencies: ["Recognition", "Mechanism"],
         mediaKind: "ct_mri",
         keyFindings: [
@@ -2632,15 +2632,15 @@ const PAIRS = [
             "Numeric metabolic scale (MG GLU) alongside the slice",
             "Dark-blue central regions (ventricles/CSF and deep white matter) show low uptake",
         ],
-        finding: "Cerebral glucose FDG-PET tomogram of a normal brain",
+        finding: "Normal cerebral FDG-PET slice shown for comparison",
         media: { type: "image", src: "media/psychiatry-pet/pet.jpg" },
         alt: "FDG-PET scan of a normal brain showing a yellow-red cortical ribbon and blue-green white matter on a black background",
         pos: "50% 50%",
         credit: "NINDS/NIH (Wikimedia Commons)",
         licence: "Public domain",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Pet_scan_of_a_normal_brain.jpg",
-        stem: "This normal axial FDG-PET brain slice is displayed with its metabolic scale (MG GLU) at right. The brightest uptake (yellow-red) forms a peripheral ribbon, while the centre is blue-green. The bright peripheral tissue is:",
-        options: ["Calvarial bone", "Ventricular CSF", "White matter", "Cerebral cortex (grey matter)"],
+        stem: "This normal FDG-PET brain slice is shown for comparison. In schizophrenia, FDG-PET characteristically demonstrates hypometabolism in which region?",
+        options: ["Brainstem", "Cerebellum", "Occipital cortex", "Frontal cortex"],
     },
     {
         /* Real-media pair (2026-12-26): Madura foot (mycetoma).
@@ -2669,8 +2669,8 @@ const PAIRS = [
            Canonical: ~/mcq-bank/worked-examples/stroboscopy-anaesthesiology-001/mcq.json.
            Video pair: excluded from the hero deck for the first renders of a
            session (bandwidth guard), like Physiology/Radiology. */
-        dept: "Anaesthesiology", subjectCode: "ANAESTHESIOLOGY", topic: "Laryngeal nerve supply", diff: 1,
-        concept: "Recurrent laryngeal nerve function",
+        dept: "Anaesthesiology", subjectCode: "ANAESTHESIOLOGY", topic: "Airway Management", diff: 2,
+        concept: "Bilateral recurrent laryngeal nerve injury and airway obstruction",
         cognitiveTask: "interpretation", supportedCompetencies: ["Recognition", "Clinical reasoning"],
         mediaKind: "video",
         dynamicFindings: [
@@ -2678,7 +2678,7 @@ const PAIRS = [
             "No cord immobility is seen on either side",
             "No pooling or lesion is seen",
         ],
-        finding: "Stroboscopic rigid laryngoscopy: normal female vocal cords abducting and adducting symmetrically",
+        finding: "Stroboscopic view of normally mobile vocal cords (comparator)",
         media: { type: "video", src: "media/anaesthesia-strobe/strobe.mp4" },
         poster: "media/anaesthesia-strobe/poster.jpg",
         alt: "Stroboscopic laryngoscopy video showing normal female vocal cords vibrating symmetrically",
@@ -2686,8 +2686,8 @@ const PAIRS = [
         credit: "James P. Thomas (Wikimedia Commons)",
         licence: "CC BY 3.0",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Stroboscopy_Normal_Female_Vocal_Cords.webm",
-        stem: "In this stroboscopy clip, both vocal cords abduct and adduct symmetrically through the respiratory cycle, with no immobility on either side. Bilateral cord movement principally indicates intact function of the:",
-        options: ["Glossopharyngeal nerves", "External branches of the superior laryngeal nerves", "Recurrent laryngeal nerves", "Internal branches of the superior laryngeal nerves"],
+        stem: "A patient develops inspiratory stridor and respiratory distress shortly after extubation following thyroid surgery. Normal vocal cord movement is shown on stroboscopy for comparison. Bilateral immobility of the vocal cords in the paramedian position would most likely require:",
+        options: ["Elective speech therapy review in six weeks", "Observation with reassurance alone", "Immediate re-establishment of the airway", "Oral antibiotics for presumed laryngitis"],
     },
     {
         /* Real-media pair (2026-12-26): rotating helical 3D DSA loop.
