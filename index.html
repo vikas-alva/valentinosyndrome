@@ -782,7 +782,7 @@ html.no-staging .qcard.is-revealed{animation:none;}
 .cta-ecg path{
   fill:none;stroke:var(--crimson);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;
 }
-/* Primary ECG motif: sits at the hero -> Library transition, where the first
+/* Primary ECG motif: sits at the hero -> Dashboard transition, where the first
    scroll decision happens. One sweep on entry, then it rests as a faint line. */
 .ecg-divider{position:relative;height:56px;margin:-56px 0 24px;overflow:hidden;pointer-events:none;}
 .ecg-divider svg{width:100%;height:56px;display:block;}
@@ -1116,6 +1116,12 @@ html.no-staging .qcard.is-revealed{animation:none;}
      no link into the design-phase dashboard surface.
      ========================================================== -->
 <section class="section" id="dashboard">
+  <div class="ecg-divider" id="ecgDivider" aria-hidden="true">
+    <svg viewBox="0 0 1200 84" preserveAspectRatio="none" focusable="false">
+      <path class="ecg-base" d="M0 42h150l20-14 16 26 20-40 14 28h180l20-14 16 26 20-40 14 28h180l20-14 16 26 20-40 14 28h180l20-14 16 26 20-40 14 28h170"/>
+      <path class="ecg-run" pathLength="1000" d="M0 42h150l20-14 16 26 20-40 14 28h180l20-14 16 26 20-40 14 28h180l20-14 16 26 20-40 14 28h180l20-14 16 26 20-40 14 28h170"/>
+    </svg>
+  </div>
   <div class="wrap">
     <div class="reveal" style="text-align:center;max-width:640px;margin:0 auto 40px;">
       <p class="eyebrow">01 &middot; Your dashboard</p>
@@ -1284,12 +1290,6 @@ html.no-staging .qcard.is-revealed{animation:none;}
      LIBRARY (stats)
      ========================================================== -->
 <section class="section" id="library">
-  <div class="ecg-divider" id="ecgDivider" aria-hidden="true">
-    <svg viewBox="0 0 1200 84" preserveAspectRatio="none" focusable="false">
-      <path class="ecg-base" d="M0 42h150l20-14 16 26 20-40 14 28h180l20-14 16 26 20-40 14 28h180l20-14 16 26 20-40 14 28h180l20-14 16 26 20-40 14 28h170"/>
-      <path class="ecg-run" pathLength="1000" d="M0 42h150l20-14 16 26 20-40 14 28h180l20-14 16 26 20-40 14 28h180l20-14 16 26 20-40 14 28h180l20-14 16 26 20-40 14 28h170"/>
-    </svg>
-  </div>
   <div class="wrap">
     <div class="reveal" style="text-align:center;max-width:640px;margin:0 auto 48px;">
       <p class="eyebrow">03 &middot; The Library</p>
