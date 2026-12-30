@@ -3773,10 +3773,6 @@ function initPricing() {
        (Aspirant/Topper) and always syncs with the main toggle. */
     let stickyPlan = document.querySelector(".plan--rec") ??
         document.querySelector(".plan");
-    /* Once the user taps Choose on any plan, the sticky bar locks to
-       that plan (owner request 2026-12-26) and scroll-spy stops
-       overriding it; tapping another plan's Choose re-locks to it. */
-    let stickyLocked = false;
     function updateSticky() {
         if (!stickyPlan)
             return;
@@ -3860,27 +3856,45 @@ function initPricing() {
     toggle.addEventListener("change", () => applyBilling(toggle.checked));
     toggleMini?.addEventListener("change", () => applyBilling(toggleMini.checked));
     applyBilling(false);
-    /* Scroll-spy: sticky bar mirrors the plan card currently on screen. */
-    if ("IntersectionObserver" in window) {
-        const io = new IntersectionObserver((entries) => {
-            if (stickyLocked)
-                return;
-            /* Pick the intersecting card whose top sits lowest in the band
-               (the incoming card on mobile; on desktop all cards share a
-               row and the sticky bar is hidden anyway). */
-            const hits = entries
-                .filter((e) => e.isIntersecting)
-                .map((e) => e.target)
-                .sort((a, b) => b.getBoundingClientRect().top - a.getBoundingClientRect().top);
-            if (hits[0]) {
-                stickyPlan = hits[0];
-                updateSticky();
+    /* Scroll-spy: sticky bar always mirrors the plan card nearest the
+       viewport centre (owner 2026-12-30). Replaces the IntersectionObserver
+       band, which never fired on some phone viewports, and removes the
+       lock-on-tap (2026-12-26): Choose taps save intent but never pin
+       the bar. Desktop hides the bar anyway. */
+    const planCards = Array.from(document.querySelectorAll(".plan"));
+    let spyRaf = 0;
+    function spyUpdate() {
+        spyRaf = 0;
+        if (!planCards.length)
+            return;
+        const cx = window.innerWidth / 2;
+        const cy = window.innerHeight / 2;
+        let best = null;
+        let bestDist = Infinity;
+        for (const card of planCards) {
+            const r = card.getBoundingClientRect();
+            if (r.height === 0)
+                continue;
+            const dx = r.left + r.width / 2 - cx;
+            const dy = r.top + r.height / 2 - cy;
+            const dist = dx * dx + dy * dy;
+            if (dist < bestDist) {
+                bestDist = dist;
+                best = card;
             }
-        }, { rootMargin: "-40% 0px -55% 0px", threshold: 0 });
-        document
-            .querySelectorAll(".plan")
-            .forEach((p) => io.observe(p));
+        }
+        if (best && best !== stickyPlan) {
+            stickyPlan = best;
+            updateSticky();
+        }
     }
+    function spySchedule() {
+        if (!spyRaf)
+            spyRaf = window.requestAnimationFrame(spyUpdate);
+    }
+    window.addEventListener("scroll", spySchedule, { passive: true });
+    window.addEventListener("resize", spySchedule);
+    spyUpdate();
     /* Capture the chosen plan + billing period the moment a Choose
        button is tapped, as plan INTENT (owner 2026-12-30): localStorage
        so it survives the magic-link/Google hop into dashboard.html,
@@ -3918,7 +3932,6 @@ function initPricing() {
             e.preventDefault();
             rememberSelection(planName, annualEligible);
             stickyPlan = plan;
-            stickyLocked = true;
             updateSticky();
         }));
     });
@@ -3927,7 +3940,6 @@ function initPricing() {
         const annualEligible = !!stickyPlan?.querySelector(".plan__amt")?.dataset.y;
         if (planName)
             rememberSelection(planName, annualEligible);
-        stickyLocked = true;
     });
 }
 
