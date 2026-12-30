@@ -914,6 +914,13 @@ ul{margin:0;padding:0;list-style:none;}
         <p class="todaystrip__line" id="todayLine">Pick up where you left off.</p>
         <button type="button" class="btn btn--secondary todaystrip__btn" data-practice>Continue Practice</button>
       </div>
+      <div class="lockpanel" id="planIntentBanner" style="margin-top:16px;" hidden>
+        <div class="lockpanel__txt">
+          <span class="lockpanel__eyebrow" id="planIntentEyebrow">Plan preview</span>
+          <p id="planIntentText"></p>
+        </div>
+        <a class="btn btn--primary" href="index.html#pricing">View plans</a>
+      </div>
     </div>
 
     <!-- OVERVIEW -->
@@ -7734,12 +7741,53 @@ function initHandlePicker(onChosen) {
             await attempt.loadServerState();
         if (ensured)
             attempt.setSyncUser(ensured.app_user_id);
-        /* TEMPORARY owner-requested Topper showcase (2026-12-26): always
-           render the full Topper board/features after sign-in so the design
-           can be reviewed, regardless of the account's real tier in dev.
-           Remove this override (restore applyTier(ensured.tier)) when real
-           per-plan gating is switched on for launch. */
-        homeApi.applyTier("Topper");
+        /* Plan intent preview (owner 2026-12-30): a pricing-card selection
+           carried in localStorage (vs.plan.intent) frames this boot for
+           that plan. Intent is not entitlement: the account's real tier
+           and server quota stay untouched until a payment is captured,
+           and the banner below says so. A matching real tier clears the
+           intent; stale intent (>30 days) is dropped. TEMPORARY dev
+           Topper showcase (2026-12-26) still applies when no intent
+           exists. Remove the override with real gating at launch. */
+        const INTENT_KEY = "vs.plan.intent";
+        let intentPlan = null;
+        try {
+            const rawIntent = localStorage.getItem(INTENT_KEY);
+            if (rawIntent) {
+                const parsed = JSON.parse(rawIntent);
+                const fresh = typeof parsed.ts === "number" &&
+                    Date.now() - parsed.ts < 30 * 24 * 60 * 60 * 1000;
+                if (typeof parsed.plan === "string" &&
+                    isDashTier(parsed.plan) &&
+                    fresh) {
+                    intentPlan = parsed.plan;
+                }
+                else {
+                    localStorage.removeItem(INTENT_KEY);
+                }
+            }
+        }
+        catch {
+            /* storage unavailable */
+        }
+        const realTier = ensured && isDashTier(ensured.tier) ? ensured.tier : "Explorer";
+        if (intentPlan && intentPlan === realTier) {
+            try {
+                localStorage.removeItem(INTENT_KEY);
+            }
+            catch {
+                /* storage unavailable */
+            }
+            intentPlan = null;
+        }
+        homeApi.applyTier(intentPlan ?? "Topper");
+        if (intentPlan) {
+            must("planIntentBanner").hidden = false;
+            must("planIntentEyebrow").textContent =
+                `${intentPlan} preview`;
+            must("planIntentText").textContent =
+                `You are previewing ${intentPlan}. Complete payment to activate it; your current plan stays ${realTier} until then.`;
+        }
         updateTodayStrip();
         /* Bait replay is for genuine first-time arrivals only (owner
            2026-12-28): a fresh login with no prior practice state. Returning
@@ -7798,6 +7846,7 @@ function initHandlePicker(onChosen) {
         await vsAuthSignOut();
         try {
             sessionStorage.removeItem("vs.dashboard.tier");
+            localStorage.removeItem("vs.plan.intent");
         }
         catch {
             /* storage unavailable */

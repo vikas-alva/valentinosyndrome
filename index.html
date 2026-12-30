@@ -1425,7 +1425,7 @@ html.no-staging .qcard.is-revealed{animation:none;}
           <li>Study streak tracking</li>
         </ul>
         <div class="plan__cta">
-          <a href="#" class="btn btn--primary">Choose Learner</a>
+          <a href="#" class="btn btn--primary" data-signup>Choose Learner</a>
         </div>
       </article>
 
@@ -1455,7 +1455,7 @@ html.no-staging .qcard.is-revealed{animation:none;}
           <li>All-India ranking and percentile, when available</li>
         </ul>
         <div class="plan__cta">
-          <a href="#" class="btn btn--primary">Choose Aspirant</a>
+          <a href="#" class="btn btn--primary" data-signup>Choose Aspirant</a>
         </div>
       </article>
 
@@ -1484,7 +1484,7 @@ html.no-staging .qcard.is-revealed{animation:none;}
           <li>FMGE-oriented mock examinations and preparation tools, where applicable</li>
         </ul>
         <div class="plan__cta">
-          <a href="#" class="btn btn--primary">Choose Topper</a>
+          <a href="#" class="btn btn--primary" data-signup>Choose Topper</a>
         </div>
       </article>
 
@@ -3536,6 +3536,12 @@ function initModal() {
     document.querySelectorAll("[data-signup]").forEach((el) => {
         el.addEventListener("click", (e) => {
             e.preventDefault();
+            /* Signed-in: plan CTAs route straight to the dashboard
+               (intent preview applies there), never reopen the modal. */
+            if (document.documentElement.dataset.signedIn === "1") {
+                window.location.href = "dashboard.html";
+                return;
+            }
             openModal(el.hasAttribute("data-login"));
         });
     });
@@ -3845,11 +3851,24 @@ function initPricing() {
             .forEach((p) => io.observe(p));
     }
     /* Capture the chosen plan + billing period the moment a Choose
-       button is tapped, so checkout later inherits the toggle state
-       instead of re-asking (payments not wired yet). */
+       button is tapped, as plan INTENT (owner 2026-12-30): localStorage
+       so it survives the magic-link/Google hop into dashboard.html,
+       where boot frames the preview. Intent is not entitlement: the
+       account tier stays Explorer until a payment is captured, and
+       checkout later inherits plan + toggle state. Explorer clears
+       any stale paid intent. */
     function rememberSelection(planName, annualEligible) {
         try {
-            sessionStorage.setItem("vs.plan.selection", JSON.stringify({ plan: planName, annual: annualOn && annualEligible }));
+            if (planName === "Explorer") {
+                localStorage.removeItem("vs.plan.intent");
+            }
+            else {
+                localStorage.setItem("vs.plan.intent", JSON.stringify({
+                    plan: planName,
+                    annual: annualOn && annualEligible,
+                    ts: Date.now(),
+                }));
+            }
         }
         catch {
             /* storage unavailable */
@@ -3858,10 +3877,10 @@ function initPricing() {
     document.querySelectorAll(".plan").forEach((plan) => {
         const planName = (plan.querySelector(".plan__name")?.textContent ?? "").trim();
         const annualEligible = !!plan.querySelector(".plan__amt")?.dataset.y;
-        /* Card Choose buttons only SELECT the plan (pin the sticky bar);
-           they no longer open the signup popup, that stays on the free
-           Explorer card and on the sticky bar's own Choose button
-           (owner request 2026-12-26). */
+        /* Card Choose buttons SELECT the plan (pin the sticky bar) and,
+           via data-signup, open signup for guests or route signed-in
+           users to the dashboard (intent preview, owner 2026-12-30;
+           supersedes select-only behaviour of 2026-12-26). */
         plan
             .querySelectorAll(".plan__cta .btn")
             .forEach((btn) => btn.addEventListener("click", (e) => {
