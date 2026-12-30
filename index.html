@@ -1425,7 +1425,7 @@ html.no-staging .qcard.is-revealed{animation:none;}
           <li>Study streak tracking</li>
         </ul>
         <div class="plan__cta">
-          <a href="#" class="btn btn--primary" data-signup>Choose Learner</a>
+          <a href="#" class="btn btn--primary" data-signup data-plan="Learner">Choose Learner</a>
         </div>
       </article>
 
@@ -1455,7 +1455,7 @@ html.no-staging .qcard.is-revealed{animation:none;}
           <li>All-India ranking and percentile, when available</li>
         </ul>
         <div class="plan__cta">
-          <a href="#" class="btn btn--primary" data-signup>Choose Aspirant</a>
+          <a href="#" class="btn btn--primary" data-signup data-plan="Aspirant">Choose Aspirant</a>
         </div>
       </article>
 
@@ -1484,7 +1484,7 @@ html.no-staging .qcard.is-revealed{animation:none;}
           <li>FMGE-oriented mock examinations and preparation tools, where applicable</li>
         </ul>
         <div class="plan__cta">
-          <a href="#" class="btn btn--primary" data-signup>Choose Topper</a>
+          <a href="#" class="btn btn--primary" data-signup data-plan="Topper">Choose Topper</a>
         </div>
       </article>
 
@@ -1629,7 +1629,7 @@ html.no-staging .qcard.is-revealed{animation:none;}
 
     <div id="signupForm">
       <h3 id="signupTitle">Create a free account</h3>
-      <p>60 free MCQs, full explanations, no card required.</p>
+      <p id="signupSub">60 free MCQs, full explanations, no card required.</p>
       <form id="emailForm" novalidate>
         <div class="field" id="emailField">
           <label for="email">Email address</label>
@@ -3401,6 +3401,8 @@ function initModal() {
     const pwdInput = must("password");
     const pwdForgot = must("pwdForgot");
     const switchModeBtn = must("modalSwitchMode");
+    const signupSub = document.getElementById("signupSub");
+    const signupSubDefault = signupSub?.textContent ?? "";
     const navLoginBtn = must("navLoginBtn");
     const navStartBtn = must("navStartBtn");
     const navDashboardBtn = must("navDashboardBtn");
@@ -3465,14 +3467,38 @@ function initModal() {
             sentTimer.textContent = `You can request another link in ${sec}s.`;
         }, 1000);
     }
-    function openModal(login = false) {
+    /* Plan-aware signup copy (owner 2026-12-30): paid-plan entries
+       name the plan and its live card price/quota instead of the
+       free-plan literature. Price text is read from the clicked
+       plan's card DOM, so the billing toggle state is reflected. */
+    function planSubtitle(plan) {
+        const card = Array.from(document.querySelectorAll(".plan")).find((p) => (p.querySelector(".plan__name")?.textContent ?? "").trim() === plan);
+        const amt = (card?.querySelector(".plan__amt")?.textContent ?? "").trim();
+        const per = (card?.querySelector(".plan__per")?.textContent ?? "").trim();
+        const quota = (card?.querySelector(".plan__quota b")?.textContent ?? "").trim();
+        if (!amt || !quota)
+            return signupSubDefault;
+        const perVal = per && !per.startsWith("/") ? ` ${per}` : per;
+        return `${amt}${perVal} · ${quota}. Create your account to continue; payment activates your plan.`;
+    }
+    function openModal(login = false, plan) {
         lastFocus = document.activeElement;
         /* Same passwordless flow underneath; copy splits by entry point:
-           Log in -> "Welcome back", every signup entry -> "Create a free
+           Log in -> "Welcome back", paid plan -> "Choose <plan>" with
+           plan subtitle, every other signup entry -> "Create a free
            account". */
+        const paidPlan = !login && plan && plan !== "Explorer" ? plan : null;
         const title = document.getElementById("signupTitle");
         if (title)
-            title.textContent = login ? "Welcome back" : "Create a free account";
+            title.textContent = login
+                ? "Welcome back"
+                : paidPlan
+                    ? `Choose ${paidPlan}`
+                    : "Create a free account";
+        if (signupSub)
+            signupSub.textContent = paidPlan
+                ? planSubtitle(paidPlan)
+                : signupSubDefault;
         loginMode = login;
         pwdMode = login; /* Log in opens password-first; sign-up opens magic-link-first */
         applyModeUI();
@@ -3499,6 +3525,8 @@ function initModal() {
         const title = document.getElementById("signupTitle");
         if (title)
             title.textContent = "Create a free account";
+        if (signupSub)
+            signupSub.textContent = signupSubDefault;
         if (timerHandle) {
             clearInterval(timerHandle);
             timerHandle = null;
@@ -3543,7 +3571,7 @@ function initModal() {
                 window.location.href = "dashboard.html";
                 return;
             }
-            openModal(el.hasAttribute("data-login"));
+            openModal(el.hasAttribute("data-login"), el.dataset.plan);
         });
     });
     modalClose.addEventListener("click", closeModal);
@@ -3787,6 +3815,8 @@ function initPricing() {
             stickyToggleWrap.hidden = !yearly;
         if (stickyCta) {
             stickyCta.textContent = name === "Explorer" ? "Start Free" : `Choose ${name}`;
+            /* Plan-aware signup copy reads the pinned plan from here. */
+            stickyCta.dataset.plan = name;
         }
     }
     function applyBilling(annual) {

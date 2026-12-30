@@ -7700,6 +7700,44 @@ function initHandlePicker(onChosen) {
                 ? `${base} · ${unattempted} served but not yet attempted.`
                 : `${base}. Pick up where you left off.`;
     }
+    /* Plan intent (vs.plan.intent, written by pricing.ts): fresh
+       (<30 days) known-tier selection carried through sign-up.
+       Stale/invalid intent is dropped here, the single reader. */
+    function readPlanIntent() {
+        try {
+            const raw = localStorage.getItem("vs.plan.intent");
+            if (!raw)
+                return null;
+            const parsed = JSON.parse(raw);
+            const fresh = typeof parsed.ts === "number" &&
+                Date.now() - parsed.ts < 30 * 24 * 60 * 60 * 1000;
+            if (typeof parsed.plan === "string" &&
+                isDashTier(parsed.plan) &&
+                fresh) {
+                return parsed.plan;
+            }
+            localStorage.removeItem("vs.plan.intent");
+        }
+        catch {
+            /* storage unavailable */
+        }
+        return null;
+    }
+    /* Gate signup copy mirrors the landing modal: paid intent names
+       the plan; otherwise the free-plan literature. */
+    function gateSignupCopy() {
+        const intent = readPlanIntent();
+        if (intent && intent !== "Explorer") {
+            return {
+                title: `Choose ${intent}`,
+                sub: `${DASH_TIER_META[intent].quota}. Create your account to continue; payment activates your plan.`,
+            };
+        }
+        return {
+            title: "Create a free account",
+            sub: "60 free MCQs, full explanations, no card required.",
+        };
+    }
     void (async () => {
         /* Static test publish (VS_DEMO_MODE in the published copies): skip
            all auth/network, keep the sample Topper board, no gate overlay. */
@@ -7733,7 +7771,8 @@ function initHandlePicker(onChosen) {
         if (!session) {
             if (attempt.takeBait())
                 showAttempt();
-            openGate("Create a free account", "60 free MCQs, full explanations, no card required.");
+            const gateCopy = gateSignupCopy();
+            openGate(gateCopy.title, gateCopy.sub);
             return;
         }
         const ensured = await vsAuthEnsureAppUser(session);
@@ -7754,31 +7793,11 @@ function initHandlePicker(onChosen) {
            intent; stale intent (>30 days) is dropped. TEMPORARY dev
            Topper showcase (2026-12-26) still applies when no intent
            exists. Remove the override with real gating at launch. */
-        const INTENT_KEY = "vs.plan.intent";
-        let intentPlan = null;
-        try {
-            const rawIntent = localStorage.getItem(INTENT_KEY);
-            if (rawIntent) {
-                const parsed = JSON.parse(rawIntent);
-                const fresh = typeof parsed.ts === "number" &&
-                    Date.now() - parsed.ts < 30 * 24 * 60 * 60 * 1000;
-                if (typeof parsed.plan === "string" &&
-                    isDashTier(parsed.plan) &&
-                    fresh) {
-                    intentPlan = parsed.plan;
-                }
-                else {
-                    localStorage.removeItem(INTENT_KEY);
-                }
-            }
-        }
-        catch {
-            /* storage unavailable */
-        }
+        let intentPlan = readPlanIntent();
         const realTier = ensured && isDashTier(ensured.tier) ? ensured.tier : "Explorer";
         if (intentPlan && intentPlan === realTier) {
             try {
-                localStorage.removeItem(INTENT_KEY);
+                localStorage.removeItem("vs.plan.intent");
             }
             catch {
                 /* storage unavailable */
@@ -7877,9 +7896,11 @@ function initHandlePicker(onChosen) {
         el.addEventListener("click", (e) => {
             e.preventDefault();
             const login = el.hasAttribute("data-login");
-            openGate(login ? "Welcome back" : "Create a free account", login
+            const gateCopy = login ? null : gateSignupCopy();
+            openGate(login ? "Welcome back" : (gateCopy?.title ?? "Create a free account"), login
                 ? "Sign in to continue where you left off."
-                : "60 free MCQs, full explanations, no card required.", login ? "login" : "signup");
+                : (gateCopy?.sub ??
+                    "60 free MCQs, full explanations, no card required."), login ? "login" : "signup");
         });
     });
 })();
