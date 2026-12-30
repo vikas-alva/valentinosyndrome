@@ -2071,6 +2071,7 @@ async function vsAuthEnsureAppUser(session) {
             handle: typeof handle === "string" ? handle : null,
             provider: typeof provider === "string" ? provider : null,
             hasPassword: payload["has_password"] === true,
+            isNew: payload["is_new"] !== false,
         };
     }
     catch {

@@ -1997,6 +1997,7 @@ async function vsAuthEnsureAppUser(session) {
             handle: typeof handle === "string" ? handle : null,
             provider: typeof provider === "string" ? provider : null,
             hasPassword: payload["has_password"] === true,
+            isNew: payload["is_new"] !== false,
         };
     }
     catch {
@@ -7804,7 +7805,10 @@ function initHandlePicker(onChosen) {
             /* A no-pick bait may have just registered as pending after the
                pre-bait strip update above; recount so the strip is exact. */
             updateTodayStrip();
-            if (freshLogin && ensured)
+            /* Welcome back is for returning users only: a first-ever
+               sign-up return is also a "fresh login" above, so gate on
+               the server's is_new (migration 000025) as well. */
+            if (freshLogin && ensured && !ensured.isNew)
                 showWelcomeCard(ensured.handle);
         }
     })();
