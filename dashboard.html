@@ -881,7 +881,7 @@ ul{margin:0;padding:0;list-style:none;}
     </div>
 
     <div class="nav__actions">
-      <a href="#" class="navlib" id="dashboardBtn">Dashboard</a>
+      <a href="#" class="navlib" id="dashboardBtn" hidden>Dashboard</a>
       <a href="#" class="navlib" id="libraryBtn">Library</a>
       <button type="button" class="btn btn--primary" id="logoutBtn">Logout</button>
       <button class="nav__toggle" id="navtoggle" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">
@@ -7578,14 +7578,20 @@ function initHandlePicker(onChosen) {
     window
         .matchMedia("(max-width:760px)")
         .addEventListener?.("change", applySectionLinks);
-    /* Two dedicated nav links (owner 2026-12-31 revised): DASHBOARD and
-       LIBRARY both stay in the nav in every view; the earlier contextual
-       swap (one item reading Library/Dashboard) is retired. */
+    /* Dedicated DASHBOARD nav link (owner 2026-12-31, revised): shown beside
+       LIBRARY in Library and Attempt views only; hidden on the dashboard
+       home (you are already there). The earlier contextual swap is retired. */
+    function syncNavDashBoard(visible) {
+        const btn = document.getElementById("dashboardBtn");
+        if (btn)
+            btn.hidden = !visible;
+    }
     function showAttempt() {
         viewHome.hidden = true;
         viewLibrary.hidden = true;
         viewAttempt.hidden = false;
         setSectionLinksVisible(false);
+        syncNavDashBoard(true);
         window.scrollTo({ top: 0 });
     }
     function showHome() {
@@ -7593,6 +7599,7 @@ function initHandlePicker(onChosen) {
         viewLibrary.hidden = true;
         viewHome.hidden = false;
         setSectionLinksVisible(true);
+        syncNavDashBoard(false);
         updateTodayStrip();
         handlePicker.maybeShow();
         window.scrollTo({ top: 0 });
@@ -7603,6 +7610,7 @@ function initHandlePicker(onChosen) {
         viewAttempt.hidden = true;
         viewLibrary.hidden = false;
         setSectionLinksVisible(false);
+        syncNavDashBoard(true);
         /* Re-render cards so confirmed attempts made since the last visit
            show their real state instead of stale sample outcomes. */
         if (libraryApi)
