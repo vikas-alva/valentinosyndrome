@@ -931,7 +931,7 @@ html.no-staging .qcard.is-revealed{animation:none;}
   }
   .nav__links.open{display:flex;}
   .nav__links a{padding:13px 0;font-size:16px;border-bottom:1px solid var(--divider);}
-  .nav__links .navlink-logout{display:block;padding:13px 0;font-size:16px;border:0;border-bottom:1px solid var(--divider);color:var(--text-secondary);text-align:left;background:none;cursor:pointer;font-family:inherit;}
+  .nav__links .navlink-logout{display:block;padding:13px 0;font-size:16px;font-weight:600;border:0;border-bottom:1px solid var(--divider);color:var(--crimson);text-align:left;background:none;cursor:pointer;font-family:inherit;}
   .nav__links a:last-child{border-bottom:none;}
   .nav__actions .btn--secondary{display:none;}
   .nav__toggle{display:flex;}
@@ -976,12 +976,13 @@ html.no-staging .qcard.is-revealed{animation:none;}
     </a>
 
     <div class="nav__links" id="navlinks">
+      <button type="button" class="navlink-logout" id="navLoginMobile" data-signup data-login style="display:none">Log in</button>
       <a href="#dashboard">Dashboard</a>
       <a href="#method">Method</a>
       <a href="#library">Library</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <button type="button" class="navlink-logout" id="navLogoutMobile">Logout</button>
+      <button type="button" class="navlink-logout" id="navLogoutMobile" style="display:none">Logout</button>
     </div>
 
     <div class="nav__actions">
@@ -3411,6 +3412,7 @@ function initModal() {
     const navDashboardBtn = must("navDashboardBtn");
     const navLogoutBtn = must("navLogoutBtn");
     const navLogoutMobile = document.getElementById("navLogoutMobile");
+    const navLoginMobile = document.getElementById("navLoginMobile");
     let timerHandle = null;
     let toastHandle = null;
     let lastFocus = null;
@@ -3549,13 +3551,22 @@ function initModal() {
         navLogoutBtn.style.display = signedIn ? "" : "none";
         if (navLogoutMobile)
             navLogoutMobile.style.display = signedIn ? "" : "none";
+        if (navLoginMobile)
+            navLoginMobile.style.display = signedIn ? "none" : "";
         if (signedIn) {
             const cta = document.getElementById("seeExplanation");
             if (cta)
                 cta.disabled = true;
         }
     }
+    function closeMobileMenu() {
+        document.getElementById("navlinks")?.classList.remove("open");
+        document
+            .getElementById("navtoggle")
+            ?.setAttribute("aria-expanded", "false");
+    }
     const onNavLogout = () => {
+        closeMobileMenu();
         void (async () => {
             await vsAuthSignOut();
             applySignedInNav(false);
@@ -3563,11 +3574,11 @@ function initModal() {
     };
     navLogoutBtn.addEventListener("click", onNavLogout);
     navLogoutMobile?.addEventListener("click", onNavLogout);
+    navLoginMobile?.addEventListener("click", closeMobileMenu);
     if (!VS_DEMO_MODE) {
         void (async () => {
             const session = await vsAuthGetSession().catch(() => null);
-            if (session)
-                applySignedInNav(true);
+            applySignedInNav(!!session);
         })();
     }
     document.querySelectorAll("[data-signup]").forEach((el) => {
