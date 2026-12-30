@@ -4614,10 +4614,13 @@ function initDashboardGate(onContinue) {
  * first; other pairs render the sections their data has).
  *
  * Practice flow (binding, see AGENTS.md): the homepage hero question
- * is pre-signup bait. After sign-up the student lands on that same
- * question with their pick preserved (takeBait, via the hero's
- * vs.hero.last / vs.hero.answer keys), shown already revealed, and
- * only then enters normal practice: every entry point, Continue
+ * is pre-signup bait. Engagement split (owner 2026-12-30): a saved
+ * homepage pick lands the student directly on that same question,
+ * pre-selected unrevealed (takeBait, via the hero's vs.hero.last /
+ * vs.hero.answer keys); with no pick they land on the dashboard
+ * home and the hero pair is registered as the first pending served
+ * question, resumed by Continue Practice / Library. Only then
+ * normal practice: every entry point, Continue
  * Practice, Start today's review, Review rows, a Library card's
  * Practice, serves the next question from the student's served set
  * within the plan allowance (serveNext / servePair). Serve-next
@@ -6000,9 +6003,9 @@ function initDashboardAttempt() {
         const pairIdx = readLocalJSON(LAST_KEY, null);
         const letter = readLocalJSON(ANSWER_KEY, null);
         /* The hero question itself is the handoff (owner feedback
-           2026-12-26): show it after sign-up even when no pick was saved
-           (e.g. Log in tapped without the hero CTA); a saved pick simply
-           arrives pre-selected. */
+           2026-12-26, engagement split 2026-12-30): a saved pick lands
+           directly on the attempt (below); no pick registers the pair
+           as pending and boot lands home instead. */
         if (pairIdx === null ||
             typeof pairIdx !== "number" ||
             !Number.isInteger(pairIdx) ||
@@ -6028,10 +6031,15 @@ function initDashboardAttempt() {
         const served = markServed(pairIdx);
         served.baitIndex = pairIdx;
         writeJSON(DASH_SERVED_KEY, served);
-        /* Served again as a live attempt: the homepage pick (if any) shows
-           pre-selected but unrevealed, and the timer runs from this render
-           until the first click confirms or changes it. */
-        renderPair(pairIdx, { letter: isKey(letter) ? letter : null, revealed: false });
+        /* Engagement split (owner 2026-12-30): a saved homepage pick
+           lands directly on the attempt, pre-selected but unrevealed,
+           timer running from this render. With no pick, do not render:
+           return false so boot lands home (welcome/handle picker run),
+           while the registration above keeps this pair as the first
+           pending served question for Continue Practice / Library. */
+        if (!isKey(letter))
+            return false;
+        renderPair(pairIdx, { letter, revealed: false });
         return true;
     }
     /* Initial render: restore the question in progress across reloads
@@ -7745,6 +7753,9 @@ function initHandlePicker(onChosen) {
         else {
             attempt.clearBaitHandoff();
             handlePicker.maybeShow();
+            /* A no-pick bait may have just registered as pending after the
+               pre-bait strip update above; recount so the strip is exact. */
+            updateTodayStrip();
             if (freshLogin && ensured)
                 showWelcomeCard(ensured.handle);
         }
