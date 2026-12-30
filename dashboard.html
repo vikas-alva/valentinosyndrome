@@ -7351,7 +7351,9 @@ function initHandlePicker(onChosen) {
         introEl.textContent =
             mode === "change"
                 ? "Pick a new one. Your current username is freed as soon as you choose."
-                : "This is your Valentino Syndrome username, generated from your number story. Tap Refresh for a new one. Names you don't pick are never saved.";
+                : ensured?.handle
+                    ? `Your username is currently ${ensured.handle}. Tap Refresh for a new one, or Continue to use the shown name. Names you don't pick are never saved.`
+                    : "This is your Valentino Syndrome username, generated from your number story. Tap Refresh for a new one. Names you don't pick are never saved.";
         userSection.hidden = false;
         pwdField.hidden = true;
         refreshBtn.hidden = false;
@@ -7377,7 +7379,7 @@ function initHandlePicker(onChosen) {
     }
     function configure() {
         cancelBtn.hidden = mode !== "change";
-        if (mode === "change" || !ensured?.handle) {
+        if (mode === "change" || !ensured?.handle || ensured.isNew) {
             showUsernameStep();
         }
         else {
@@ -7387,7 +7389,9 @@ function initHandlePicker(onChosen) {
     function maybeShow() {
         if (!ensured || dismissed || modal.classList.contains("open"))
             return;
-        const needUsername = !ensured.handle;
+        /* First sign-in (is_new): show the picker even though ensure
+           auto-minted a handle, exactly like free-plan onboarding. */
+        const needUsername = !ensured.handle || ensured.isNew;
         if (!needUsername && !needsPassword())
             return;
         mode = "onboard";
