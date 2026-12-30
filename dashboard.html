@@ -1451,6 +1451,17 @@ ul{margin:0;padding:0;list-style:none;}
         </div>
       </article>
     </section>
+
+    <section class="expl" id="quotaNotice" style="margin-top:18px;" hidden aria-label="Plan limit">
+      <div class="lockpanel">
+        <div class="lockpanel__txt">
+          <span class="lockpanel__eyebrow" id="quotaNoticeEyebrow">Plan limit</span>
+          <p id="quotaNoticeText"></p>
+        </div>
+        <a class="btn btn--primary" id="quotaPrimaryBtn" href="index.html#pricing" hidden></a>
+        <a class="btn btn--secondary" id="quotaSecondaryBtn" href="index.html#pricing" hidden></a>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -4807,6 +4818,11 @@ function initDashboardAttempt() {
     const timerWrap = must("qTimerWrap");
     const vaultGate = must("vaultGate");
     const discGate = must("discGate");
+    const quotaNotice = must("quotaNotice");
+    const quotaNoticeEyebrow = must("quotaNoticeEyebrow");
+    const quotaNoticeText = must("quotaNoticeText");
+    const quotaPrimaryBtn = must("quotaPrimaryBtn");
+    const quotaSecondaryBtn = must("quotaSecondaryBtn");
     const eligible = [];
     for (let i = 0; i < TOTAL_MCQS; i++) {
         if (getAnyExplanation(i))
@@ -5332,6 +5348,7 @@ function initDashboardAttempt() {
         }).join("");
         explPanel.hidden = true;
         explBody.innerHTML = "";
+        quotaNotice.hidden = true;
         const hasVault = !!(explanation && explanation.vault);
         vaultGate.hidden = !hasVault;
         discGate.hidden = !hasVault;
@@ -5661,35 +5678,90 @@ function initDashboardAttempt() {
                 : "Removed from your weak concepts.");
         }
     });
-    function renderUnavailable(index, message) {
-        renderPair(index);
-        confirmBtn.hidden = true;
-        /* No dead actions in the exhausted state: hide the post-confirm
-           footer buttons too (a visible Next that only re-renders this
-           same state reads as "nothing happened"). */
-        explainBtn.hidden = true;
+    /* Quota notice (2026-12-30): a served MCQ's debrief is what the
+       user paid for, so the notice replaces only the NEXT action and
+       sits below the explanation panel — Explanation/Vault stay
+       usable on a revealed pair. An unrevealed pair locks fully. */
+    function showQuotaNotice(message, expired = false) {
         nextBtn.hidden = true;
-        vaultGate.hidden = true;
-        discGate.hidden = true;
-        stopInterval();
-        timerRunning = false;
-        timerStarted = false;
-        timerWrap.hidden = true;
-        qoptions
-            .querySelectorAll(".aopt")
-            .forEach((btn) => {
-            btn.disabled = true;
-        });
-        qhint.textContent = message;
-        /* Unmissable exhausted panel (messages are internal constants). */
-        explBody.innerHTML = `<p class="apanel__text">${message}</p>`;
-        explPanel.hidden = false;
-    }
-    function renderQuotaReached(index) {
+        if (!revealedCurrent) {
+            confirmBtn.hidden = true;
+            explainBtn.hidden = true;
+            vaultGate.hidden = true;
+            discGate.hidden = true;
+            stopInterval();
+            timerRunning = false;
+            timerStarted = false;
+            timerWrap.hidden = true;
+            qoptions
+                .querySelectorAll(".aopt")
+                .forEach((btn) => {
+                btn.disabled = true;
+            });
+            qhint.textContent = message;
+        }
         const meta = tierMeta();
-        renderUnavailable(index, meta.quotaPeriod === "lifetime"
-            ? `Your ${meta.quotaTotal} free questions are used. Upgrade to Learner to continue daily practice.`
-            : `Today's ${meta.quotaTotal} questions are used. New questions are served again tomorrow.`);
+        const tier = meta.pill.split(" ·")[0];
+        quotaNoticeEyebrow.textContent = expired
+            ? `${tier} plan ended`
+            : meta.quotaPeriod === "lifetime"
+                ? "Free trial used"
+                : "Today's quota used";
+        quotaNoticeText.textContent = message;
+        const setBtn = (btn, label) => {
+            btn.hidden = label === null;
+            if (label)
+                btn.textContent = label;
+        };
+        if (expired) {
+            setBtn(quotaPrimaryBtn, tier === "Learner" || tier === "Explorer"
+                ? "Upgrade to Aspirant · ₹499/mo"
+                : tier === "Aspirant"
+                    ? "Renew Aspirant · ₹499/mo"
+                    : "Renew Topper · ₹999/mo");
+            setBtn(quotaSecondaryBtn, tier === "Learner"
+                ? "Renew Learner · ₹99/mo"
+                : tier === "Aspirant"
+                    ? "Upgrade to Topper · ₹999/mo"
+                    : null);
+        }
+        else if (tier === "Explorer") {
+            setBtn(quotaPrimaryBtn, "Upgrade to Aspirant · ₹499/mo");
+            setBtn(quotaSecondaryBtn, "Start Learner · ₹99/mo");
+        }
+        else if (tier === "Learner") {
+            setBtn(quotaPrimaryBtn, "Upgrade to Aspirant · ₹499/mo");
+            setBtn(quotaSecondaryBtn, "Buy a recharge pack · from ₹29");
+        }
+        else if (tier === "Aspirant") {
+            setBtn(quotaPrimaryBtn, "Upgrade to Topper · ₹999/mo");
+            setBtn(quotaSecondaryBtn, null);
+        }
+        else {
+            setBtn(quotaPrimaryBtn, null);
+            setBtn(quotaSecondaryBtn, null);
+        }
+        quotaNotice.hidden = false;
+        quotaNotice.scrollIntoView({ block: "nearest" });
+    }
+    function renderQuotaReached(index, expired = false) {
+        if (index !== current)
+            renderPair(index);
+        const meta = tierMeta();
+        const tier = meta.pill.split(" ·")[0];
+        showQuotaNotice(expired
+            ? `Your ${tier} plan has ended. Renew or pick a plan to continue — your served questions and any recharge credits are saved.`
+            : meta.quotaPeriod === "lifetime"
+                ? `Your ${meta.quotaTotal} free questions are used. Upgrade to continue daily practice.`
+                : `Today's ${meta.quotaTotal} questions are used. New questions are served again tomorrow.`, expired);
+    }
+    function renderPoolExhausted(index) {
+        if (index !== current)
+            renderPair(index);
+        const meta = tierMeta();
+        showQuotaNotice(meta.quotaPeriod === "lifetime"
+            ? "Every question in your free trial set is attempted. Upgrade to Learner to continue daily practice."
+            : "Every question in today's set is attempted. New questions are served again tomorrow.");
     }
     function scrollToQuestion() {
         questionPanel.scrollIntoView({ block: "start" });
@@ -5770,15 +5842,14 @@ function initDashboardAttempt() {
         }
         if (status === "quota_exceeded") {
             renderQuotaReached(current);
-            scrollToQuestion();
+            return;
+        }
+        if (status === "plan_expired") {
+            renderQuotaReached(current, true);
             return;
         }
         if (status === "pool_exhausted") {
-            const meta = tierMeta();
-            renderUnavailable(current, meta.quotaPeriod === "lifetime"
-                ? "Every question in your free trial set is attempted. Upgrade to Learner to continue daily practice."
-                : "Every question in today's set is attempted. New questions are served again tomorrow.");
-            scrollToQuestion();
+            renderPoolExhausted(current);
             return;
         }
         const idx = UUID_TO_INDEX.get(String(res["mcq_id"]));
@@ -5787,6 +5858,21 @@ function initDashboardAttempt() {
             return;
         }
         markServed(idx);
+        /* Same last-question heads-up as the local path: exhaustion
+           must never arrive silently. */
+        if (status === "served") {
+            const afterServed = readServed();
+            const afterAttempted = readAttemptHistory();
+            const remaining = eligible.filter((i) => afterServed.pairIndices.indexOf(i) === -1 &&
+                i !== afterServed.baitIndex &&
+                !(i in afterAttempted));
+            if (!remaining.length) {
+                const meta = tierMeta();
+                showToast(meta.quotaPeriod === "lifetime"
+                    ? "Last question in your free trial set"
+                    : "Last question in today's set");
+            }
+        }
         renderPair(idx);
         scrollToQuestion();
     }
@@ -5798,7 +5884,6 @@ function initDashboardAttempt() {
                 ? served.pairIndices[served.pairIndices.length - 1]
                 : current;
             renderQuotaReached(last);
-            scrollToQuestion();
             return true;
         }
         /* Never the landing/bait question: exclude only a bait pair that
@@ -5816,10 +5901,7 @@ function initDashboardAttempt() {
             const last = served.pairIndices.length
                 ? served.pairIndices[served.pairIndices.length - 1]
                 : current;
-            renderUnavailable(last, meta.quotaPeriod === "lifetime"
-                ? "Every question in your free trial set is attempted. Upgrade to Learner to continue daily practice."
-                : "Every question in today's set is attempted. New questions are served again tomorrow.");
-            scrollToQuestion();
+            renderPoolExhausted(last);
             return true;
         }
         /* Interleaved queue order (media spread evenly, shuffled within
@@ -5874,7 +5956,6 @@ function initDashboardAttempt() {
         const served = readServed();
         if (served.pairIndices.length >= meta.quotaTotal) {
             renderQuotaReached(index);
-            scrollToQuestion();
             return true;
         }
         markServed(index);
