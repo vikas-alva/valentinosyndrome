@@ -431,7 +431,6 @@ ul{margin:0;padding:0;list-style:none;}
 .lockpanel__txt p{font-size:14px;color:var(--text-secondary);line-height:1.6;}
 
 .traj{width:100%;height:auto;display:block;}
-.backlink{padding-top:18px;}
 
 /* TOPPER LAYER, advanced analytics. Same tokens and panels;
    variety comes from the data forms (gauge, heatmap cells,
@@ -882,6 +881,7 @@ ul{margin:0;padding:0;list-style:none;}
     </div>
 
     <div class="nav__actions">
+      <a href="#" class="navlib" id="dashboardBtn">Dashboard</a>
       <a href="#" class="navlib" id="libraryBtn">Library</a>
       <button type="button" class="btn btn--primary" id="logoutBtn">Logout</button>
       <button class="nav__toggle" id="navtoggle" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">
@@ -1387,10 +1387,6 @@ ul{margin:0;padding:0;list-style:none;}
      architecture (Reality Check, pearls, gated vault); other
      pairs render the sections their data carries.
      ========================================================== -->
-<div class="wrap backlink">
-  <button class="btn btn--ghost" type="button" data-home>&larr; Back to dashboard</button>
-  <button class="btn btn--ghost" type="button" id="attemptLibraryBtn">Library</button>
-</div>
 <div class="wrap">
   <p class="expl__plan" id="attemptPlanLine">Topper plan. 300/day. Pick an answer, then confirm to reveal the explanation.</p>
   <div class="expl__inner">
@@ -7582,21 +7578,14 @@ function initHandlePicker(onChosen) {
     window
         .matchMedia("(max-width:760px)")
         .addEventListener?.("change", applySectionLinks);
-    /* Nav item follows the view (owner 2026-12-31): LIBRARY from
-       Home/Attempt, DASHBOARD inside Library -- all viewports. */
-    function syncNavLib(inLibrary) {
-        const btn = document.getElementById("libraryBtn");
-        if (!btn)
-            return;
-        btn.textContent = inLibrary ? "Dashboard" : "Library";
-        btn.setAttribute("aria-label", inLibrary ? "Dashboard" : "Library");
-    }
+    /* Two dedicated nav links (owner 2026-12-31 revised): DASHBOARD and
+       LIBRARY both stay in the nav in every view; the earlier contextual
+       swap (one item reading Library/Dashboard) is retired. */
     function showAttempt() {
         viewHome.hidden = true;
         viewLibrary.hidden = true;
         viewAttempt.hidden = false;
         setSectionLinksVisible(false);
-        syncNavLib(false);
         window.scrollTo({ top: 0 });
     }
     function showHome() {
@@ -7604,7 +7593,6 @@ function initHandlePicker(onChosen) {
         viewLibrary.hidden = true;
         viewHome.hidden = false;
         setSectionLinksVisible(true);
-        syncNavLib(false);
         updateTodayStrip();
         handlePicker.maybeShow();
         window.scrollTo({ top: 0 });
@@ -7615,7 +7603,6 @@ function initHandlePicker(onChosen) {
         viewAttempt.hidden = true;
         viewLibrary.hidden = false;
         setSectionLinksVisible(false);
-        syncNavLib(true);
         /* Re-render cards so confirmed attempts made since the last visit
            show their real state instead of stale sample outcomes. */
         if (libraryApi)
@@ -7928,19 +7915,19 @@ function initHandlePicker(onChosen) {
                 showWelcomeCard(ensured.handle);
         }
     })();
-    const libraryBtn = document.getElementById("libraryBtn");
-    if (libraryBtn) {
-        libraryBtn.addEventListener("click", () => {
-            /* Contextual nav item: inside Library it reads Dashboard. */
-            if (!viewLibrary.hidden)
-                showHome();
-            else
-                showLibrary();
+    const dashboardBtn = document.getElementById("dashboardBtn");
+    if (dashboardBtn) {
+        dashboardBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            showHome();
         });
     }
-    const attemptLibraryBtn = document.getElementById("attemptLibraryBtn");
-    if (attemptLibraryBtn) {
-        attemptLibraryBtn.addEventListener("click", () => showLibrary());
+    const libraryBtn = document.getElementById("libraryBtn");
+    if (libraryBtn) {
+        libraryBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            showLibrary();
+        });
     }
     /* Section anchors live in the home view: unhide it first. Detail
        anchors open that tile's expansion and scroll to it; the
