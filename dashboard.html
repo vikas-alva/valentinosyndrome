@@ -7563,15 +7563,28 @@ function initHandlePicker(onChosen) {
     const viewHome = must("viewHome");
     const viewLibrary = must("viewLibrary");
     const viewAttempt = must("viewAttempt");
-    /* Section anchors only belong to the Dashboard view; Library and
-       Attempt are separate surfaces (agreed 2026-12-25). */
-    function setSectionLinksVisible(visible) {
+    /* Section anchors belong to the Dashboard view on desktop;
+       Library and Attempt are separate surfaces there (agreed
+       2026-12-25). On mobile (<=760px) they always stay visible so
+       the hamburger menu is identical in every view (owner
+       2026-12-31); tapping one returns home first (handler below). */
+    let sectionLinksWanted = true;
+    function applySectionLinks() {
+        const mobile = window.matchMedia("(max-width:760px)").matches;
+        const visible = sectionLinksWanted || mobile;
         document
             .querySelectorAll('#navlinks a[href^="#dash"]')
             .forEach((a) => {
             a.hidden = !visible;
         });
     }
+    function setSectionLinksVisible(visible) {
+        sectionLinksWanted = visible;
+        applySectionLinks();
+    }
+    window
+        .matchMedia("(max-width:760px)")
+        .addEventListener?.("change", applySectionLinks);
     function showAttempt() {
         viewHome.hidden = true;
         viewLibrary.hidden = true;
