@@ -537,7 +537,7 @@ ul{margin:0;padding:0;list-style:none;}
   .readyamt{font-size:44px;}
   .velrow__lab{flex-basis:92px;}
   .boardstatline,.weak__note,.readynote,.readymethod{font-size:12px;}
-  .navlink-logout{display:block;padding:13px 0;font-size:16px;border-bottom:1px solid var(--divider);color:var(--text-secondary);text-align:left;background:none;border-left:0;border-right:0;border-top:0;cursor:pointer;font-family:inherit;}
+  .nav__links .navlink-logout{display:block;padding:13px 0;font-size:16px;border-bottom:1px solid var(--divider);color:var(--text-secondary);text-align:left;background:none;border-left:0;border-right:0;border-top:0;cursor:pointer;font-family:inherit;}
 }
 
 /* BOARD, the Overview section is a 12-column infographic grid that
@@ -789,7 +789,7 @@ ul{margin:0;padding:0;list-style:none;}
 .pwdalt{display:block;margin:8px auto 0;background:none;border:0;font:inherit;font-size:13px;font-weight:500;color:var(--crimson);cursor:pointer;padding:6px 8px;}
 .pwdalt:hover{text-decoration:underline;text-underline-offset:3px;}
 [hidden]{display:none!important;}
-.handlecandidate{font-family:var(--font-display);font-size:20px;font-weight:600;text-align:center;letter-spacing:-.01em;padding:16px 12px;border:1px solid var(--divider);border-radius:12px;margin:16px 0 4px;overflow-wrap:anywhere;}
+.handlecandidate{font-family:var(--font-display);font-size:20px;font-weight:600;text-align:center;letter-spacing:-.01em;padding:16px 12px;border:1px solid var(--divider);border-radius:12px;margin:16px 0 4px;white-space:nowrap;}
 .handleactions{display:flex;align-items:center;justify-content:space-between;gap:12px;}
 .handlenote{font-size:12.5px;color:var(--text-muted);line-height:1.55;margin-top:8px;}
 .handleerr{font-size:13px;color:var(--error);margin-top:10px;}
@@ -1315,7 +1315,17 @@ ul{margin:0;padding:0;list-style:none;}
         </div>
       </div>
       <p class="dashnote">Figures are one sample student&rsquo;s for preview. In the product this screen is built from your own attempt history: MCQ JSON and media served from Cloudflare R2 (published from Supabase), attempt records in Supabase. For now the signed-in view always shows the full Topper board so every feature can be reviewed.</p>
-    
+
+      <section class="dashsec" id="deleteAccountSec" aria-label="Account">
+        <div class="lockpanel">
+          <div class="lockpanel__txt">
+            <span class="lockpanel__eyebrow">Account</span>
+            <p>Delete your account and everything saved with it: username, attempt history, served questions and any recharge credits. This cannot be undone; the same email can register again as a new user.</p>
+          </div>
+          <button class="btn btn--secondary" type="button" id="deleteAccountBtn">Delete account</button>
+        </div>
+      </section>
+
       </div>
     </section>
 
@@ -1585,6 +1595,21 @@ ul{margin:0;padding:0;list-style:none;}
     <div class="handleactions">
       <button class="btn btn--secondary" type="button" id="welcomeDismiss">Dashboard</button>
       <button class="btn btn--primary" type="button" id="welcomeContinue" hidden>Continue Practice</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+  <div class="modal__card">
+    <button class="modal__close" id="deleteClose" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <h3 id="deleteTitle">Delete your account?</h3>
+    <p>This permanently deletes your account and everything saved with it: username, attempt history, served questions and any recharge credits. This cannot be undone. You can register again with the same email as a new user.</p>
+    <p class="handleerr" id="deleteError" hidden></p>
+    <div class="handleactions">
+      <button class="btn btn--secondary" type="button" id="deleteCancel">Keep my account</button>
+      <button class="btn btn--primary" type="button" id="deleteConfirm">Delete permanently</button>
     </div>
   </div>
 </div>
@@ -7317,6 +7342,17 @@ function initHandlePicker(onChosen) {
         errorEl.textContent = msg;
         errorEl.hidden = !msg;
     }
+    /* Username never wraps (owner 2026-12-30): shrink the candidate
+       stepwise (floor 10px) until it fits one line, like the Welcome
+       card handle. CSS white-space:nowrap makes scrollWidth honest. */
+    function fitCandidate() {
+        candidateEl.style.fontSize = "20px";
+        let size = 20;
+        while (candidateEl.scrollWidth > candidateEl.clientWidth && size > 10) {
+            size -= 1;
+            candidateEl.style.fontSize = `${size}px`;
+        }
+    }
     async function fetchCandidate() {
         refreshBtn.disabled = true;
         candidateEl.textContent = "Generating…";
@@ -7324,6 +7360,7 @@ function initHandlePicker(onChosen) {
         refreshBtn.disabled = false;
         if (candidate) {
             candidateEl.textContent = formatHandle(candidate);
+            fitCandidate();
             showError("");
         }
         else {
@@ -7334,6 +7371,8 @@ function initHandlePicker(onChosen) {
     function open() {
         modal.classList.add("open");
         document.body.style.overflow = "hidden";
+        if (candidate)
+            fitCandidate();
     }
     function close() {
         modal.classList.remove("open");
@@ -7742,6 +7781,9 @@ function initHandlePicker(onChosen) {
         /* Static test publish (VS_DEMO_MODE in the published copies): skip
            all auth/network, keep the sample Topper board, no gate overlay. */
         if (VS_DEMO_MODE) {
+            const deleteSec = document.getElementById("deleteAccountSec");
+            if (deleteSec)
+                deleteSec.hidden = true;
             if (attempt.takeBait())
                 showAttempt();
             updateTodayStrip();
@@ -7888,6 +7930,51 @@ function initHandlePicker(onChosen) {
         el.addEventListener("click", () => {
             void doLogout();
         });
+    });
+    /* Self-service deletion (owner 2026-12-30): confirm modal, then
+       delete_my_account RPC (own rows only, migration 000026), local
+       sign-out + storage clear, home. Errors leave the account live. */
+    const deleteModal = must("deleteModal");
+    const deleteError = must("deleteError");
+    const deleteConfirmBtn = must("deleteConfirm");
+    const closeDelete = () => {
+        deleteModal.classList.remove("open");
+        document.body.style.overflow = "";
+    };
+    must("deleteAccountBtn").addEventListener("click", () => {
+        deleteError.hidden = true;
+        deleteModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+    });
+    must("deleteCancel").addEventListener("click", closeDelete);
+    must("deleteClose").addEventListener("click", closeDelete);
+    deleteConfirmBtn.addEventListener("click", () => {
+        void (async () => {
+            deleteConfirmBtn.disabled = true;
+            deleteError.hidden = true;
+            const res = await vsAuthRpc("delete_my_account", {});
+            if (!res || res["status"] !== "deleted") {
+                deleteError.textContent =
+                    "Could not delete your account. Please try again.";
+                deleteError.hidden = false;
+                deleteConfirmBtn.disabled = false;
+                return;
+            }
+            try {
+                await vsAuthSignOut();
+            }
+            catch {
+                /* session row is gone with the account; proceed locally */
+            }
+            try {
+                localStorage.clear();
+                sessionStorage.clear();
+            }
+            catch {
+                /* storage unavailable */
+            }
+            window.location.href = "index.html";
+        })();
     });
     updateTodayStrip();
     /* Nav actions open the same gate; copy splits by entry (data-login

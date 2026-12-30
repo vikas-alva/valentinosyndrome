@@ -185,6 +185,7 @@ ul{margin:0;padding:0;list-style:none;}
 .nav__links a{font-size:14.5px;font-weight:500;color:var(--text-secondary);transition:color .15s;}
 .nav__links a:hover{color:var(--text-primary);}
 .nav__actions{display:flex;align-items:center;gap:10px;}
+.navlink-logout{display:none;}
 .nav__toggle{display:none;width:40px;height:40px;border-radius:10px;align-items:center;justify-content:center;}
 
 /* ============================================================
@@ -930,6 +931,7 @@ html.no-staging .qcard.is-revealed{animation:none;}
   }
   .nav__links.open{display:flex;}
   .nav__links a{padding:13px 0;font-size:16px;border-bottom:1px solid var(--divider);}
+  .nav__links .navlink-logout{display:block;padding:13px 0;font-size:16px;border:0;border-bottom:1px solid var(--divider);color:var(--text-secondary);text-align:left;background:none;cursor:pointer;font-family:inherit;}
   .nav__links a:last-child{border-bottom:none;}
   .nav__actions .btn--secondary{display:none;}
   .nav__toggle{display:flex;}
@@ -979,6 +981,7 @@ html.no-staging .qcard.is-revealed{animation:none;}
       <a href="#library">Library</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
+      <button type="button" class="navlink-logout" id="navLogoutMobile">Logout</button>
     </div>
 
     <div class="nav__actions">
@@ -3407,6 +3410,7 @@ function initModal() {
     const navStartBtn = must("navStartBtn");
     const navDashboardBtn = must("navDashboardBtn");
     const navLogoutBtn = must("navLogoutBtn");
+    const navLogoutMobile = document.getElementById("navLogoutMobile");
     let timerHandle = null;
     let toastHandle = null;
     let lastFocus = null;
@@ -3543,18 +3547,22 @@ function initModal() {
         navStartBtn.style.display = signedIn ? "none" : "";
         navDashboardBtn.style.display = signedIn ? "" : "none";
         navLogoutBtn.style.display = signedIn ? "" : "none";
+        if (navLogoutMobile)
+            navLogoutMobile.style.display = signedIn ? "" : "none";
         if (signedIn) {
             const cta = document.getElementById("seeExplanation");
             if (cta)
                 cta.disabled = true;
         }
     }
-    navLogoutBtn.addEventListener("click", () => {
+    const onNavLogout = () => {
         void (async () => {
             await vsAuthSignOut();
             applySignedInNav(false);
         })();
-    });
+    };
+    navLogoutBtn.addEventListener("click", onNavLogout);
+    navLogoutMobile?.addEventListener("click", onNavLogout);
     if (!VS_DEMO_MODE) {
         void (async () => {
             const session = await vsAuthGetSession().catch(() => null);
