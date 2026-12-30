@@ -7322,6 +7322,11 @@ function initHandlePicker(onChosen) {
        2026-12-26: no way to refresh/change the pick, and no confirmation
        of the assigned username on the password screen). */
     let choseThisSession = false;
+    /* Seeded-current display (owner 2026-12-30): on is_new boots the
+       picker first shows the auto-minted handle itself, so the name
+       flashed in the dashboard nav and the card always agree.
+       Refresh clears it and samples a fresh candidate as before. */
+    let seededCurrent = false;
     /* After an explicit dismiss (Skip/×/completion), don't re-open on
        every Home/Library entry in the same page load (owner feedback
        2026-12-26: logo click appeared dead because the password step
@@ -7354,6 +7359,7 @@ function initHandlePicker(onChosen) {
         }
     }
     async function fetchCandidate() {
+        seededCurrent = false;
         refreshBtn.disabled = true;
         candidateEl.textContent = "Generating…";
         candidate = await vsAuthGenerateHandleCandidate();
@@ -7380,6 +7386,7 @@ function initHandlePicker(onChosen) {
         pwdInput.value = "";
         pwdField.classList.remove("invalid");
         choseThisSession = false;
+        seededCurrent = false;
         dismissed = true;
         showError("");
     }
@@ -7391,7 +7398,7 @@ function initHandlePicker(onChosen) {
             mode === "change"
                 ? "Pick a new one. Your current username is freed as soon as you choose."
                 : ensured?.handle
-                    ? `Your username is currently ${ensured.handle}. Tap Refresh for a new one, or Continue to use the shown name. Names you don't pick are never saved.`
+                    ? `This is your username: ${ensured.handle}. Tap Refresh to see another name, or Continue to keep it. Names you don't pick are never saved.`
                     : "This is your Valentino Syndrome username, generated from your number story. Tap Refresh for a new one. Names you don't pick are never saved.";
         userSection.hidden = false;
         pwdField.hidden = true;
@@ -7436,8 +7443,18 @@ function initHandlePicker(onChosen) {
         mode = "onboard";
         configure();
         open();
-        if (needUsername)
+        if (ensured.isNew && ensured.handle) {
+            /* Seed with the auto-minted handle: the card shows the exact
+               username already saved (and flashed in the nav), never a
+               different random sample. Refresh samples as before. */
+            seededCurrent = true;
+            candidate = null;
+            candidateEl.textContent = ensured.handle;
+            fitCandidate();
+        }
+        else if (needUsername) {
             void fetchCandidate();
+        }
     }
     function openChange() {
         if (!ensured?.handle || modal.classList.contains("open"))
@@ -7481,7 +7498,19 @@ function initHandlePicker(onChosen) {
                 return;
             }
             /* Username step: the name is generated for the user, they only
-               accept it or refresh. No typing, no length rule applies here. */
+               accept it or refresh. No typing, no length rule applies here.
+               Seeded-current: the shown name is the already-saved minted
+               handle, so Continue keeps it with no RPC round-trip. */
+            if (!candidate && seededCurrent && ensured?.handle) {
+                choseThisSession = true;
+                onChosen(ensured.handle);
+                if (needsPassword()) {
+                    showPasswordStep();
+                    return;
+                }
+                close();
+                return;
+            }
             if (!candidate) {
                 showError("Tap Refresh to generate a username first.");
                 return;
