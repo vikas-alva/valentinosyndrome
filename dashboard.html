@@ -4961,7 +4961,7 @@ function initDashboardAttempt() {
         return p.media !== null || p.finding !== null;
     }
     function tierMeta() {
-        const plan = readJSON("vs.dashboard.tier", "Topper");
+        const plan = readJSON("vs.dashboard.tier", "Aspirant");
         return DASH_TIER_META[plan] ?? DASH_TIER_META.Topper;
     }
     function todayKey() {
@@ -7743,7 +7743,7 @@ function initHandlePicker(onChosen) {
         const el = document.getElementById("todayLine");
         if (!el)
             return;
-        let tier = "Topper";
+        let tier = "Aspirant";
         try {
             const raw = JSON.parse(sessionStorage.getItem("vs.dashboard.tier") ?? "null");
             if (typeof raw === "string" && isDashTier(raw))
@@ -7884,8 +7884,8 @@ function initHandlePicker(onChosen) {
            and server quota stay untouched until a payment is captured,
            and the banner below says so. A matching real tier clears the
            intent; stale intent (>30 days) is dropped. TEMPORARY dev
-           Topper showcase (2026-12-26) still applies when no intent
-           exists. Remove the override with real gating at launch. */
+           Aspirant showcase (changed from Topper 2026-12-31) still applies
+           when no intent exists. Remove the override with real gating at launch. */
         let intentPlan = readPlanIntent();
         const realTier = ensured && isDashTier(ensured.tier) ? ensured.tier : "Explorer";
         if (intentPlan && intentPlan === realTier) {
@@ -7897,7 +7897,7 @@ function initHandlePicker(onChosen) {
             }
             intentPlan = null;
         }
-        homeApi.applyTier(intentPlan ?? "Topper");
+        homeApi.applyTier(intentPlan ?? "Aspirant");
         if (intentPlan) {
             must("planIntentBanner").hidden = false;
             must("planIntentEyebrow").textContent =
